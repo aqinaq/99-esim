@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="kk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Әсмә хусна — Алланың көркем есімдері</title>
+<meta name="description" content="Алла тағаланың 99 көркем есімі: мағынасы, қасиеті және зікір санағышы.">
+<meta name="theme-color" content="#eef2f5" id="themeColor">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Әсмә хусна">
+<script>
+  // Тақырыпты бет көрінбей тұрып орнатамыз (жыпылықтамауы үшін)
+  (function () {
+    var p = 'auto';
+    try { p = localStorage.getItem('asma.theme') || 'auto'; } catch (e) {}
+    var r = document.documentElement;
+    r.dataset.themePref = p;
+    if (p !== 'auto') r.dataset.theme = p;
+  })();
+</script>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Lora:ital,wght@0,500;0,600;0,700;1,500&family=Manrope:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="bg-pattern" aria-hidden="true"></div>
+
+<header class="navbar" id="navbar">
+  <div class="nav-l"></div><div class="nav-t"></div><div class="nav-r"></div>
+</header>
+
+<main id="app" tabindex="-1"></main>
+
+<nav class="tabbar" aria-label="Негізгі мәзір">
+  <a href="#/" data-tab="all">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span>Есімдер</span>
+  </a>
+  <a href="#/fav" data-tab="fav">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z"/></svg><span>Зікірім</span>
+  </a>
+  <a href="#/learn" data-tab="learn">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="6" width="12" height="15" rx="2"/><path d="M8.5 3h10a2 2 0 0 1 2 2v13"/></svg><span>Жаттау</span>
+  </a>
+  <a href="#/about" data-tab="about">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H11v16H5.5A1.5 1.5 0 0 1 4 18.5zM20 5.5A1.5 1.5 0 0 0 18.5 4H13v16h5.5a1.5 1.5 0 0 0 1.5-1.5z"/></svg><span>Кітап</span>
+  </a>
+</nav>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <!-- сегіз бұрышты жұлдыз (рубʿ әл-хизб) -->
+    <symbol id="star8" viewBox="0 0 40 40">
+      <rect x="8" y="8" width="24" height="24" rx="2.5"/>
+      <rect x="8" y="8" width="24" height="24" rx="2.5" transform="rotate(45 20 20)"/>
+    </symbol>
+    <linearGradient id="ringGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="var(--emerald)"/>
+      <stop offset="1" stop-color="var(--gold)"/>
+    </linearGradient>
+  </defs>
+</svg>
+
+<!-- iOS Safari-де діріл (haptic) беру үшін жасырын switch -->
+<label id="haptic" aria-hidden="true" style="position:absolute;left:-9999px"><input type="checkbox" switch></label>
+
+<script src="app.js" type="module"></script>
+</body>
+</html>
