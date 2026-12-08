@@ -1030,7 +1030,7 @@ function viewTasbih(id, params) {
   const timer = { start: 0, acc: 0, running: false, taps: 0 };
   const timerMs = () => timer.acc + (timer.running ? Date.now() - timer.start : 0);
   const fmtTime = ms => { const t = Math.floor(ms / 1000), h = Math.floor(t / 3600), m = Math.floor(t / 60) % 60, s2 = t % 60; return (h ? h + ':' + pad(m) : m) + ':' + pad(s2); };
-  const paceText = () => timer.taps > 1 ? `${(timerMs() / 1000 / timer.taps).toFixed(1)} с / рет` : 'Басқанда басталады';
+  const paceText = () => timer.taps > 1 ? `· ${(timerMs() / 1000 / timer.taps).toFixed(1)} с` : '';
   const lastTime = c => (store.flag('tstime') || {})[c.key];
   const tStart = () => { if (!timer.running) { timer.start = Date.now(); timer.running = true; } };
   const tStop = () => { if (timer.running) { timer.acc += Date.now() - timer.start; timer.running = false; } };
@@ -1038,14 +1038,14 @@ function viewTasbih(id, params) {
   const syncTimerUI = () => {
     const el = $('#tasbih .ts-time'); if (el) el.textContent = fmtTime(timerMs());
     const pe = $('#tasbih .ts-pace'); if (pe) pe.textContent = paceText();
-    const tb = $('#tasbih [data-ts-timer]'); if (tb) tb.textContent = timer.running ? '❚❚' : '▶';
+    const tb = $('#tasbih .ts-tg'); if (tb) tb.textContent = timer.running ? '❚❚' : '▶';
   };
   let firstDraw = true;
   const tick = setInterval(() => {
     const el = $('#tasbih .ts-time'); if (!el) return;
     el.textContent = fmtTime(timerMs());
     const pe = $('#tasbih .ts-pace'); if (pe) pe.textContent = paceText();
-    const tb = $('#tasbih [data-ts-timer]'); if (tb) tb.textContent = timer.running ? '❚❚' : '▶';
+    const tb = $('#tasbih .ts-tg'); if (tb) tb.textContent = timer.running ? '❚❚' : '▶';
   }, 250);
   const draw = () => {
     const c = n.counters[i], v = store.count(dayKey(), c.key), done = v >= c.target;
@@ -1060,24 +1060,20 @@ function viewTasbih(id, params) {
         <div class="ts-ar" lang="ar">${esc(n.ar)}</div>
         <div class="ts-say">${esc(n.say)}</div>
         <div class="ts-rom">${esc(n.romSay)}</div>
-        ${noteOf(n.id) ? `<div class="ts-note"><small>Жазбам</small><span>${esc(noteOf(n.id))}</span></div>` : ''}
+        ${noteOf(n.id) ? `<div class="ts-note"><span>${esc(noteOf(n.id))}</span></div>` : ''}
         <div class="ts-ring">
           <svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="47" class="ts-track"/><circle cx="50" cy="50" r="47" class="ts-prog" stroke-dasharray="${2 * Math.PI * 47}" stroke-dashoffset="${2 * Math.PI * 47 * (1 - Math.min(1, v / c.target))}"/></svg>
           <div class="ts-count">${v}</div>
           <div class="ts-of">${done ? '✓ Мақсат орындалды' : `/ ${c.target}`}</div>
         </div>
-        <div class="ts-timer">
-          <button class="ts-tbtn" data-ts-timer aria-label="Таймерді тоқтату немесе жалғастыру">${timer.running ? '❚❚' : '▶'}</button>
-          <span class="ts-time">${fmtTime(timerMs())}</span>
-          <span class="ts-pace">${paceText()}</span>
-          <button class="ts-tbtn" data-ts-treset aria-label="Таймерді нөлдеу">↺</button>
-        </div>
-        ${lastTime(c) ? `<div class="ts-last">Соңғы толық зікір: ${fmtTime(lastTime(c))}</div>` : ''}
+        <button class="ts-timer" data-ts-timer aria-label="Таймерді тоқтату немесе жалғастыру">
+          <span class="ts-tg">${timer.running ? '❚❚' : '▶'}</span><span class="ts-time">${fmtTime(timerMs())}</span><span class="ts-pace">${paceText()}</span>
+        </button>
       </div>
       <div class="ts-bottom">
-        ${set ? (done ? (step < set.items.length - 1 ? `<p class="ts-hint">Келесі: ${esc(byId.get(set.items[step + 1].id).tr)} — ${set.items[step + 1].target} рет…</p>` : `<p class="ts-hint">Жинақ толық орындалды. Мәшә Аллаһ!</p>`) : `<p class="ts-hint">${step + 1} / ${set.items.length} · Экранның кез келген жерін басыңыз</p>`)
+        ${set ? (done ? (step < set.items.length - 1 ? `<p class="ts-hint">Келесі: ${esc(byId.get(set.items[step + 1].id).tr)} — ${set.items[step + 1].target} рет…</p>` : `<p class="ts-hint">Жинақ толық орындалды. Мәшә Аллаһ!</p>`) : `<p class="ts-hint">${step + 1} / ${set.items.length}</p>`)
           : nx ? `<button class="btn primary" data-ts-next="${nx.n.id}" data-ci="${nx.i}">Келесі: ${esc(nx.n.tr)} →</button>`
-          : `<p class="ts-hint">${done ? 'Мәшә Аллаһ! Қаласаңыз, жалғастыра беріңіз.' : 'Экранның кез келген жерін басыңыз'}</p>`}
+          : `<p class="ts-hint">${done ? 'Мәшә Аллаһ!' : v === 0 ? 'Экранның кез келген жерін басыңыз' : ''}</p>`}
       </div>
     </div>`;
   };
@@ -1090,6 +1086,7 @@ function viewTasbih(id, params) {
     e.preventDefault();
     const c = n.counters[i];
     tStart(); timer.taps++; recordPace();
+    const hint = $('#tasbih .ts-hint'); if (hint && !set && hint.textContent.startsWith('Экранның')) hint.textContent = '';
     const v = store.count(dayKey(), c.key) + 1;
     store.setCount(dayKey(), c.key, v); store.addTotal(c.key, 1);
     const el = $('#tasbih');

@@ -1,5 +1,5 @@
 // Офлайн жұмыс: сайт файлдары — алдымен желіден, болмаса кэштен; Google Fonts — кэштен.
-const CACHE = 'asma-v23';
+const CACHE = 'asma-v24';
 const FONTS = 'asma-fonts-v1';
 const ASSETS = ['./', 'index.html', 'styles.css', 'app.js', 'data/names.json', 'manifest.webmanifest',
   'icons/icon-64.png', 'icons/icon-180.png', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-maskable-512.png'];
