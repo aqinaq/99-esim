@@ -116,6 +116,7 @@ function snippet(text, q, len = 110) {
 // ---------- feedback (діріл / дыбыс) ----------
 const hapticEl = $('#haptic');
 function haptic(strong = false) {
+  if (typeof settings === 'function' && !settings().vibrate) return;
   if (navigator.userActivation && !navigator.userActivation.hasBeenActive) return;
   if (navigator.vibrate) { navigator.vibrate(strong ? [120, 80, 120, 80, 260] : 12); return; }
   // iOS Safari: switch-ті басу жеңіл haptic береді
@@ -124,6 +125,7 @@ function haptic(strong = false) {
 }
 let actx;
 function chime() {
+  if (typeof settings === 'function' && !settings().sound) return;
   try {
     actx ??= new (window.AudioContext || window.webkitAudioContext)();
     const t = actx.currentTime;
@@ -158,7 +160,7 @@ const ICON = {
 
 function starBtn(n) {
   const on = store.isFav(n.id);
-  return `<button class="star" data-star="${n.id}" aria-pressed="${on}" aria-label="${on ? 'Таңдаулылардан алу' : 'Таңдаулыға қосу'}">${ICON.star}</button>`;
+  return `<button class="star" data-star="${n.id}" aria-pressed="${on}" aria-label="${on ? 'Күнделікті жоспардан алу' : 'Күнделікті жоспарға қосу'}">${ICON.star}</button>`;
 }
 
 // ---------- Навигация жолағы (iOS) ----------
@@ -263,42 +265,37 @@ function emptyState(title, text) {
 function viewList(params) {
   const q = params.get('q') || '';
   const cat = params.get('c') || '';
+  const sk = params.get('s');
   let res = search(q);
   if (cat) res = res.filter(r => r.n.cats.includes(cat));
-  const counts = new Map();
-  for (const r of search(q)) for (const c of r.n.cats) counts.set(c, (counts.get(c) || 0) + 1);
+  let sgTitle = '';
+  if (sk != null) { const sg = todaySuggest()[+sk]; if (sg) { const ids = new Set(sg.names.map(n => n.id)); res = res.filter(r => ids.has(r.n.id)); sgTitle = sg.title; } }
   const total = todayTotals();
-  const favN = store.get().fav.length;
-  const searching = !!(q || cat);
+  const searching = !!(q || cat || sgTitle);
   const isTime = DATA.catById.get(cat)?.group === 'time';
+  const catT = DATA.catById.get(cat)?.title;
+  const firstRun = !store.flag('onboarded') && !store.get().fav.length;
 
   app.innerHTML = `<div class="view">
-    ${largeTitle('99 есім', `${THEME_BTN}<a href="#/about" class="round-btn" aria-label="Кітап туралы"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg></a>`)}
+    ${largeTitle('99 есім', `${THEME_BTN}<a href="#/settings" class="round-btn" aria-label="Баптаулар"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></a>`)}
     <div class="lt-sub"><span>${hijriText()}</span><span>· Бүгін <b>${total}</b> зікір</span></div>
     ${searching ? '' : storiesHTML()}
-    <div class="search-wrap">
+    <div class="search-row">
       <div class="search">
         ${ICON.search}
-        <input id="q" type="search" inputmode="search" autocomplete="off" enterkeyhint="search" placeholder="Іздеу: ризық, кешірім, шипа…" value="${esc(q)}" aria-label="Іздеу">
+        <input id="q" type="search" inputmode="search" autocomplete="off" enterkeyhint="search" placeholder="Іздеу: ризық, шипа, жұма…" value="${esc(q)}" aria-label="Іздеу">
         ${q ? '<button class="s-clear" data-clear aria-label="Тазалау">✕</button>' : ''}
       </div>
-      <div class="chips" role="toolbar" aria-label="Категориялар">
-        <button class="chip" data-cat="" aria-pressed="${!cat}">Барлығы</button>
-        ${DATA.categories.filter(c => !c.group && counts.get(c.id)).map(c =>
-          `<button class="chip" data-cat="${c.id}" aria-pressed="${cat === c.id}">${c.icon} ${esc(c.title)}<span class="n">${counts.get(c.id)}</span></button>`).join('')}
-      </div>
-      <div class="chips chips-time" role="toolbar" aria-label="Оқылу уақыты">
-        <span class="chips-label">Қашан</span>
-        ${DATA.categories.filter(c => c.group === 'time' && counts.get(c.id)).map(c =>
-          `<button class="chip chip-time" data-cat="${c.id}" aria-pressed="${cat === c.id}">${c.icon} ${esc(c.title)}<span class="n">${counts.get(c.id)}</span></button>`).join('')}
-      </div>
+      <button class="filter-btn ${cat ? 'on' : ''}" data-filter-open aria-label="Сүзгі"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4"/></svg><span>Сүзгі</span></button>
     </div>
-    ${searching ? '' : `${dayNameHTML()}${installBanner()}${suggestHTML()}`}
+    ${cat || sgTitle ? `<div class="active-filter"><span>${esc(catT || sgTitle)}</span><button class="chip" data-cat="" aria-label="Сүзгіні алу">✕</button></div>` : ''}
+    ${searching ? '' : `${firstRun ? `<button class="start-card" data-onb-open><b>Неден бастаймын?</b><span>3 қадамда өзіңізге керек зікірді таңдаңыз</span><i>›</i></button>` : ''}${todayCardHTML()}${firstRun ? '' : installBanner()}`}
     <div class="list-head">${searching ? `${res.length} есім табылды` : '99 есім'}</div>
     ${res.length ? listGroup(res.map(r => row(r.n, q, r.hit, isTime ? cat : null)).join('')) : emptyState('Ештеңе табылмады', 'Басқа сөзбен іздеп көріңіз.')}
     ${searching ? '' : introFolds()}
   </div>`;
   setNav({ title: '99 есім', watch: '.large-title' });
+  if (firstRun && !viewList.shownOnb) { viewList.shownOnb = true; setTimeout(showOnboarding, 700); }
   const input = $('#q');
   input.addEventListener('input', () => {
     const p = new URLSearchParams(); if (input.value) p.set('q', input.value); if (cat) p.set('c', cat);
@@ -327,29 +324,36 @@ function bookCite() {
   ${b.note ? `<p class="book-cite">${esc(b.note)}</p>` : ''}`;
 }
 
-function viewFav() {
+function viewFav(tabName) {
   const favs = store.get().fav.map(id => byId.get(id)).filter(Boolean);
   const today = dayKey();
   const doneCount = favs.filter(n => nameDoneOn(n, today)).length;
-  const best = favs.reduce((m, n) => Math.max(m, streak(n)), 0);
   const pct = favs.length ? Math.round(doneCount / favs.length * 100) : 0;
+  const prog = tabName === 'progress';
+  const seg = `<div class="seg wide fav-seg"><a href="#/fav" aria-pressed="${!prog}" class="segl">Бүгін</a><a href="#/fav/progress" aria-pressed="${prog}" class="segl">Прогресс</a></div>`;
+  let body;
+  if (prog) {
+    body = `<section class="block cal-block">${calendarHTML()}</section>${statsBody()}`;
+  } else if (!favs.length) {
+    body = `${emptyState('Күнделікті жоспар бос', 'Есімнің жанындағы ☆ белгісін басыңыз немесе 3 қадамда таңдап алыңыз.')}
+      <div class="center"><button class="btn primary" data-onb-open>Есім таңдау</button></div>
+      ${setsSectionHTML()}`;
+  } else {
+    body = `${backupCardHTML()}
+      <div class="stats3">
+        <div><b>${todayTotals()}</b><span>бүгінгі зікір</span></div>
+        <div><b>${doneCount}/${favs.length}</b><span>орындалды</span></div>
+        <div><b>${streaks(anyDoneOn).cur}</b><span>күн қатарынан</span></div>
+      </div>
+      <div class="progress-line"><i style="width:${pct}%"></i></div>
+      ${planHTML()}
+      ${setsSectionHTML()}`;
+  }
   app.innerHTML = `<div class="view">
-    ${largeTitle('Зікірім', `<a class="round-btn" href="#/stats" aria-label="Статистика"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V11M12 20V4M19 20v-7"/></svg></a>`)}
-    <p class="lt-note">${favs.length ? (doneCount === favs.length ? 'Бүгінгі зікір толық орындалды. Мәшә Аллаһ!' : 'Бүгінгі мақсаттарыңыз') : 'Таңдаулы есімдер осында жиналады'}</p>
-    ${favs.length ? storiesHTML() : ''}
-    <div class="stats3">
-      <div><b>${todayTotals()}</b><span>бүгінгі зікір</span></div>
-      <div><b>${doneCount}/${favs.length}</b><span>орындалды</span></div>
-      <div><b>${best}</b><span>күн қатарынан</span></div>
-    </div>
-    ${favs.length ? `<div class="progress-line"><i style="width:${pct}%"></i></div>` : ''}
-    ${planHTML()}
-    ${setsSectionHTML()}
-    <div class="section-title">Күнтізбе</div>
-    <section class="block cal-block">${calendarHTML()}</section>
-    <div class="list-head">Таңдаулы есімдер</div>
-    ${favs.length ? listGroup(favs.map(n => row(n, '')).join('')) :
-      emptyState('Әзірге таңдаулы есім жоқ', 'Есімнің жанындағы ☆ белгісін басып, күнделікті зікіріңізге қосыңыз.')}
+    ${largeTitle('Зікірім')}
+    <p class="lt-note">${prog ? 'Күнтізбе, статистика және жетістіктер' : favs.length ? (doneCount === favs.length ? 'Бүгінгі зікір толық орындалды. Мәшә Аллаһ!' : 'Бүгін айтылатын зікірлер') : 'Күнделікті айтатын есімдеріңіз осында жиналады'}</p>
+    ${seg}
+    ${body}
   </div>`;
   setNav({ title: 'Зікірім', watch: '.large-title' });
 }
@@ -492,34 +496,35 @@ function viewName(id) {
   const virt = n.virtues.map((v, i) =>
     `<li id="v-${i + 1}">${timeTags(n, i + 1)}${markTimes(n, i + 1, v.text)}${(v.notes || []).map(t => { const k = noteRef(t); return `<sup><a href="#note-${k}" data-note>${k}</a></sup>`; }).join('')}</li>`).join('');
   const sel = selCounter(n.id);
+  const pills = [
+    ...[...new Set(n.times.map(t => t.cat))].map(id => `<a class="tpill" href="#/?c=${id}">${esc(DATA.catById.get(id).title)}</a>`),
+    ...n.cats.filter(c => !DATA.catById.get(c)?.group).map(c => `<a class="pill" href="#/?c=${c}">${esc(DATA.catById.get(c).title)}</a>`),
+  ].join('');
 
   app.innerHTML = `<div class="view">
     <section class="d-hero">
-      <svg class="orn" viewBox="0 0 40 40" aria-hidden="true"><use href="#star8"/></svg>
       <span class="num">№ ${n.order}</span>
       <div class="ar" lang="ar">${esc(n.ar)}</div>
       <div class="rom">${esc(n.rom)}</div>
       <div class="tr">${esc(n.tr)}</div>
       <p class="meaning">${esc(n.meaning)}</p>
       ${n.arNote ? `<p class="ar-note">※ ${esc(n.arNote)}</p>` : ''}
-      ${timeSummary(n)}
-      <div class="cats">${n.cats.filter(c => !DATA.catById.get(c)?.group).map(c => { const k = DATA.catById.get(c); return k ? `<a class="pill" href="#/?c=${c}">${k.icon} ${esc(k.title)}</a>` : ''; }).join('')}</div>
     </section>
-
-    <section class="zikr" id="zikr" aria-label="Зікір санағышы">${zikrInner(n, sel)}</section>
-
-    <section class="block note-block">
-      <h2>${ICON.s8.replace('<svg', '<svg width="18" height="18"')} Жазбам <span class="note-saved"></span></h2>
-      <textarea data-note-id="${n.id}" rows="3" placeholder="Осы есімге қатысты өз ойыңыз, дұғаңыз, ниетіңіз… (тек осы телефонда сақталады)">${esc(noteOf(n.id))}</textarea>
-    </section>
-
-    <section class="block cal-block" id="nameCal">${calendarHTML({ id: n.id })}</section>
+    ${pills ? `<div class="pill-row">${pills}</div>` : ''}
 
     ${n.virtues.length ? `<section class="block">
-      <h2>${ICON.s8.replace('<svg', '<svg width="18" height="18"')} Қасиеті</h2>
+      <h2>Қасиеті</h2>
       <ol class="virtues">${virt}</ol>
       ${usedNotes.length ? `<ol class="notes">${usedNotes.map((t, i) => `<li id="note-${i + 1}">${esc(t)}</li>`).join('')}</ol>` : ''}
     </section>` : ''}
+
+    <section class="zikr" id="zikr" aria-label="Зікір санағышы">${zikrInner(n, sel)}</section>
+
+    <details class="fold"><summary>Жазбам${noteOf(n.id) ? ' ·' : ''}</summary><div class="body note-block">
+      <textarea data-note-id="${n.id}" rows="3" placeholder="Осы есімге қатысты өз ойыңыз, дұғаңыз, ниетіңіз… (тек осы телефонда сақталады)">${esc(noteOf(n.id))}</textarea>
+      <span class="note-saved"></span>
+    </div></details>
+    <details class="fold"><summary>Күнтізбе</summary><div class="body"><div id="nameCal">${calendarHTML({ id: n.id })}</div></div></details>
     <p class="src">Дереккөз: «${esc(DATA.book.title)}», ${esc(DATA.book.city)}, ${esc(DATA.book.year)}${n.pages ? ', ' + esc(n.pages) + '-бет' : ''}. <a href="#/about">Толығырақ</a></p>
   </div>`;
   setNav({ title: n.tr, back: true, watch: '.d-hero .tr',
@@ -542,12 +547,15 @@ function zikrInner(n, i) {
   const v = store.count(day, ckey(n.id, i));
   const done = v >= c.target;
   const p = Math.min(1, v / c.target);
-  const seg = n.counters.length > 1 ? `<div class="seg" role="tablist" aria-label="Зікір саны">${n.counters.map((cc, j) =>
-    `<button role="tab" data-sel="${j}" aria-pressed="${j === i}" class="${store.count(day, ckey(n.id, j)) >= cc.target ? 'done' : ''}">${cc.target}</button>`).join('')}</div>` : '';
+  const timesOf = cc => counterTimes(n, cc).map(id => `<span class="tpill">${esc(DATA.catById.get(id).title)}</span>`).join('');
+  const seg = n.counters.length > 1 ? `<div class="cpick" role="radiogroup" aria-label="Зікір саны">${n.counters.map((cc, j) => {
+    const dn = store.count(day, ckey(n.id, j)) >= cc.target;
+    return `<button role="radio" data-sel="${j}" aria-pressed="${j === i}" class="${dn ? 'done' : ''}">
+      <b>${cc.target}<small> рет</small>${dn ? ' ✓' : ''}</b><span>${esc(counterPurpose(n, cc))}</span>${timesOf(cc) ? `<span class="cp-when">${timesOf(cc)}</span>` : ''}</button>`;
+  }).join('')}</div>` : `<p class="zikr-label">${esc(counterPurpose(n, c))}${timesOf(c) ? `<span class="cp-when">${timesOf(c)}</span>` : ''}</p>`;
   return `
-    <div class="zikr-head"><h2>Зікір</h2><span class="streak">${streak(n) ? `${streak(n)} күн қатарынан` : `${c.target} рет`}</span></div>
+    <div class="zikr-head"><h2>Зікір</h2><span class="streak">${streak(n) ? `${streak(n)} күн қатарынан` : ''}</span></div>
     ${seg}
-    <p class="zikr-label">${counterLabel(n, c)}</p>
     <button class="tap" data-tap="${i}" aria-label="${esc(n.tr)}: зікірді санау, ${v} / ${c.target}">
       <svg class="ring" viewBox="0 0 100 100" aria-hidden="true">
         <circle class="track" cx="50" cy="50" r="${R}" fill="none" stroke-width="3.2"/>
@@ -561,10 +569,10 @@ function zikrInner(n, i) {
         <span class="of">${done ? '✓ Мақсат орындалды' : `/ ${c.target}`}</span>
       </span>
     </button>
+    <button class="btn primary big-cta" data-open-tasbih>▶ Тәспихпен айту</button>
     <div class="zikr-actions">
       <button class="ibtn" data-minus="${i}" aria-label="Бір кем">${ICON.minus} 1</button>
-      <button class="ibtn" data-reset="${i}">${ICON.reset} Қайта бастау</button>
-      <button class="ibtn accent" data-open-tasbih aria-label="Толық экранды тәспих режимі">⛶ Тәспих</button>
+      <button class="ibtn" data-reset="${i}">${ICON.reset} Нөлдеу</button>
     </div>
     <div class="zikr-actions small">
       <button class="linkbtn" data-addc>＋ Өз мақсатымды қосу</button>
@@ -671,7 +679,8 @@ function render() {
   else if (parts[0] === 'set') { viewSet(parts[1]); tab = 'fav'; }
   else if (parts[0] === 'stats') { viewStats(); tab = 'fav'; }
   else if (parts[0] === 'name') { viewName(parts[1]); tab = ''; }
-  else if (parts[0] === 'fav') { viewFav(); tab = 'fav'; }
+  else if (parts[0] === 'fav') { viewFav(parts[1]); tab = 'fav'; }
+  else if (parts[0] === 'settings') { viewSettings(); tab = ''; }
   else if (parts[0] === 'about') { viewAbout(parts[1]); tab = 'about'; }
   else viewList(params);
   document.querySelectorAll('.tabbar a').forEach(a => a.classList.toggle('active', a.dataset.tab === tab));
@@ -680,7 +689,7 @@ function render() {
 let lastPath = '', lastHash = location.hash;
 const scrollMem = new Map();
 let skipVT = false;
-const depthOf = path => path.startsWith('/tasbih') ? 2 : /^\/(name|set|stats)/.test(path) ? 1 : 0;
+const depthOf = path => path.startsWith('/tasbih') ? 2 : /^\/(name|set|stats|settings)/.test(path) ? 1 : 0;
 function navigate() {
   const hash = location.hash;
   const path = (hash.slice(1) || '/').split('?')[0];
@@ -744,10 +753,10 @@ document.addEventListener('click', e => {
     const id = +t.dataset.star;
     const on = store.toggleFav(id);
     t.setAttribute('aria-pressed', on);
-    t.setAttribute('aria-label', on ? 'Таңдаулылардан алу' : 'Таңдаулыға қосу');
+    t.setAttribute('aria-label', on ? 'Күнделікті жоспардан алу' : 'Күнделікті жоспарға қосу');
     t.classList.remove('pop'); void t.offsetWidth; if (on) t.classList.add('pop');
     haptic();
-    toast(on ? 'Таңдаулыларға қосылды' : 'Таңдаулылардан алынды');
+    toast(on ? 'Күнделікті жоспарға қосылды' : 'Жоспардан алынды');
     if (location.hash.startsWith('#/fav')) setTimeout(render, 250);
     return;
   }
@@ -917,7 +926,7 @@ function planHTML() {
   if (!groups.length) return '';
   const day = dayKey();
   const friday = new Date().getDay() === 5;
-  return `<div class="section-title">Бүгінгі жоспар</div>
+  return `<div class="section-title">Күнделікті жоспар</div>
   <section class="plan">${groups.map(([g, rows]) => {
     const gi = groupInfo(g);
     const doneN = rows.filter(r => store.count(day, r.c.key) >= r.c.target).length;
@@ -1195,6 +1204,7 @@ function dayNameHTML() {
 
 // ---------- Сақтық көшірме ----------
 function exportData() {
+  store.flag('lastBackup', dayKey()); store.flag('backupSnooze', null);
   const payload = { app: 'asma-husna', version: 1, exported: new Date().toISOString(), theme: localStorage.getItem('asma.theme') || 'auto', data: store.get() };
   downloadFile(`asma-husna-${dayKey()}.json`, JSON.stringify(payload, null, 1), 'application/json');
   toast('Сақтық көшірме жүктелді');
@@ -1520,7 +1530,8 @@ function barsSVG(vals, labels, { h = 120, gap = 4, labelEvery = 1, hl = -1 } = {
     }).join('')}
   </svg>`;
 }
-function viewStats() {
+function viewStats() { location.replace('#/fav/progress'); }
+function statsBody() {
   const days7 = lastNDays(7), days30 = lastNDays(30);
   const v7 = days7.map(d => dayTotal(dayKey(d))), v30 = days30.map(d => dayTotal(dayKey(d)));
   const wd = ['Жс', 'Дс', 'Сс', 'Ср', 'Бс', 'Жм', 'Сб'];
@@ -1539,8 +1550,8 @@ function viewStats() {
   const top = [...per].filter(([, v]) => v > 0).sort((a, b) => b[1] - a[1]).slice(0, 5);
   const topMax = top[0]?.[1] || 1;
   const got = store.flag('ach') || {};
-  app.innerHTML = `<div class="view">
-    ${largeTitle('Статистика')}
+  return `
+    <div class="section-title">Статистика</div>
     <div class="stats-grid">
       <div><b>${total.toLocaleString('ru-RU')}</b><span>барлық зікір</span></div>
       <div><b>${activeDays}</b><span>белсенді күн</span></div>
@@ -1566,9 +1577,7 @@ function viewStats() {
       return `<div class="ach ${ok ? 'ok' : ''}" style="--p:${Math.round(p * 360)}deg">
         <span class="ach-ring"><span>${ok ? '✓' : Math.round(p * 100) + '%'}</span></span>
         <b>${esc(a.t)}</b><small>${esc(a.d)}</small></div>`;
-    }).join('')}</section>
-  </div>`;
-  setNav({ title: 'Статистика', back: true, watch: '.large-title' });
+    }).join('')}</section>`;
 }
 
 // ---------- Оқиғалар ----------
@@ -1684,6 +1693,217 @@ document.addEventListener('click', async e => {
   }
 });
 
+
+// =====================================================================
+//  UX: баптаулар, деректерді қорғау, сүзгі тақтасы, таныстыру
+// =====================================================================
+
+// ---------- Баптаулар ----------
+const SET_DEF = { sound: true, vibrate: true, size: 'm' };
+const settings = () => ({ ...SET_DEF, ...(store.flag('settings') || {}) });
+function setSetting(k, v) { store.flag('settings', { ...settings(), [k]: v }); }
+const SIZES_ZOOM = { s: .92, m: 1, l: 1.12, xl: 1.25 };
+function applySize() { document.documentElement.style.setProperty('--app-zoom', SIZES_ZOOM[settings().size] || 1); }
+
+function toggleRow(key, title, sub) {
+  return `<label class="srow"><span><b>${title}</b>${sub ? `<small>${sub}</small>` : ''}</span>
+    <input type="checkbox" class="ios-switch" data-setting="${key}" ${settings()[key] ? 'checked' : ''}></label>`;
+}
+function viewSettings() {
+  const s = settings();
+  const pref = root.dataset.themePref || 'auto';
+  const last = store.flag('lastBackup');
+  app.innerHTML = `<div class="view">
+    ${largeTitle('Баптаулар')}
+    <div class="list-head">Тақырып</div>
+    <div class="seg wide" role="radiogroup">${[['auto', 'Авто'], ['light', 'Жарық'], ['dark', 'Түнгі']].map(([k, t]) =>
+      `<button data-theme-set="${k}" aria-pressed="${pref === k}">${t}</button>`).join('')}</div>
+    <div class="list-head">Мәтін өлшемі</div>
+    <div class="seg wide">${[['s', 'Кіші'], ['m', 'Орта'], ['l', 'Үлкен'], ['xl', 'Өте үлкен']].map(([k, t]) =>
+      `<button data-size="${k}" aria-pressed="${s.size === k}">${t}</button>`).join('')}</div>
+    <p class="hint">Үлгі: «Кімде-кім осы есімді күніне 66 мәрте қайталаса, оның тілек-дұғасы қабыл болады.»</p>
+    <div class="list-head">Дыбыс пен діріл</div>
+    <div class="lgroup">
+      ${toggleRow('sound', 'Дыбыс', 'Мақсатқа жеткенде қысқа әуен')}
+      ${toggleRow('vibrate', 'Діріл', 'Әр басқанда және мақсатқа жеткенде')}
+    </div>
+    <div class="list-head">Деректер</div>
+    <div class="lgroup">
+      <button class="srow link" data-export><span><b>Сақтық көшірме жасау</b><small>${last ? 'Соңғысы: ' + last : 'Әлі жасалмаған'}</small></span><i>›</i></button>
+      <button class="srow link" data-import><span><b>Көшірмеден қалпына келтіру</b></span><i>›</i></button>
+      <input type="file" id="importFile" accept="application/json,.json" hidden>
+    </div>
+    <div class="list-head">Басқа</div>
+    <div class="lgroup">
+      <button class="srow link" data-onb-open><span><b>Таныстыруды қайта көру</b></span><i>›</i></button>
+      <a class="srow link" href="#/about"><span><b>Кітап туралы, орнату</b></span><i>›</i></a>
+    </div>
+  </div>`;
+  setNav({ title: 'Баптаулар', back: true, watch: '.large-title' });
+}
+
+// ---------- Деректерді қорғау ----------
+async function protectStorage() {
+  try {
+    if (navigator.storage?.persist && !(await navigator.storage.persisted())) await navigator.storage.persist();
+  } catch {}
+}
+function backupDue() {
+  const days = Object.values(store.get().log).filter(o => Object.values(o).some(v => v > 0)).length;
+  if (days < 3) return false;
+  const snooze = store.flag('backupSnooze'); if (snooze && snooze > dayKey()) return false;
+  const last = store.flag('lastBackup');
+  if (!last) return true;
+  return (Date.now() - new Date(last + 'T00:00').getTime()) / 864e5 > 30;
+}
+function backupCardHTML() {
+  if (!backupDue()) return '';
+  return `<div class="notice">
+    <b>Деректеріңізді сақтап қойыңыз</b>
+    <span>Зікір тарихы тек осы телефонда. Айына бір рет көшірме жасасаңыз, ештеңе жоғалмайды.</span>
+    <div class="notice-btns"><button class="btn primary" data-export>Көшірме жасау</button><button class="btn" data-backup-later>Кейін</button></div>
+  </div>`;
+}
+
+// ---------- Төменнен шығатын тақта ----------
+function openSheet(html, title) {
+  closeSheet(true);
+  const el = document.createElement('div');
+  el.className = 'sheet-wrap'; el.id = 'sheet';
+  el.innerHTML = `<div class="sheet-bg" data-sheet-close></div><div class="sheet" role="dialog" aria-label="${esc(title || '')}">
+    <div class="sheet-grab"></div>${title ? `<div class="sheet-head"><b>${esc(title)}</b><button class="sheet-x" data-sheet-close aria-label="Жабу">✕</button></div>` : ''}
+    <div class="sheet-body">${html}</div></div>`;
+  document.body.append(el);
+  requestAnimationFrame(() => el.classList.add('open'));
+}
+function closeSheet(now) {
+  const el = $('#sheet'); if (!el) return;
+  if (now) { el.remove(); return; }
+  el.classList.remove('open'); setTimeout(() => el.remove(), 320);
+}
+function filterSheet(cur, q) {
+  const counts = new Map();
+  for (const r of search(q)) for (const c of r.n.cats) counts.set(c, (counts.get(c) || 0) + 1);
+  const chip = c => `<button class="chip ${c.group ? 'chip-time' : ''}" data-cat="${c.id}" aria-pressed="${cur === c.id}">${esc(c.title)}<span class="n">${counts.get(c.id) || 0}</span></button>`;
+  openSheet(`<div class="sheet-sec">Не үшін</div>
+    <div class="chip-wrap">${DATA.categories.filter(c => !c.group && counts.get(c.id)).map(chip).join('')}</div>
+    <div class="sheet-sec">Қашан оқылады</div>
+    <div class="chip-wrap">${DATA.categories.filter(c => c.group === 'time' && counts.get(c.id)).map(chip).join('')}</div>
+    ${cur ? '<button class="btn sheet-clear" data-cat="">Сүзгіні алып тастау</button>' : ''}`, 'Сүзгі');
+}
+
+// ---------- Бүгін картасы (күннің есімі + күнге сай ұсыныс) ----------
+function todayCardHTML() {
+  const n = nameOfDay();
+  const sg = todaySuggest();
+  return `<section class="today-card">
+    <a class="tc-name" href="#/name/${n.id}">
+      <span class="tc-ar" lang="ar">${esc(n.ar)}</span>
+      <span class="tc-txt"><small>Күннің есімі</small><b>${esc(n.tr)}</b><span>${esc(n.meaning)}</span></span>
+    </a>
+    ${sg.map((s, k) => `<a class="tc-sg" href="#/?s=${k}"><span><b>${esc(s.title)}</b><small>${s.names.length} есім ұсынылады</small></span><i>›</i></a>`).join('')}
+  </section>`;
+}
+
+// ---------- Санның мақсаты (кітаптағы сөйлемнен) ----------
+function counterPurpose(n, c) {
+  if (c.custom) return 'Өз мақсатыңыз';
+  if (c.free || !c.items) return 'Кітапта сан көрсетілмеген';
+  const t = n.virtues[c.items[0] - 1]?.text || '';
+  const m = t.match(new RegExp(c.target + '\\s*(?:рет|рег|мәрте|мәртебе)?'));
+  let s = t;
+  if (m) {
+    const after = t.slice(m.index + m[0].length);
+    // тырнақша («Я, Алла») ішіндегі үтірді елемейміз
+    let comma = -1, depth = 0;
+    for (let k = 0; k < after.length; k++) { const ch = after[k]; if (ch === '«') depth++; else if (ch === '»') depth = Math.max(0, depth - 1); else if (ch === ',' && !depth) { comma = k; break; } }
+    s = comma >= 0 && comma < 80 ? after.slice(comma + 1) : after;
+  }
+  s = s.split(/(?<=[.!?])\s/)[0].replace(/^[\s,–—-]+/, '').replace(/[.]$/, '').trim();
+  if (!s || s.length < 22) s = t.split(/(?<=[.!?])\s/)[0];
+  if (s.length > 90) s = s.slice(0, 90).replace(/\s+\S*$/, '') + '…';
+  return s.charAt(0).toUpperCase() + s.slice(1);
+}
+
+// ---------- Таныстыру (бірінші ашқанда) ----------
+const onb = { step: 1, cats: new Set(), picks: new Set() };
+function onbSuggest() {
+  const sel = [...onb.cats];
+  return DATA.names.map(n => ({ n, s: sel.reduce((a, c) => a + ((n.catW || {})[c] || 0), 0) * 10 + (n.counters[0]?.free ? 0 : 1) - n.order / 1000 }))
+    .filter(x => x.s >= 10).sort((a, b) => b.s - a.s).slice(0, 6).map(x => x.n);
+}
+function showOnboarding() {
+  const topics = DATA.categories.filter(c => !c.group);
+  let body = '';
+  if (onb.step === 1) {
+    body = `<div class="onb-step">1 / 3</div>
+      <h2>Ассаляму алейкум!</h2>
+      <p>99 есімнен өзіңізге керек зікірді табайық. <b>Не үшін зікір айтқыңыз келеді?</b> Бірнешеуін таңдауға болады.</p>
+      <div class="chip-wrap onb-chips">${topics.map(c => `<button class="chip" data-onb-cat="${c.id}" aria-pressed="${onb.cats.has(c.id)}">${esc(c.title)}</button>`).join('')}</div>
+      <div class="onb-btns"><button class="btn" data-onb-skip>Өткізіп жіберу</button><button class="btn primary" data-onb-next ${onb.cats.size ? '' : 'disabled'}>Келесі</button></div>`;
+  } else if (onb.step === 2) {
+    const list = onbSuggest();
+    if (!onb.picks.size) list.slice(0, 4).forEach(n => onb.picks.add(n.id));
+    body = `<div class="onb-step">2 / 3</div>
+      <h2>Кітап мына есімдерді ұсынады</h2>
+      <p>Күнделікті айтқыңыз келетіндерін белгілеңіз.</p>
+      <div class="onb-list">${list.map(n => { const c = n.counters[0]; return `<label class="onb-item">
+        <input type="checkbox" data-onb-pick="${n.id}" ${onb.picks.has(n.id) ? 'checked' : ''}>
+        <span class="nrow-tile"><span lang="ar" style="font-size:${arSize(n.ar)}px">${esc(n.ar)}</span></span>
+        <span class="onb-txt"><b>${esc(n.tr)}</b><small>${esc(n.meaning)}</small><em>${c.free ? '' : c.target + ' рет · '}${esc(counterPurpose(n, c))}</em></span>
+      </label>`; }).join('') || '<p>Ұсыныс табылмады — алдыңғы қадамда басқа тақырып таңдап көріңіз.</p>'}</div>
+      <div class="onb-btns"><button class="btn" data-onb-back>Артқа</button><button class="btn primary" data-onb-add ${onb.picks.size ? '' : 'disabled'}>Күнделікті зікіріме қосу</button></div>`;
+  } else {
+    body = `<div class="onb-step">3 / 3</div>
+      <h2>Дайын!</h2>
+      <p>Таңдаған есімдеріңіз <b>«Зікірім»</b> бөліміндегі күнделікті жоспарға қосылды.</p>
+      <ul class="onb-tips">
+        <li><b>▶ Тәспих</b> — экранның кез келген жерін басып санайсыз, біреуі біткенде келесісі ашылады.</li>
+        <li><b>Еске салғыш</b> — «Зікірім» бетінде уақытты қойып, телефон күнтізбесіне қосуға болады.</li>
+        ${isStandalone() ? '' : '<li><b>Басты экранға қосыңыз</b> — қосымша сияқты ашылады, деректер сенімді сақталады.</li>'}
+      </ul>
+      <div class="onb-btns"><button class="btn primary" data-onb-done>Жоспарды ашу</button></div>`;
+  }
+  let el = $('#onb');
+  if (!el) { el = document.createElement('div'); el.id = 'onb'; el.className = 'onb'; document.body.append(el); requestAnimationFrame(() => el.classList.add('open')); }
+  el.innerHTML = `<div class="onb-card">${body}</div>`;
+}
+function closeOnboarding(goPlan) {
+  store.flag('onboarded', true);
+  const el = $('#onb'); if (el) { el.classList.remove('open'); setTimeout(() => el.remove(), 320); }
+  if (goPlan) location.hash = '#/fav'; else render();
+}
+
+// ---------- Оқиғалар ----------
+document.addEventListener('click', e => {
+  const t = e.target.closest('button, [data-sheet-close]');
+  if (!t) return;
+  if (t.hasAttribute('data-sheet-close')) { closeSheet(); return; }
+  if (t.hasAttribute('data-filter-open')) { const p = new URLSearchParams((location.hash.split('?')[1]) || ''); filterSheet(p.get('c') || '', p.get('q') || ''); return; }
+  if (t.dataset.cat !== undefined && t.closest('#sheet')) { closeSheet(); }
+  if (t.dataset.themeSet) {
+    const v = t.dataset.themeSet; try { localStorage.setItem('asma.theme', v); } catch {}
+    applyTheme(v); viewSettings(); return;
+  }
+  if (t.dataset.size) { setSetting('size', t.dataset.size); applySize(); viewSettings(); return; }
+  if (t.hasAttribute('data-backup-later')) { const d = new Date(); d.setDate(d.getDate() + 7); store.flag('backupSnooze', dayKey(d)); render(); return; }
+  if (t.hasAttribute('data-onb-open')) { onb.step = 1; onb.cats.clear(); onb.picks.clear(); showOnboarding(); return; }
+  if (t.dataset.onbCat) { const c = t.dataset.onbCat; onb.cats.has(c) ? onb.cats.delete(c) : onb.cats.add(c); onb.picks.clear(); haptic(); showOnboarding(); return; }
+  if (t.hasAttribute('data-onb-next')) { onb.step = 2; showOnboarding(); return; }
+  if (t.hasAttribute('data-onb-back')) { onb.step = 1; showOnboarding(); return; }
+  if (t.hasAttribute('data-onb-skip')) { closeOnboarding(false); return; }
+  if (t.hasAttribute('data-onb-add')) {
+    for (const id of onb.picks) if (!store.isFav(id)) store.toggleFav(id);
+    onb.step = 3; haptic(true); showOnboarding(); return;
+  }
+  if (t.hasAttribute('data-onb-done')) { closeOnboarding(true); return; }
+});
+document.addEventListener('change', e => {
+  const t = e.target;
+  if (t.dataset.setting) { setSetting(t.dataset.setting, t.checked); if (t.checked) haptic(); }
+  if (t.dataset.onbPick) { const id = +t.dataset.onbPick; t.checked ? onb.picks.add(id) : onb.picks.delete(id); const b = $('[data-onb-add]'); if (b) b.disabled = !onb.picks.size; }
+});
+
 // ---------- Шетінен сырғытып артқа қайту (басты экранға орнатылғанда) ----------
 (() => {
   let sx = 0, sy = 0, dx = 0, active = false, decided = false;
@@ -1738,6 +1958,7 @@ if ('serviceWorker' in navigator && location.protocol !== 'file:') {
     n.bookCounters = n.counters.map((c, i) => ({ ...c, key: `${n.id}:${i}` }));
     byId.set(n.id, n); syncCounters(n); indexName(n);
   }
+  applySize(); protectStorage();
   lastPath = (location.hash.slice(1) || '/').split('?')[0];
   render();
   // ашылу экраны: жұмсақ жоғалады

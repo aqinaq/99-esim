@@ -184,6 +184,12 @@
     "t_salah",
     "t_juma"
    ],
+   "catW": {
+    "dua": 2,
+    "health": 1,
+    "protect": 1,
+    "heart": 1
+   },
    "times": [
     {
      "cat": "t_salah",
@@ -311,6 +317,13 @@
     "t_fajr",
     "t_night"
    ],
+   "catW": {
+    "protect": 1,
+    "heart": 3,
+    "know": 8,
+    "hard": 1,
+    "worship": 3
+   },
    "times": [
     {
      "cat": "t_salah",
@@ -381,6 +394,10 @@
     "t_fajr",
     "t_salah"
    ],
+   "catW": {
+    "health": 1,
+    "protect": 1
+   },
    "times": [
     {
      "cat": "t_fajr",
@@ -480,6 +497,14 @@
     "t_fajr",
     "t_salah"
    ],
+   "catW": {
+    "health": 1,
+    "protect": 1,
+    "heart": 2,
+    "honor": 5,
+    "hard": 2,
+    "worship": 1
+   },
    "times": [
     {
      "cat": "t_fajr",
@@ -546,6 +571,9 @@
     "t_juma",
     "t_night"
    ],
+   "catW": {
+    "worship": 1
+   },
    "times": [
     {
      "cat": "t_juma",
@@ -603,6 +631,14 @@
     "patience",
     "hard"
    ],
+   "catW": {
+    "heart": 1,
+    "know": 1,
+    "honor": 1,
+    "success": 1,
+    "patience": 1,
+    "hard": 2
+   },
    "times": [],
    "pages": "24"
   },
@@ -646,6 +682,11 @@
     "forgive",
     "patience"
    ],
+   "catW": {
+    "rizq": 1,
+    "forgive": 7,
+    "patience": 1
+   },
    "times": [],
    "pages": "24"
   },
@@ -689,6 +730,11 @@
     "heart",
     "honor"
    ],
+   "catW": {
+    "rizq": 1,
+    "heart": 1,
+    "honor": 1
+   },
    "times": [],
    "pages": "25"
   },
@@ -731,6 +777,10 @@
     "dua",
     "protect"
    ],
+   "catW": {
+    "dua": 1,
+    "protect": 1
+   },
    "times": [],
    "pages": "25"
   },
@@ -768,6 +818,9 @@
    "cats": [
     "heart"
    ],
+   "catW": {
+    "heart": 1
+   },
    "times": [],
    "pages": "25"
   },
@@ -805,6 +858,10 @@
     "honor",
     "t_fast"
    ],
+   "catW": {
+    "family": 1,
+    "honor": 1
+   },
    "times": [
     {
      "cat": "t_fast",
@@ -853,6 +910,10 @@
     "protect",
     "know"
    ],
+   "catW": {
+    "protect": 1,
+    "know": 1
+   },
    "times": [],
    "pages": "26"
   },
@@ -921,6 +982,14 @@
     "t_salah",
     "t_juma"
    ],
+   "catW": {
+    "rizq": 9,
+    "heart": 5,
+    "know": 2,
+    "honor": 2,
+    "hard": 1,
+    "worship": 1
+   },
    "times": [
     {
      "cat": "t_fajr",
@@ -982,6 +1051,9 @@
     "t_salah",
     "t_juma"
    ],
+   "catW": {
+    "heart": 1
+   },
    "times": [
     {
      "cat": "t_salah",
@@ -1032,6 +1104,11 @@
     "honor",
     "patience"
    ],
+   "catW": {
+    "heart": 1,
+    "honor": 1,
+    "patience": 1
+   },
    "times": [],
    "pages": "27"
   },
@@ -1092,6 +1169,11 @@
     "heart",
     "success"
    ],
+   "catW": {
+    "rizq": 2,
+    "heart": 2,
+    "success": 1
+   },
    "times": [],
    "pages": "27–28"
   },
@@ -1134,6 +1216,10 @@
     "rizq",
     "worship"
    ],
+   "catW": {
+    "rizq": 2,
+    "worship": 1
+   },
    "times": [],
    "pages": "28"
   },
@@ -1173,6 +1259,11 @@
     "honor",
     "worship"
    ],
+   "catW": {
+    "rizq": 7,
+    "honor": 1,
+    "worship": 1
+   },
    "times": [],
    "pages": "28–29"
   },
@@ -1211,6 +1302,10 @@
     "forgive",
     "worship"
    ],
+   "catW": {
+    "forgive": 6,
+    "worship": 1
+   },
    "times": [],
    "pages": "29"
   },
@@ -1268,6 +1363,16 @@
     "hard",
     "t_salah"
    ],
+   "catW": {
+    "rizq": 1,
+    "forgive": 8,
+    "dua": 1,
+    "health": 2,
+    "protect": 2,
+    "heart": 3,
+    "patience": 2,
+    "hard": 1
+   },
    "times": [
     {
      "cat": "t_salah",
@@ -1322,6 +1427,11 @@
     "t_juma",
     "t_night"
    ],
+   "catW": {
+    "rizq": 1,
+    "protect": 1,
+    "worship": 2
+   },
    "times": [
     {
      "cat": "t_juma",
@@ -1378,6 +1488,11 @@
     "protect",
     "honor"
    ],
+   "catW": {
+    "dua": 1,
+    "protect": 2,
+    "honor": 2
+   },
    "times": [],
    "pages": "30"
   },
@@ -1421,6 +1536,9 @@
    "cats": [
     "akhirah"
    ],
+   "catW": {
+    "akhirah": 1
+   },
    "times": [],
    "pages": "30–31"
   },
@@ -1465,6 +1583,12 @@
     "patience",
     "worship"
    ],
+   "catW": {
+    "protect": 1,
+    "honor": 6,
+    "patience": 1,
+    "worship": 1
+   },
    "times": [],
    "pages": "31"
   },
@@ -1508,6 +1632,11 @@
     "heart",
     "patience"
    ],
+   "catW": {
+    "health": 1,
+    "heart": 1,
+    "patience": 1
+   },
    "times": [],
    "pages": "31"
   },
@@ -1547,6 +1676,11 @@
     "heart",
     "honor"
    ],
+   "catW": {
+    "protect": 1,
+    "heart": 1,
+    "honor": 1
+   },
    "times": [],
    "pages": "31–32"
   },
@@ -1586,6 +1720,11 @@
     "honor",
     "worship"
    ],
+   "catW": {
+    "know": 1,
+    "honor": 1,
+    "worship": 1
+   },
    "times": [],
    "pages": "32"
   },
@@ -1627,6 +1766,13 @@
     "hard",
     "akhirah"
    ],
+   "catW": {
+    "rizq": 2,
+    "honor": 1,
+    "success": 1,
+    "hard": 1,
+    "akhirah": 1
+   },
    "times": [],
    "pages": "32"
   },
@@ -1682,6 +1828,13 @@
     "patience",
     "hard"
    ],
+   "catW": {
+    "rizq": 5,
+    "protect": 3,
+    "heart": 1,
+    "patience": 1,
+    "hard": 1
+   },
    "times": [],
    "pages": "32–33"
   },
@@ -1723,6 +1876,9 @@
    "cats": [
     "health"
    ],
+   "catW": {
+    "health": 1
+   },
    "times": [],
    "pages": "33"
   },
@@ -1785,6 +1941,13 @@
     "worship",
     "t_start"
    ],
+   "catW": {
+    "health": 4,
+    "protect": 1,
+    "success": 1,
+    "hard": 1,
+    "worship": 2
+   },
    "times": [
     {
      "cat": "t_start",
@@ -1835,6 +1998,12 @@
     "know",
     "success"
    ],
+   "catW": {
+    "rizq": 2,
+    "dua": 1,
+    "know": 1,
+    "success": 6
+   },
    "times": [],
    "pages": "34–35"
   },
@@ -1876,6 +2045,11 @@
     "patience",
     "hard"
    ],
+   "catW": {
+    "protect": 2,
+    "patience": 1,
+    "hard": 1
+   },
    "times": [],
    "pages": "35"
   },
@@ -1917,6 +2091,11 @@
     "heart",
     "worship"
    ],
+   "catW": {
+    "protect": 1,
+    "heart": 1,
+    "worship": 1
+   },
    "times": [],
    "pages": "35"
   },
@@ -1958,6 +2137,13 @@
     "family",
     "worship"
    ],
+   "catW": {
+    "rizq": 2,
+    "dua": 1,
+    "heart": 1,
+    "family": 1,
+    "worship": 1
+   },
    "times": [],
    "pages": "35"
   },
@@ -1997,6 +2183,11 @@
     "patience",
     "hard"
    ],
+   "catW": {
+    "protect": 2,
+    "patience": 1,
+    "hard": 1
+   },
    "times": [],
    "pages": "36"
   },
@@ -2066,6 +2257,12 @@
     "t_salah",
     "t_fast"
    ],
+   "catW": {
+    "rizq": 1,
+    "health": 1,
+    "honor": 9,
+    "hard": 1
+   },
    "times": [
     {
      "cat": "t_fajr",
@@ -2141,6 +2338,13 @@
     "hard",
     "worship"
    ],
+   "catW": {
+    "health": 1,
+    "heart": 1,
+    "honor": 6,
+    "hard": 1,
+    "worship": 1
+   },
    "times": [],
    "pages": "37"
   },
@@ -2174,6 +2378,9 @@
    "cats": [
     "worship"
    ],
+   "catW": {
+    "worship": 1
+   },
    "times": [],
    "pages": "37"
   },
@@ -2212,6 +2419,10 @@
     "rizq",
     "worship"
    ],
+   "catW": {
+    "rizq": 2,
+    "worship": 1
+   },
    "times": [],
    "pages": "37"
   },
@@ -2249,6 +2460,13 @@
     "hard",
     "worship"
    ],
+   "catW": {
+    "rizq": 1,
+    "health": 1,
+    "patience": 1,
+    "hard": 1,
+    "worship": 1
+   },
    "times": [],
    "pages": "37"
   },
@@ -2299,6 +2517,11 @@
     "success",
     "t_start"
    ],
+   "catW": {
+    "rizq": 2,
+    "know": 2,
+    "success": 3
+   },
    "times": [
     {
      "cat": "t_start",
@@ -2350,6 +2573,10 @@
     "dua",
     "honor"
    ],
+   "catW": {
+    "dua": 7,
+    "honor": 1
+   },
    "times": [],
    "pages": "38"
   },
@@ -2396,6 +2623,11 @@
     "heart",
     "akhirah"
    ],
+   "catW": {
+    "rizq": 2,
+    "heart": 1,
+    "akhirah": 6
+   },
    "times": [],
    "pages": "38–39"
   },
@@ -2430,6 +2662,10 @@
     "rizq",
     "worship"
    ],
+   "catW": {
+    "rizq": 6,
+    "worship": 1
+   },
    "times": [],
    "pages": "39"
   },
@@ -2490,6 +2726,11 @@
     "t_fajr",
     "t_salah"
    ],
+   "catW": {
+    "protect": 3,
+    "heart": 1,
+    "honor": 5
+   },
    "times": [
     {
      "cat": "t_fajr",
@@ -2550,6 +2791,12 @@
     "honor",
     "akhirah"
    ],
+   "catW": {
+    "health": 1,
+    "protect": 1,
+    "honor": 7,
+    "akhirah": 1
+   },
    "times": [],
    "pages": "40"
   },
@@ -2621,6 +2868,15 @@
     "hard",
     "worship"
    ],
+   "catW": {
+    "rizq": 4,
+    "dua": 1,
+    "health": 2,
+    "protect": 1,
+    "know": 1,
+    "hard": 2,
+    "worship": 1
+   },
    "times": [],
    "pages": "40–41"
   },
@@ -2658,6 +2914,9 @@
    "cats": [
     "protect"
    ],
+   "catW": {
+    "protect": 1
+   },
    "times": [],
    "pages": "41–42"
   },
@@ -2697,6 +2956,11 @@
     "protect",
     "success"
    ],
+   "catW": {
+    "rizq": 1,
+    "protect": 1,
+    "success": 1
+   },
    "times": [],
    "pages": "42"
   },
@@ -2745,6 +3009,12 @@
     "heart",
     "worship"
    ],
+   "catW": {
+    "forgive": 1,
+    "protect": 1,
+    "heart": 1,
+    "worship": 2
+   },
    "times": [],
    "pages": "42"
   },
@@ -2783,6 +3053,10 @@
     "heart",
     "family"
    ],
+   "catW": {
+    "heart": 1,
+    "family": 1
+   },
    "times": [],
    "pages": "42"
   },
@@ -2825,6 +3099,12 @@
     "heart",
     "hard"
    ],
+   "catW": {
+    "health": 1,
+    "protect": 1,
+    "heart": 6,
+    "hard": 1
+   },
    "times": [],
    "pages": "43"
   },
@@ -2864,6 +3144,11 @@
     "hard",
     "akhirah"
    ],
+   "catW": {
+    "patience": 1,
+    "hard": 1,
+    "akhirah": 1
+   },
    "times": [],
    "pages": "43"
   },
@@ -2901,6 +3186,9 @@
    "cats": [
     "protect"
    ],
+   "catW": {
+    "protect": 2
+   },
    "times": [],
    "pages": "43"
   },
@@ -2938,6 +3226,10 @@
     "honor",
     "t_fast"
    ],
+   "catW": {
+    "family": 1,
+    "honor": 1
+   },
    "times": [
     {
      "cat": "t_fast",
@@ -2994,6 +3286,13 @@
     "success",
     "worship"
    ],
+   "catW": {
+    "protect": 1,
+    "family": 1,
+    "honor": 1,
+    "success": 1,
+    "worship": 1
+   },
    "times": [],
    "pages": "44"
   },
@@ -3035,6 +3334,11 @@
     "protect",
     "know"
    ],
+   "catW": {
+    "rizq": 1,
+    "protect": 1,
+    "know": 5
+   },
    "times": [],
    "pages": "44"
   },
@@ -3072,6 +3376,9 @@
    "cats": [
     "dua"
    ],
+   "catW": {
+    "dua": 1
+   },
    "times": [],
    "pages": "45"
   },
@@ -3118,6 +3425,13 @@
     "heart",
     "success"
    ],
+   "catW": {
+    "rizq": 1,
+    "health": 2,
+    "protect": 1,
+    "heart": 1,
+    "success": 2
+   },
    "times": [],
    "pages": "45"
   },
@@ -3173,6 +3487,13 @@
     "patience",
     "hard"
    ],
+   "catW": {
+    "health": 2,
+    "heart": 1,
+    "know": 3,
+    "patience": 1,
+    "hard": 1
+   },
    "times": [],
    "pages": "45–46"
   },
@@ -3211,6 +3532,10 @@
     "health",
     "heart"
    ],
+   "catW": {
+    "health": 1,
+    "heart": 1
+   },
    "times": [],
    "pages": "46"
   },
@@ -3249,6 +3574,10 @@
     "protect",
     "heart"
    ],
+   "catW": {
+    "protect": 1,
+    "heart": 2
+   },
    "times": [],
    "pages": "46"
   },
@@ -3302,6 +3631,10 @@
     "t_salah",
     "t_fast"
    ],
+   "catW": {
+    "rizq": 7,
+    "know": 1
+   },
    "times": [
     {
      "cat": "t_fajr",
@@ -3371,6 +3704,13 @@
     "worship",
     "t_night"
    ],
+   "catW": {
+    "dua": 1,
+    "protect": 3,
+    "know": 5,
+    "hard": 1,
+    "worship": 1
+   },
    "times": [
     {
      "cat": "t_night",
@@ -3426,6 +3766,10 @@
     "heart",
     "family"
    ],
+   "catW": {
+    "heart": 1,
+    "family": 1
+   },
    "times": [],
    "pages": "48"
   },
@@ -3484,6 +3828,11 @@
     "akhirah",
     "t_salah"
    ],
+   "catW": {
+    "rizq": 1,
+    "honor": 1,
+    "akhirah": 1
+   },
    "times": [
     {
      "cat": "t_salah",
@@ -3560,6 +3909,15 @@
     "worship",
     "t_salah"
    ],
+   "catW": {
+    "rizq": 2,
+    "health": 1,
+    "protect": 2,
+    "heart": 1,
+    "patience": 1,
+    "hard": 2,
+    "worship": 1
+   },
    "times": [
     {
      "cat": "t_salah",
@@ -3604,6 +3962,10 @@
     "rizq",
     "protect"
    ],
+   "catW": {
+    "rizq": 2,
+    "protect": 1
+   },
    "times": [],
    "pages": "49"
   },
@@ -3644,6 +4006,12 @@
     "patience",
     "hard"
    ],
+   "catW": {
+    "dua": 1,
+    "success": 1,
+    "patience": 1,
+    "hard": 1
+   },
    "times": [],
    "pages": "49"
   },
@@ -3687,6 +4055,15 @@
     "patience",
     "hard"
    ],
+   "catW": {
+    "rizq": 1,
+    "protect": 1,
+    "heart": 1,
+    "honor": 1,
+    "success": 1,
+    "patience": 7,
+    "hard": 1
+   },
    "times": [],
    "pages": "49"
   },
@@ -3728,6 +4105,9 @@
    "cats": [
     "rizq"
    ],
+   "catW": {
+    "rizq": 7
+   },
    "times": [],
    "pages": "50"
   },
@@ -3776,6 +4156,11 @@
     "honor",
     "hard"
    ],
+   "catW": {
+    "health": 2,
+    "honor": 5,
+    "hard": 1
+   },
    "times": [],
    "pages": "50"
   },
@@ -3823,6 +4208,10 @@
     "rizq",
     "heart"
    ],
+   "catW": {
+    "rizq": 1,
+    "heart": 1
+   },
    "times": [],
    "pages": "50"
   },
@@ -3881,6 +4270,12 @@
     "protect",
     "success"
    ],
+   "catW": {
+    "forgive": 7,
+    "dua": 1,
+    "protect": 1,
+    "success": 1
+   },
    "times": [],
    "pages": "51"
   },
@@ -3921,6 +4316,12 @@
     "honor",
     "hard"
    ],
+   "catW": {
+    "protect": 1,
+    "know": 5,
+    "honor": 1,
+    "hard": 1
+   },
    "times": [],
    "pages": "51"
   },
@@ -3979,6 +4380,11 @@
     "honor",
     "worship"
    ],
+   "catW": {
+    "heart": 2,
+    "honor": 8,
+    "worship": 1
+   },
    "times": [],
    "pages": "51–52"
   },
@@ -4019,6 +4425,10 @@
     "hard",
     "t_salah"
    ],
+   "catW": {
+    "protect": 1,
+    "hard": 1
+   },
    "times": [
     {
      "cat": "t_salah",
@@ -4075,6 +4485,14 @@
     "worship",
     "t_fajr"
    ],
+   "catW": {
+    "rizq": 2,
+    "protect": 1,
+    "heart": 6,
+    "honor": 1,
+    "hard": 1,
+    "worship": 1
+   },
    "times": [
     {
      "cat": "t_fajr",
@@ -4149,6 +4567,11 @@
     "akhirah",
     "t_night"
    ],
+   "catW": {
+    "heart": 1,
+    "family": 1,
+    "akhirah": 1
+   },
    "times": [
     {
      "cat": "t_night",
@@ -4199,6 +4622,11 @@
     "honor",
     "hard"
    ],
+   "catW": {
+    "protect": 1,
+    "honor": 1,
+    "hard": 1
+   },
    "times": [],
    "pages": "54"
   },
@@ -4267,6 +4695,14 @@
     "honor",
     "patience"
    ],
+   "catW": {
+    "rizq": 5,
+    "health": 1,
+    "heart": 1,
+    "know": 6,
+    "honor": 1,
+    "patience": 1
+   },
    "times": [],
    "pages": "54–55"
   },
@@ -4312,6 +4748,10 @@
     "dua",
     "heart"
    ],
+   "catW": {
+    "dua": 1,
+    "heart": 2
+   },
    "times": [],
    "pages": "55"
   },
@@ -4364,6 +4804,15 @@
     "t_night",
     "t_wudu"
    ],
+   "catW": {
+    "rizq": 2,
+    "dua": 1,
+    "protect": 1,
+    "heart": 1,
+    "success": 1,
+    "hard": 1,
+    "worship": 1
+   },
    "times": [
     {
      "cat": "t_salah",
@@ -4458,6 +4907,14 @@
     "t_salah",
     "t_night"
    ],
+   "catW": {
+    "rizq": 3,
+    "protect": 1,
+    "heart": 2,
+    "success": 8,
+    "patience": 5,
+    "worship": 1
+   },
    "times": [
     {
      "cat": "t_fajr",
@@ -4529,6 +4986,11 @@
     "patience",
     "hard"
    ],
+   "catW": {
+    "know": 1,
+    "patience": 1,
+    "hard": 1
+   },
    "times": [],
    "pages": "56–57"
   },
@@ -4579,6 +5041,10 @@
     "success",
     "t_wudu"
    ],
+   "catW": {
+    "heart": 1,
+    "success": 1
+   },
    "times": [
     {
      "cat": "t_wudu",
@@ -4623,6 +5089,10 @@
     "know",
     "success"
    ],
+   "catW": {
+    "know": 7,
+    "success": 1
+   },
    "times": [],
    "pages": "57"
   },
@@ -4688,6 +5158,13 @@
     "worship",
     "t_fajr"
    ],
+   "catW": {
+    "health": 1,
+    "protect": 1,
+    "heart": 4,
+    "success": 1,
+    "worship": 1
+   },
    "times": [
     {
      "cat": "t_fajr",
@@ -4782,6 +5259,16 @@
     "patience",
     "hard"
    ],
+   "catW": {
+    "rizq": 1,
+    "health": 1,
+    "protect": 6,
+    "heart": 2,
+    "know": 1,
+    "family": 2,
+    "patience": 6,
+    "hard": 2
+   },
    "times": [],
    "pages": "58–60"
   },
@@ -4828,6 +5315,12 @@
     "t_night",
     "t_fast"
    ],
+   "catW": {
+    "family": 1,
+    "honor": 1,
+    "akhirah": 1,
+    "worship": 1
+   },
    "times": [
     {
      "cat": "t_night",
@@ -4891,6 +5384,12 @@
     "patience",
     "t_fajr"
    ],
+   "catW": {
+    "rizq": 1,
+    "health": 1,
+    "honor": 2,
+    "patience": 2
+   },
    "times": [
     {
      "cat": "t_fajr",
@@ -4944,6 +5443,11 @@
     "protect",
     "heart"
    ],
+   "catW": {
+    "health": 1,
+    "protect": 1,
+    "heart": 1
+   },
    "times": [],
    "pages": "61"
   },
@@ -4983,6 +5487,11 @@
     "dua",
     "protect"
    ],
+   "catW": {
+    "rizq": 1,
+    "dua": 1,
+    "protect": 1
+   },
    "times": [],
    "pages": "62"
   },
@@ -5030,6 +5539,12 @@
     "hard",
     "akhirah"
    ],
+   "catW": {
+    "dua": 1,
+    "protect": 1,
+    "hard": 2,
+    "akhirah": 5
+   },
    "times": [],
    "pages": "62"
   },
@@ -5067,6 +5582,9 @@
    "cats": [
     "protect"
    ],
+   "catW": {
+    "protect": 7
+   },
    "times": [],
    "pages": "62"
   },
@@ -5111,6 +5629,12 @@
     "family",
     "worship"
    ],
+   "catW": {
+    "rizq": 1,
+    "heart": 1,
+    "family": 1,
+    "worship": 7
+   },
    "times": [],
    "pages": "62–63"
   },
@@ -5152,6 +5676,13 @@
     "hard",
     "worship"
    ],
+   "catW": {
+    "rizq": 1,
+    "health": 1,
+    "protect": 1,
+    "hard": 1,
+    "worship": 1
+   },
    "times": [],
    "pages": "63"
   },
@@ -5214,6 +5745,12 @@
     "t_salah",
     "t_juma"
    ],
+   "catW": {
+    "protect": 1,
+    "know": 1,
+    "honor": 1,
+    "patience": 1
+   },
    "times": [
     {
      "cat": "t_fajr",

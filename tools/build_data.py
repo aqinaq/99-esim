@@ -147,6 +147,11 @@ for s in P["sections"]:
     meaning = t["meaning"].strip()
     blob = " ".join([meaning] + [v["text"] for v in virtues]).lower()
     cats = [cid for cid, rx in cat_re if rx.search(blob)]
+    # категорияның салмағы: мағынасында болса +5, әр қасиетте кездессе +1 (таныстырудағы ұсыныс үшін)
+    cat_w = {}
+    for cid, rx in cat_re:
+        w = (5 if rx.search(meaning.lower()) else 0) + sum(1 for v in virtues if rx.search(v["text"].lower()))
+        if w: cat_w[cid] = w
     times = []  # [{cat, item, phrase}]
     for idx, v in enumerate(virtues, 1):
         for cid, rx in time_re:
@@ -167,7 +172,7 @@ for s in P["sections"]:
         "rom": ROM[t["no"]].replace("ʿ", "‘").replace("ʾ", "’"), "romSay": rom_say(t["no"]).replace("ʿ", "‘").replace("ʾ", "’"),
         "meaning": meaning.rstrip("."),
         "say": "Я, " + re.sub(r"^(Әл|Ал|Ар|Ас|Аз|Ад|Ән|Әт|Әш|Әс|Әр)-", "", re.sub(r"\s*\(.*?\)", "", tr)),
-        "virtues": virtues, "counters": clist, "cats": cats, "times": times,
+        "virtues": virtues, "counters": clist, "cats": cats, "catW": cat_w, "times": times,
         "pages": f"{pages[0]}–{pages[-1]}" if len(pages) > 1 and pages[0] != pages[-1] else str(pages[0]),
     })
 

@@ -1215,3 +1215,122 @@ body { letter-spacing: -.1px; }
   filter: drop-shadow(0 6px 14px rgba(0,0,0,.45));
 }
 .splash-sub { font-family: "Montserrat Alternates", sans-serif; color: #cdd6d9; }
+
+/* =====================================================================
+   UX жақсартулары
+   ===================================================================== */
+/* мәтін өлшемі баптауы */
+#app { zoom: var(--app-zoom, 1); }
+/* оқылуы: ұсақ мәтінді үлкейту, сұрды қоюлату */
+:root { --muted: #5d6d75; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --muted: #9aa4b5; } }
+:root[data-theme="dark"] { --muted: #9aa4b5; }
+.nrow-sub, .lt-note, .lt-sub, .hint, .chart-cap, .sg-note { font-size: 13px; }
+.tabbar a { font-size: 11px; }
+.stats3 span, .stats-grid span, .cal-stats span, .ach small, .story-tr { font-size: 12px; }
+.list-head { font-size: 13.5px; }
+
+/* іздеу + сүзгі */
+.search-row { display: flex; gap: 8px; margin-top: 12px; align-items: center; }
+.search-row .search { flex: 1; }
+.filter-btn { flex: none; height: 40px; display: flex; align-items: center; gap: 6px; padding: 0 12px; border-radius: 12px; border: 1px solid var(--line);
+  background: var(--surface); color: var(--ink); font: 600 14px var(--ui); cursor: pointer; }
+.filter-btn svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+.filter-btn.on { background: var(--emerald); color: var(--on-accent); border-color: transparent; }
+.active-filter { display: flex; align-items: center; gap: 8px; margin-top: 10px; font-weight: 700; font-size: 14px; }
+.active-filter .chip { padding: 4px 10px; }
+
+/* бастау картасы (бірінші рет) */
+.start-card { width: 100%; display: grid; grid-template-columns: 1fr auto; text-align: left; gap: 2px 10px; margin-top: 14px; padding: 14px 16px; border-radius: 18px;
+  border: 0; cursor: pointer; background: var(--emerald); color: var(--on-accent); font-family: var(--ui); }
+.start-card b { font-size: 17px; } .start-card span { font-size: 13.5px; opacity: .85; grid-column: 1; } .start-card i { grid-row: 1 / 3; grid-column: 2; align-self: center; font-style: normal; font-size: 24px; }
+
+/* бүгін картасы */
+.today-card { margin-top: 14px; border-radius: 18px; background: var(--surface); border: 1px solid var(--line); box-shadow: var(--shadow-sm); overflow: hidden; }
+.tc-name { display: flex; align-items: center; gap: 14px; padding: 12px 14px; text-decoration: none; }
+.tc-ar { font-family: var(--ar); font-size: 32px; color: var(--emerald); line-height: 1.6; min-width: 72px; text-align: center; }
+.tc-txt { display: grid; gap: 1px; min-width: 0; }
+.tc-txt small { font-size: 12px; font-weight: 700; color: var(--emerald); }
+.tc-txt b { font-size: 16px; } .tc-txt span { font-size: 13px; color: var(--muted); }
+.tc-sg { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 11px 14px; border-top: .5px solid var(--hair); text-decoration: none; }
+.tc-sg b { display: block; font-size: 14.5px; } .tc-sg small { font-size: 12.5px; color: var(--muted); } .tc-sg i { font-style: normal; color: var(--muted); font-size: 20px; }
+
+/* төменнен шығатын тақта */
+.sheet-wrap { position: fixed; inset: 0; z-index: 80; }
+.sheet-bg { position: absolute; inset: 0; background: rgba(0,0,0,.35); opacity: 0; transition: opacity .3s; }
+.sheet { position: absolute; left: 0; right: 0; bottom: 0; max-height: 82vh; overflow: auto; padding: 6px 16px calc(20px + var(--safe-b));
+  background: var(--surface-solid); border-radius: 22px 22px 0 0; box-shadow: 0 -10px 40px rgba(0,0,0,.2);
+  transform: translateY(100%); transition: transform .38s cubic-bezier(.2,.9,.25,1); }
+.sheet-wrap.open .sheet { transform: none; } .sheet-wrap.open .sheet-bg { opacity: 1; }
+.sheet-grab { width: 40px; height: 5px; border-radius: 3px; background: var(--hair); margin: 4px auto 8px; }
+.sheet-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
+.sheet-head b { font-size: 18px; }
+.sheet-x { border: 0; background: var(--surface-2); width: 30px; height: 30px; border-radius: 50%; color: var(--ink-2); cursor: pointer; }
+.sheet-sec { font-size: 13px; font-weight: 700; color: var(--muted); margin: 14px 2px 8px; }
+.chip-wrap { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip-wrap .chip { font-size: 14px; padding: 8px 12px; }
+.sheet-clear { margin-top: 16px; width: 100%; }
+
+/* есім беті */
+.pill-row { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; margin: 10px -16px 0; padding: 2px 16px; justify-content: safe center; }
+.pill-row::-webkit-scrollbar { display: none; }
+.pill-row .pill, .pill-row .tpill { flex: none; padding: 6px 11px; font-size: 12.5px; text-decoration: none; }
+.cpick { display: grid; gap: 6px; margin-top: 12px; }
+.cpick button { display: grid; gap: 2px; text-align: left; padding: 10px 12px; border-radius: 14px; border: 1.5px solid var(--hair); background: var(--surface); color: var(--ink); cursor: pointer; font-family: var(--ui); transition: border-color .2s, background .2s; }
+.cpick button b { font-size: 17px; font-weight: 800; } .cpick button b small { font-size: 13px; font-weight: 600; color: var(--muted); }
+.cpick button span { font-size: 13px; color: var(--ink-2); line-height: 1.4; }
+.cpick button[aria-pressed="true"] { border-color: var(--emerald); background: color-mix(in srgb, var(--emerald) 9%, var(--surface)); }
+.cpick button.done b { color: var(--done); }
+.cp-when { display: flex !important; flex-wrap: wrap; gap: 4px; margin-top: 4px; }
+.zikr-label .cp-when { margin-top: 6px; }
+.big-cta { width: 100%; padding: 14px; font-size: 16px; border-radius: 16px; margin-top: 4px; }
+.note-block textarea { margin-top: 2px; }
+
+/* хабарлама картасы */
+.notice { display: grid; gap: 4px; padding: 14px 16px; border-radius: 18px; margin-top: 14px; background: color-mix(in srgb, var(--gold-2) 16%, var(--surface)); border: 1px solid color-mix(in srgb, var(--gold-2) 35%, transparent); }
+.notice b { font-size: 15px; } .notice span { font-size: 13.5px; color: var(--ink-2); }
+.notice-btns { display: flex; gap: 8px; margin-top: 8px; }
+.center { display: flex; justify-content: center; margin: 4px 0 10px; }
+
+/* баптаулар */
+.srow { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; padding: 13px 16px; text-align: left; text-decoration: none; color: var(--ink);
+  background: none; border: 0; font-family: var(--ui); cursor: pointer; }
+.srow + .srow, .srow + input + .srow { border-top: .5px solid var(--hair); }
+.srow span { display: grid; gap: 2px; } .srow b { font-size: 15.5px; font-weight: 600; } .srow small { font-size: 12.5px; color: var(--muted); }
+.srow i { font-style: normal; color: var(--muted); font-size: 22px; }
+.ios-switch { appearance: none; -webkit-appearance: none; width: 51px; height: 31px; border-radius: 16px; background: var(--surface-2); position: relative; cursor: pointer; flex: none; transition: background .25s; }
+.ios-switch::after { content: ""; position: absolute; top: 2px; left: 2px; width: 27px; height: 27px; border-radius: 50%; background: #fff; box-shadow: 0 2px 6px rgba(0,0,0,.25); transition: transform .28s cubic-bezier(.2,.9,.25,1); }
+.ios-switch:checked { background: #34c759; } .ios-switch:checked::after { transform: translateX(20px); }
+.seg.wide { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 0; padding: 3px; border-radius: 12px; background: var(--surface-2); margin-top: 4px; }
+.seg.wide button, .seg.wide .segl { border: 0; border-radius: 9px; padding: 8px 4px; font-size: 13.5px; font-weight: 600; background: none; color: var(--ink-2); text-align: center; text-decoration: none; cursor: pointer; }
+.seg.wide [aria-pressed="true"] { background: var(--surface-solid); color: var(--ink) !important; box-shadow: 0 1px 4px rgba(0,0,0,.12) !important; }
+.fav-seg { margin: 14px 0 4px; }
+
+/* таныстыру */
+.onb { position: fixed; inset: 0; z-index: 90; display: grid; place-items: end center; background: rgba(0,0,0,.4); opacity: 0; transition: opacity .3s; }
+.onb.open { opacity: 1; }
+.onb-card { width: 100%; max-width: 560px; max-height: 92vh; overflow: auto; padding: 22px 18px calc(22px + var(--safe-b)); border-radius: 24px 24px 0 0;
+  background: var(--surface-solid); color: var(--ink); transform: translateY(40px); transition: transform .4s cubic-bezier(.2,.9,.25,1); }
+.onb.open .onb-card { transform: none; }
+.onb-step { font-size: 12px; font-weight: 700; color: var(--emerald); }
+.onb h2 { margin: 6px 0 6px; font-size: 24px; font-weight: 800; letter-spacing: -.6px; }
+.onb p { margin: 0 0 14px; color: var(--ink-2); font-size: 15px; line-height: 1.5; }
+.onb-chips .chip { font-size: 14.5px; padding: 9px 13px; }
+.onb-btns { display: flex; gap: 10px; justify-content: space-between; margin-top: 18px; }
+.onb-btns .btn { flex: 1; padding: 13px; font-size: 15px; }
+.onb-btns .btn:disabled { opacity: .4; }
+.onb-list { display: grid; gap: 8px; }
+.onb-item { display: grid; grid-template-columns: auto 54px 1fr; gap: 10px; align-items: center; padding: 10px; border-radius: 16px; background: var(--surface-2); cursor: pointer; }
+.onb-item input { width: 22px; height: 22px; accent-color: var(--emerald); }
+.onb-txt { display: grid; gap: 1px; min-width: 0; } .onb-txt b { font-size: 15.5px; } .onb-txt small { font-size: 12.5px; color: var(--muted); }
+.onb-txt em { font-style: normal; font-size: 12.5px; color: var(--ink-2); line-height: 1.35; }
+.onb-tips { padding-left: 1.1em; margin: 0; line-height: 1.6; font-size: 14.5px; color: var(--ink-2); }
+.onb-tips li { margin-bottom: 6px; }
+/* тақта мен таныстыру: тұтас фон */
+:root { --sheet-bg: #ffffff; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --sheet-bg: #141922; } }
+:root[data-theme="dark"] { --sheet-bg: #141922; }
+.onb-card, .sheet { background: var(--sheet-bg); }
+.onb-chips { gap: 7px; }
+.onb-chips .chip { font-size: 13px; padding: 7px 11px; }
+.onb-item, .cpick button { background: color-mix(in srgb, var(--ink) 5%, var(--sheet-bg)); }
