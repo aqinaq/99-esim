@@ -603,8 +603,8 @@ body.in-tasbih .tabbar { transform: translate(-50%, 30px); }
   padding: calc(14px + var(--safe-t)) 16px calc(22px + var(--safe-b));
   background: radial-gradient(120% 80% at 50% 30%, #12302c, #070d10 70%); color: #eef0ea;
   touch-action: manipulation; user-select: none; -webkit-user-select: none; overflow: hidden;
-  animation: tsin .5s var(--ease);
 }
+.tasbih.enter { animation: tsin .5s var(--ease); }
 @keyframes tsin { from { opacity: 0; transform: scale(1.03); } to { opacity: 1; transform: none; } }
 .tasbih.done { background: radial-gradient(120% 80% at 50% 30%, #173a28, #070d10 70%); }
 .ts-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
@@ -1334,3 +1334,68 @@ body { letter-spacing: -.1px; }
 .onb-chips { gap: 7px; }
 .onb-chips .chip { font-size: 13px; padding: 7px 11px; }
 .onb-item, .cpick button { background: color-mix(in srgb, var(--ink) 5%, var(--sheet-bg)); }
+
+/* =====================================================================
+   Тәспих беті: жарық тақырыпта Liquid Glass (түнгіде Aurora қалады)
+   ===================================================================== */
+:root[data-theme="light"] .tasbih { background: var(--mesh); color: var(--ink); }
+:root[data-theme="light"] .tasbih.done { background: radial-gradient(120% 70% at 50% 30%, rgba(5,150,105,.14), transparent 70%), var(--mesh); }
+:root[data-theme="light"] .ts-btn { background: rgba(255,255,255,.6); border-color: rgba(255,255,255,.85); color: var(--ink); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); box-shadow: 0 2px 10px rgba(20,50,70,.08); }
+:root[data-theme="light"] .ts-seg button { border-color: rgba(12,27,34,.12); color: var(--ink-2); background: rgba(255,255,255,.45); }
+:root[data-theme="light"] .ts-seg button[aria-pressed="true"] { background: var(--emerald); color: #fff; border-color: var(--emerald); }
+:root[data-theme="light"] .ts-ar { background: var(--calli); -webkit-background-clip: text; background-clip: text; color: transparent; text-shadow: none; }
+:root[data-theme="light"] .ts-say { color: var(--ink-2); }
+:root[data-theme="light"] .ts-rom { color: var(--gold); }
+:root[data-theme="light"] .ts-track { stroke: rgba(12,27,34,.08); }
+:root[data-theme="light"] .ts-prog { stroke: var(--emerald); }
+:root[data-theme="light"] .tasbih.done .ts-prog { stroke: var(--done); }
+:root[data-theme="light"] .ts-count { color: var(--ink); }
+:root[data-theme="light"] .ts-of { color: var(--muted); }
+:root[data-theme="light"] .tasbih.done .ts-of { color: var(--done); }
+:root[data-theme="light"] .ts-hint, :root[data-theme="light"] .ts-last { color: var(--muted); }
+:root[data-theme="light"] .ts-ring::before { content: ""; position: absolute; inset: 9%; border-radius: 50%; background: rgba(255,255,255,.55); border: 1px solid rgba(255,255,255,.85);
+  box-shadow: inset 0 1.5px 0 rgba(255,255,255,.95), 0 18px 40px -16px rgba(124,58,237,.35); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); }
+:root[data-theme="light"] .ts-ring > * { position: relative; }
+:root[data-theme="light"] .ts-ring svg { position: absolute; }
+:root[data-theme="light"] .ts-timer { background: rgba(255,255,255,.55); border-color: rgba(255,255,255,.85); box-shadow: 0 2px 10px rgba(20,50,70,.08); }
+:root[data-theme="light"] .ts-time { color: var(--ink); }
+:root[data-theme="light"] .ts-pace { color: var(--muted); }
+:root[data-theme="light"] .ts-tbtn { background: rgba(12,27,34,.06); color: var(--ink); }
+:root[data-theme="light"] .ts-setinfo b { color: var(--ink); }
+:root[data-theme="light"] .ts-dots i { background: rgba(12,27,34,.15); }
+:root[data-theme="light"] .ts-dots i.d { background: var(--done); }
+:root[data-theme="light"] .ts-dots i.c { background: var(--gold-2); }
+:root[data-theme="light"] .ts-ripple { background: rgba(13,148,136,.35); }
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) .tasbih { background: var(--mesh); color: var(--ink); }
+  :root:not([data-theme="dark"]) .tasbih.done { background: radial-gradient(120% 70% at 50% 30%, rgba(5,150,105,.14), transparent 70%), var(--mesh); }
+  :root:not([data-theme="dark"]) .ts-btn { background: rgba(255,255,255,.6); border-color: rgba(255,255,255,.85); color: var(--ink); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); box-shadow: 0 2px 10px rgba(20,50,70,.08); }
+  :root:not([data-theme="dark"]) .ts-seg button { border-color: rgba(12,27,34,.12); color: var(--ink-2); background: rgba(255,255,255,.45); }
+  :root:not([data-theme="dark"]) .ts-seg button[aria-pressed="true"] { background: var(--emerald); color: #fff; border-color: var(--emerald); }
+  :root:not([data-theme="dark"]) .ts-ar { background: var(--calli); -webkit-background-clip: text; background-clip: text; color: transparent; text-shadow: none; }
+  :root:not([data-theme="dark"]) .ts-say { color: var(--ink-2); }
+  :root:not([data-theme="dark"]) .ts-rom { color: var(--gold); }
+  :root:not([data-theme="dark"]) .ts-track { stroke: rgba(12,27,34,.08); }
+  :root:not([data-theme="dark"]) .ts-prog { stroke: var(--emerald); }
+  :root:not([data-theme="dark"]) .tasbih.done .ts-prog { stroke: var(--done); }
+  :root:not([data-theme="dark"]) .ts-count { color: var(--ink); }
+  :root:not([data-theme="dark"]) .ts-of { color: var(--muted); }
+  :root:not([data-theme="dark"]) .tasbih.done .ts-of { color: var(--done); }
+  :root:not([data-theme="dark"]) .ts-hint, :root:not([data-theme="dark"]) .ts-last { color: var(--muted); }
+  :root:not([data-theme="dark"]) .ts-ring::before { content: ""; position: absolute; inset: 9%; border-radius: 50%; background: rgba(255,255,255,.55); border: 1px solid rgba(255,255,255,.85);
+  box-shadow: inset 0 1.5px 0 rgba(255,255,255,.95), 0 18px 40px -16px rgba(124,58,237,.35); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); }
+  :root:not([data-theme="dark"]) .ts-ring > * { position: relative; }
+  :root:not([data-theme="dark"]) .ts-ring svg { position: absolute; }
+  :root:not([data-theme="dark"]) .ts-timer { background: rgba(255,255,255,.55); border-color: rgba(255,255,255,.85); box-shadow: 0 2px 10px rgba(20,50,70,.08); }
+  :root:not([data-theme="dark"]) .ts-time { color: var(--ink); }
+  :root:not([data-theme="dark"]) .ts-pace { color: var(--muted); }
+  :root:not([data-theme="dark"]) .ts-tbtn { background: rgba(12,27,34,.06); color: var(--ink); }
+  :root:not([data-theme="dark"]) .ts-setinfo b { color: var(--ink); }
+  :root:not([data-theme="dark"]) .ts-dots i { background: rgba(12,27,34,.15); }
+  :root:not([data-theme="dark"]) .ts-dots i.d { background: var(--done); }
+  :root:not([data-theme="dark"]) .ts-dots i.c { background: var(--gold-2); }
+  :root:not([data-theme="dark"]) .ts-ripple { background: rgba(13,148,136,.35); }
+}
+
+/* тәспих: сан ауысқанда бет жарқылдамайды */
+.tasbih .ts-count, .tasbih .ts-of { transition: color .3s; }

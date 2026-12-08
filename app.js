@@ -1035,6 +1035,12 @@ function viewTasbih(id, params) {
   const tStart = () => { if (!timer.running) { timer.start = Date.now(); timer.running = true; } };
   const tStop = () => { if (timer.running) { timer.acc += Date.now() - timer.start; timer.running = false; } };
   const tReset = () => { timer.start = 0; timer.acc = 0; timer.running = false; timer.taps = 0; };
+  const syncTimerUI = () => {
+    const el = $('#tasbih .ts-time'); if (el) el.textContent = fmtTime(timerMs());
+    const pe = $('#tasbih .ts-pace'); if (pe) pe.textContent = paceText();
+    const tb = $('#tasbih [data-ts-timer]'); if (tb) tb.textContent = timer.running ? '❚❚' : '▶';
+  };
+  let firstDraw = true;
   const tick = setInterval(() => {
     const el = $('#tasbih .ts-time'); if (!el) return;
     el.textContent = fmtTime(timerMs());
@@ -1044,7 +1050,7 @@ function viewTasbih(id, params) {
   const draw = () => {
     const c = n.counters[i], v = store.count(dayKey(), c.key), done = v >= c.target;
     const nx = done && !set ? nextInPlan(n.id) : null;
-    app.innerHTML = `<div class="tasbih ${done ? 'done' : ''}" id="tasbih">
+    app.innerHTML = `<div class="tasbih ${done ? 'done' : ''} ${firstDraw ? 'enter' : ''}" id="tasbih">
       <div class="ts-top">
         <button class="ts-btn" data-ts-close aria-label="Жабу">✕</button>
         ${set ? `<div class="ts-setinfo"><b>${esc(set.title)}</b><span class="ts-dots">${set.items.map((_, k) => `<i class="${k < step ? 'd' : k === step ? 'c' : ''}"></i>`).join('')}</span></div>` : n.counters.length > 1 ? `<div class="ts-seg">${n.counters.map((cc, j) => `<button data-ts-sel="${j}" aria-pressed="${j === i}">${cc.target}</button>`).join('')}</div>` : '<span></span>'}
@@ -1074,7 +1080,7 @@ function viewTasbih(id, params) {
       </div>
     </div>`;
   };
-  draw();
+  draw(); firstDraw = false;
   const surf = $('#app');
   const onDown = e => {
     if (!document.body.classList.contains('in-tasbih')) return;
@@ -1105,9 +1111,17 @@ function viewTasbih(id, params) {
     if (!b || !document.body.classList.contains('in-tasbih')) return;
     if (b.hasAttribute('data-ts-close')) { exitTasbih(); location.hash = set ? '#/fav' : `#/name/${n.id}`; }
     else if (b.dataset.tsSel !== undefined) { i = +b.dataset.tsSel; setSel(n.id, i); tReset(); haptic(); draw(); }
-    else if (b.hasAttribute('data-ts-timer')) { timer.running ? tStop() : tStart(); haptic(); draw(); }
-    else if (b.hasAttribute('data-ts-treset')) { tReset(); haptic(); draw(); }
-    else if (b.hasAttribute('data-ts-minus')) { const c = n.counters[i], v = store.count(dayKey(), c.key); if (v > 0) { store.setCount(dayKey(), c.key, v - 1); store.addTotal(c.key, -1); draw(); } }
+    else if (b.hasAttribute('data-ts-timer')) { timer.running ? tStop() : tStart(); haptic(); syncTimerUI(); }
+    else if (b.hasAttribute('data-ts-treset')) { tReset(); haptic(); syncTimerUI(); }
+    else if (b.hasAttribute('data-ts-minus')) {
+      const c = n.counters[i], v = store.count(dayKey(), c.key);
+      if (v > 0) {
+        const wasDone = v >= c.target;
+        store.setCount(dayKey(), c.key, v - 1); store.addTotal(c.key, -1);
+        if (wasDone) draw();
+        else { const el = $('#tasbih'); $('.ts-count', el).textContent = v - 1; $('.ts-prog', el).setAttribute('stroke-dashoffset', 2 * Math.PI * 47 * (1 - Math.min(1, (v - 1) / c.target))); }
+      }
+    }
     else if (b.dataset.tsNext) { exitTasbih(false); location.hash = `#/tasbih/${b.dataset.tsNext}?c=${b.dataset.ci}`; }
   };
   exitTasbih.cleanup?.();
