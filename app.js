@@ -699,11 +699,12 @@ function render() {
   document.querySelectorAll('.tabbar a').forEach(a => a.classList.toggle('active', a.dataset.tab === tab));
 }
 
-let lastPath = '', lastHash = location.hash;
+let lastPath = '', lastHash = location.hash, navCount = 0;
 const scrollMem = new Map();
 let skipVT = false;
 const depthOf = path => path.startsWith('/tasbih') ? 2 : /^\/(name|set|stats|settings)/.test(path) ? 1 : 0;
 function navigate() {
+  navCount++;
   const hash = location.hash;
   const path = (hash.slice(1) || '/').split('?')[0];
   const samePage = path === lastPath;
@@ -1130,7 +1131,7 @@ function viewTasbih(id, params) {
   const onClick = e => {
     const b = e.target.closest('button');
     if (!b || !document.body.classList.contains('in-tasbih')) return;
-    if (b.hasAttribute('data-ts-close')) { exitTasbih(); location.hash = set ? '#/fav' : `#/name/${n.id}`; }
+    if (b.hasAttribute('data-ts-close')) { exitTasbih(); if (navCount > 0) history.back(); else location.replace(set ? '#/fav' : `#/name/${n.id}`); }
     else if (b.dataset.tsSel !== undefined) { i = +b.dataset.tsSel; setSel(n.id, i); tReset(); haptic(); draw(); }
     else if (b.hasAttribute('data-ts-timer')) { timer.running ? tStop() : tStart(); haptic(); syncTimerUI(); }
     else if (b.hasAttribute('data-ts-treset')) { tReset(); haptic(); syncTimerUI(); }
@@ -1144,7 +1145,7 @@ function viewTasbih(id, params) {
         else { const el = $('#tasbih'); $('.ts-count', el).textContent = v - 1; $('.ts-prog', el).setAttribute('stroke-dashoffset', 2 * Math.PI * 47 * (1 - Math.min(1, (v - 1) / c.target))); }
       }
     }
-    else if (b.dataset.tsNext) { exitTasbih(false); location.hash = `#/tasbih/${b.dataset.tsNext}?c=${b.dataset.ci}`; }
+    else if (b.dataset.tsNext) { exitTasbih(false); location.replace(`#/tasbih/${b.dataset.tsNext}?c=${b.dataset.ci}`); }
     else if (b.hasAttribute('data-ts-setnext')) { clearTimeout(nextTid); goNextInSet(); }
   };
   exitTasbih.cleanup?.();
