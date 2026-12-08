@@ -1,0 +1,56 @@
+<!doctype html>
+<!-- Иконканы сызады: минимал хром «99», Montserrat Alternates.
+     Қолдану: python3 tools/icon_server.py іске қосып, осы бетті ашыңыз (?save=1 сақтайды). -->
+<html><head><meta charset="utf-8">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat+Alternates:wght@800;900&display=swap">
+<style>body{margin:0;background:#ddd;display:flex;gap:20px;flex-wrap:wrap;padding:20px;font-family:sans-serif}canvas{width:200px;height:200px;border-radius:44px;box-shadow:0 10px 30px rgba(0,0,0,.3)}</style>
+</head><body>
+<script>
+const SIZES = [['icon-1024.png', 1024, .16], ['icon-512.png', 512, .16], ['icon-192.png', 192, .16], ['icon-180.png', 180, .16], ['icon-64.png', 64, .1], ['icon-maskable-512.png', 512, .27]];
+function draw(size, pad) {
+  const c = document.createElement('canvas'); c.width = c.height = size;
+  const g = c.getContext('2d'), S = size;
+  // фон: тыныш, минимал — қою жасыл-қара, жоғарғы жағында сәл жарық
+  const bg = g.createLinearGradient(0, 0, 0, S);
+  bg.addColorStop(0, '#16302d'); bg.addColorStop(1, '#0a1716');
+  g.fillStyle = bg; g.fillRect(0, 0, S, S);
+  const glow = g.createRadialGradient(S * .5, S * .18, 0, S * .5, S * .18, S * .7);
+  glow.addColorStop(0, 'rgba(255,255,255,.10)'); glow.addColorStop(1, 'rgba(255,255,255,0)');
+  g.fillStyle = glow; g.fillRect(0, 0, S, S);
+  // «99» — хром
+  let fs = S; g.font = `900 ${fs}px "Montserrat Alternates"`;
+  const target = S * (1 - pad * 2);
+  fs = fs * target / g.measureText('99').width; g.font = `900 ${fs}px "Montserrat Alternates"`;
+  g.textAlign = 'center'; g.textBaseline = 'alphabetic';
+  const m = g.measureText('99');
+  const h = m.actualBoundingBoxAscent + m.actualBoundingBoxDescent;
+  const y = S / 2 + h / 2 - m.actualBoundingBoxDescent;
+  const top = y - m.actualBoundingBoxAscent, bot = y + m.actualBoundingBoxDescent;
+  // «99» жеке қабатта сызылады (жылтыр тек санға түседі)
+  const L = document.createElement('canvas'); L.width = L.height = S;
+  const t = L.getContext('2d'); t.font = g.font; t.textAlign = 'center'; t.textBaseline = 'alphabetic';
+  const ch = t.createLinearGradient(0, top, 0, bot);
+  ch.addColorStop(0, '#ffffff'); ch.addColorStop(.3, '#e9eef0'); ch.addColorStop(.48, '#98a5aa');
+  ch.addColorStop(.52, '#5c6a6f'); ch.addColorStop(.56, '#cdd6d9'); ch.addColorStop(.8, '#f6f8f9'); ch.addColorStop(1, '#b3bec2');
+  t.fillStyle = ch; t.fillText('99', S / 2, y);
+  t.globalCompositeOperation = 'source-atop';
+  const hl = t.createLinearGradient(0, top, 0, top + h * .22); hl.addColorStop(0, 'rgba(255,255,255,.85)'); hl.addColorStop(1, 'rgba(255,255,255,0)');
+  t.fillStyle = hl; t.fillRect(0, top, S, h * .22);
+  // көлеңкемен негізгі иконкаға
+  g.save(); g.shadowColor = 'rgba(0,0,0,.5)'; g.shadowBlur = S * .035; g.shadowOffsetY = S * .018;
+  g.drawImage(L, 0, 0); g.restore();
+  return c;
+}
+(async () => {
+  await document.fonts.load('900 200px "Montserrat Alternates"', '99');
+  const save = new URLSearchParams(location.search).has('save');
+  for (const [name, size, pad] of SIZES) {
+    const c = draw(size, pad); document.body.append(c);
+    if (save) {
+      const blob = await new Promise(r => c.toBlob(r, 'image/png'));
+      await fetch('http://127.0.0.1:8766/' + name, { method: 'POST', body: blob });
+    }
+  }
+  document.title = save ? 'saved' : 'preview';
+})();
+</script></body></html>

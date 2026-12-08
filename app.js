@@ -55,7 +55,7 @@ const fold = s => (s || '').toLowerCase()
   .replace(/\s+/g, ' ').trim();
 
 function indexName(n) {
-  n._name = fold([n.tr, n.ar, (n.rom || '').normalize('NFD').replace(/[\u0300-\u036f\u02bf\u02be\u02bc]/g, ''), n.tr.replace(/^(әл|ар|ас|аз|ад|ан|ат|аш|әр|әс|әз|әд|ән|әт|әш|зул|мәликул|малик)-/i, '')].join(' '));
+  n._name = fold([n.tr, n.ar, (n.rom || '').normalize('NFD').replace(/[\u0300-\u036f\u02bf\u02be\u02bc\u2018\u2019]/g, ''), n.tr.replace(/^(әл|ар|ас|аз|ад|ан|ат|аш|әр|әс|әз|әд|ән|әт|әш|зул|мәликул|малик)-/i, '')].join(' '));
   n._meaning = fold(n.meaning);
   n._virt = n.virtues.map(v => fold(v.text));
   n._cats = fold(n.cats.map(c => DATA.catById.get(c)?.title || '').join(' '));
@@ -1215,7 +1215,7 @@ async function importData(file) {
 // ---------- Суретпен бөлісу ----------
 async function shareImage(n) {
   toast('Сурет дайындалып жатыр…');
-  try { await Promise.all(['200px Amiri', '600 80px Lora', 'italic 500 40px Lora', '600 28px Manrope'].map(f => document.fonts.load(f, 'Әә'))); } catch {}
+  try { await Promise.all(['200px Amiri', '800 80px "Montserrat Alternates"', '500 40px "Montserrat Alternates"', '600 28px "Montserrat Alternates"'].map(f => document.fonts.load(f, 'Әә'))); } catch {}
   const W = 1080, H = 1350, cv = document.createElement('canvas');
   cv.width = W; cv.height = H;
   const g = cv.getContext('2d');
@@ -1231,27 +1231,27 @@ async function shareImage(n) {
   g.save(); g.translate(W / 2, 470); g.strokeStyle = 'rgba(224,184,102,.45)'; g.lineWidth = 3;
   g.strokeRect(-230, -230, 460, 460); g.rotate(Math.PI / 4); g.strokeRect(-230, -230, 460, 460); g.restore();
   g.textAlign = 'center';
-  g.fillStyle = '#e0b866'; g.font = '600 30px Manrope, sans-serif';
+  g.fillStyle = '#e0b866'; g.font = '600 30px "Montserrat Alternates", sans-serif';
   g.fillText(`№ ${n.order}`, W / 2, 150);
   g.direction = 'rtl'; g.fillStyle = '#f0d08f';
   let fs = 210; g.font = `${fs}px Amiri, "Geeza Pro", serif`;
   while (g.measureText(n.ar).width > 860 && fs > 80) { fs -= 10; g.font = `${fs}px Amiri, "Geeza Pro", serif`; }
   g.fillText(n.ar, W / 2, 560);
   g.direction = 'ltr';
-  g.fillStyle = '#ffffff'; g.font = '700 84px Lora, Georgia, serif';
+  g.fillStyle = '#ffffff'; g.font = '700 84px "Montserrat Alternates", sans-serif';
   g.fillText(n.tr, W / 2, 850);
-  g.fillStyle = 'rgba(224,184,102,.9)'; g.font = 'italic 500 38px Lora, Georgia, serif'; g.fillText(n.rom, W / 2, 905);
+  g.fillStyle = 'rgba(224,184,102,.9)'; g.font = 'italic 500 38px "Montserrat Alternates", sans-serif'; g.fillText(n.rom, W / 2, 905);
   g.fillStyle = '#ffffff';
-  g.fillStyle = 'rgba(238,240,234,.82)'; g.font = 'italic 500 42px Lora, Georgia, serif';
+  g.fillStyle = 'rgba(238,240,234,.82)'; g.font = 'italic 500 42px "Montserrat Alternates", sans-serif';
   const words = n.meaning.split(' '); let line = '', y = 985;
   for (const w of words) {
     const t = line ? line + ' ' + w : w;
     if (g.measureText(t).width > 860) { g.fillText(line, W / 2, y); y += 58; line = w; } else line = t;
   }
   if (line) g.fillText(line, W / 2, y);
-  g.fillStyle = 'rgba(224,184,102,.9)'; g.font = '600 28px Manrope, sans-serif';
+  g.fillStyle = 'rgba(224,184,102,.9)'; g.font = '600 28px "Montserrat Alternates", sans-serif';
   g.fillText(`«${DATA.book.title}» кітабынан`, W / 2, H - 110);
-  g.fillStyle = 'rgba(238,240,234,.5)'; g.font = '500 26px Manrope, sans-serif';
+  g.fillStyle = 'rgba(238,240,234,.5)'; g.font = '500 26px "Montserrat Alternates", sans-serif';
   g.fillText('99 есім — Алланың көркем есімдері', W / 2, H - 66);
   const blob = await new Promise(r => cv.toBlob(r, 'image/png'));
   const file = new File([blob], `asma-${n.id}.png`, { type: 'image/png' });

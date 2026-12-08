@@ -163,7 +163,8 @@ for s in P["sections"]:
         "id": s["n"], "order": s["n"], "tableNo": t["no"],
         "tr": tr, "heading": re.sub(r"\s*есімінің қасиеті\.?$", "", s["heading"]).strip("«» "),
         "ar": AR[t["no"]], "arNote": AR_NOTE.get(t["no"]),
-        "rom": ROM[t["no"]], "romSay": rom_say(t["no"]),
+        # ʿ/ʾ белгілері көп қаріпте жоқ — оларды ‘ ’ тырнақшаларымен көрсетеміз
+        "rom": ROM[t["no"]].replace("ʿ", "‘").replace("ʾ", "’"), "romSay": rom_say(t["no"]).replace("ʿ", "‘").replace("ʾ", "’"),
         "meaning": meaning.rstrip("."),
         "say": "Я, " + re.sub(r"^(Әл|Ал|Ар|Ас|Аз|Ад|Ән|Әт|Әш|Әс|Әр)-", "", re.sub(r"\s*\(.*?\)", "", tr)),
         "virtues": virtues, "counters": clist, "cats": cats, "times": times,

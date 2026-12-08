@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="kk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>99 есім — иконка мен қаріп таңдау</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bungee&family=Monoton&family=Orbitron:wght@900&family=Rubik+Bubbles&family=Unbounded:wght@400;600;800;900&family=Audiowide&family=Golos+Text:wght@400;500;600;700;800&family=Onest:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800&family=Montserrat:wght@400;500;600;700;800&family=Rubik:wght@400;500;600;700;800&display=swap">
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: -apple-system, sans-serif; background: #ececf1; color: #111; }
+  h1 { text-align: center; margin: 26px 16px 4px; font-size: 24px; }
+  h2 { margin: 34px 0 6px; font-size: 20px; }
+  .lead { text-align: center; color: #666; margin: 0 16px 10px; }
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 0 18px 60px; }
+  .icons { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 22px; margin-top: 14px; }
+  .ic { display: grid; justify-items: center; gap: 8px; text-align: center; }
+  .ic .tile { width: 150px; height: 150px; border-radius: 34px; display: grid; place-items: center; overflow: hidden; position: relative;
+    box-shadow: 0 10px 26px -10px rgba(0,0,0,.45); }
+  .ic b { font-size: 15px; } .ic small { color: #666; font-size: 12.5px; line-height: 1.35; max-width: 180px; }
+  .badge { display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: #111; color: #fff; font-weight: 800; font-size: 13px; }
+  .n { line-height: 1; position: relative; }
+
+  /* 1. Хром — Bungee, металл градиент */
+  .t1 { background: radial-gradient(120% 90% at 30% 10%, #1b3a8f, #070b1f 70%); }
+  .t1 .n { font-family: "Bungee"; font-size: 84px; letter-spacing: -2px;
+    background: linear-gradient(180deg, #ffffff 0%, #dfe6f5 22%, #8b97b3 45%, #f7faff 52%, #9aa5c0 70%, #e9eef9 100%);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+    filter: drop-shadow(0 2px 0 #3b4a75) drop-shadow(0 6px 14px rgba(120,160,255,.45)); }
+
+  /* 2. Сұйық хром — Unbounded 900, жылтыр */
+  .t2 { background: linear-gradient(160deg, #0d2b2a, #041413); }
+  .t2 .n { font-family: "Unbounded"; font-weight: 900; font-size: 74px; letter-spacing: -4px;
+    background: linear-gradient(175deg, #fff 0%, #cfe9e3 30%, #5f8f86 48%, #e8fff9 56%, #7fb3a9 78%, #f2fffc 100%);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+    filter: drop-shadow(0 4px 12px rgba(120,255,220,.35)); }
+
+  /* 3. Неон — Orbitron */
+  .t3 { background: #05060c; }
+  .t3 .n { font-family: "Orbitron"; font-weight: 900; font-size: 76px; color: #ffd6ff;
+    text-shadow: 0 0 6px #ff5ce1, 0 0 16px #ff2fd2, 0 0 34px #b62cff; }
+
+  /* 4. Көпіршік — Rubik Bubbles */
+  .t4 { background: linear-gradient(160deg, #a7f3ff, #c4b5fd 55%, #fbcfe8); }
+  .t4 .n { font-family: "Rubik Bubbles"; font-size: 96px; color: #fff;
+    filter: drop-shadow(0 3px 0 #7c3aed) drop-shadow(0 8px 12px rgba(124,58,237,.35)); }
+
+  /* 5. Ретро сызықтар — Monoton */
+  .t5 { background: linear-gradient(170deg, #1a0b2e, #0b0614); }
+  .t5 .n { font-family: "Monoton"; font-size: 92px;
+    background: linear-gradient(180deg, #ffe08a, #ff7ab6 60%, #8b5cf6); -webkit-background-clip: text; background-clip: text; color: transparent; }
+
+  /* 6. Футуристік — Audiowide, күміс + көк */
+  .t6 { background: linear-gradient(150deg, #c9d3e6, #eef2fa 40%, #9aa8c4); }
+  .t6 .n { font-family: "Audiowide"; font-size: 82px;
+    background: linear-gradient(180deg, #1e3a8a, #3b82f6 50%, #0f172a); -webkit-background-clip: text; background-clip: text; color: transparent;
+    filter: drop-shadow(0 2px 0 rgba(255,255,255,.9)); }
+
+  /* 7. Хром, жасыл фон (қосымшаның түсі) — Bungee */
+  .t7 { background: linear-gradient(180deg, #134140, #0a2623); }
+  .t7 .n { font-family: "Bungee"; font-size: 84px; letter-spacing: -2px;
+    background: linear-gradient(180deg, #fffaf0 0%, #f3e8ce 25%, #b9a77d 47%, #fff6df 54%, #c2b088 72%, #f7edd6 100%);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+    filter: drop-shadow(0 2px 0 #4a3f25) drop-shadow(0 6px 14px rgba(243,232,206,.25)); }
+
+  /* 8. Минимал Y2K — Unbounded 800, ақ фон */
+  .t8 { background: #f4f4f6; }
+  .t8 .n { font-family: "Unbounded"; font-weight: 800; font-size: 72px; letter-spacing: -4px; color: #0c2b28; }
+
+  /* ---------- Қаріптер ---------- */
+  .fonts { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 16px; margin-top: 12px; }
+  .fc { background: #fff; border-radius: 20px; padding: 18px 18px 16px; box-shadow: 0 1px 3px rgba(0,0,0,.06); }
+  .fc .head { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+  .fc .head b { font: 700 15px -apple-system, sans-serif; }
+  .fc .head small { color: #777; font: 12px -apple-system, sans-serif; }
+  .fc .chk { margin-left: auto; font: 700 12px -apple-system, sans-serif; padding: 3px 9px; border-radius: 99px; }
+  .ok { background: #dcfce7; color: #166534; } .bad { background: #fee2e2; color: #991b1b; } .wait { background: #eee; color: #666; }
+  .fc .big { font-size: 30px; font-weight: 800; letter-spacing: -.5px; line-height: 1.15; }
+  .fc .letters { font-size: 22px; font-weight: 600; margin: 8px 0; letter-spacing: 1px; }
+  .fc .row { display: flex; justify-content: space-between; align-items: baseline; padding: 8px 0; border-top: 1px solid #eee; }
+  .fc .row b { font-weight: 650; font-size: 16px; } .fc .row span { color: #777; font-size: 13px; }
+  .fc p { font-size: 14.5px; line-height: 1.55; color: #333; margin: 8px 0 0; }
+</style>
+</head>
+<body>
+<h1>99 есім — иконка мен қаріп</h1>
+<p class="lead">Бір иконка және бір қаріп таңдаңыз (нөмірін айтсаңыз жеткілікті)</p>
+<div class="wrap">
+  <h2>Y2K стиліндегі «99» иконкасы</h2>
+  <div class="icons">
+    <div class="ic"><div class="tile t1"><span class="n">99</span></div><span class="badge">1</span><b>Хром</b><small>Bungee · металл жылтыр, түнгі көк фон</small></div>
+    <div class="ic"><div class="tile t2"><span class="n">99</span></div><span class="badge">2</span><b>Сұйық хром</b><small>Unbounded · жалпақ, жасыл-көк фон</small></div>
+    <div class="ic"><div class="tile t3"><span class="n">99</span></div><span class="badge">3</span><b>Неон</b><small>Orbitron · күлгін жарқыл, қара фон</small></div>
+    <div class="ic"><div class="tile t4"><span class="n">99</span></div><span class="badge">4</span><b>Көпіршік</b><small>Rubik Bubbles · пастель, ойнақы</small></div>
+    <div class="ic"><div class="tile t5"><span class="n">99</span></div><span class="badge">5</span><b>Ретро сызық</b><small>Monoton · 2000-жылдардың постері</small></div>
+    <div class="ic"><div class="tile t6"><span class="n">99</span></div><span class="badge">6</span><b>Футуристік</b><small>Audiowide · күміс фон, көк әріп</small></div>
+    <div class="ic"><div class="tile t7"><span class="n">99</span></div><span class="badge">7</span><b>Алтын хром</b><small>Bungee · қазіргі жасыл фон, кремді хром</small></div>
+    <div class="ic"><div class="tile t8"><span class="n">99</span></div><span class="badge">8</span><b>Минимал Y2K</b><small>Unbounded · ақ фон, жасыл әріп</small></div>
+  </div>
+
+  <h2>Сайттың қарпі (қазақ әріптерімен)</h2>
+  <div class="fonts" id="fonts"></div>
+</div>
+<script>
+const FONTS = [
+  { k: 'A', f: 'Golos Text', d: 'Мемлекеттік сайттарға арналып жасалған, кириллицаны толық қамтиды' },
+  { k: 'B', f: 'Onest', d: 'Заманауи, жұмсақ, интерфейсқа арналған' },
+  { k: 'C', f: 'Manrope', d: 'Қазіргі түнгі тақырыптағы қаріп' },
+  { k: 'D', f: 'Inter', d: 'Ең кең таралған интерфейс қарпі' },
+  { k: 'E', f: 'Montserrat', d: 'Геометриялық, сәл сәнді' },
+  { k: 'F', f: 'Rubik', d: 'Дөңгелек бұрышты, жайдарлы' },
+  { k: 'G', f: 'Unbounded', d: 'Жалпақ, Y2K рухы — тек тақырыптарға' },
+];
+const KZ = 'Әә Ғғ Ққ Ңң Өө Ұұ Үү Һһ Іі';
+document.getElementById('fonts').innerHTML = FONTS.map(x => `<div class="fc" style="font-family:'${x.f}'">
+  <div class="head"><span class="badge">${x.k}</span><b>${x.f}</b><small>${x.d}</small><span class="chk wait" data-chk="${x.f}">тексерілуде</span></div>
+  <div class="big">Алланың көркем есімдері</div>
+  <div class="letters">${KZ}</div>
+  <div class="row"><b>Әл-Фаттах</b><span>Ізгілік есіктерін ашушы</span></div>
+  <div class="row"><b>Ар-Раззақ</b><span>Ризық беруші</span></div>
+  <div class="row"><b>Әл-Құддус</b><span>Аса қасиетті, тазалаушы</span></div>
+  <p>Кімде-кім осы есімді күніне 66 мәрте қайталаса, оның түрлі тілек-дұғасы қабыл болады. Жүрегі нұрланып, көңілі шаттанады.</p>
+</div>`).join('');
+
+// Қаріпте қазақ әріптері бар ма — әр әріпті қаріптің өзімен және екі түрлі запаспен өлшейміз:
+// егер ені запас қаріпке байланысты өзгерсе, онда әріп осы қаріпте ЖОҚ (браузер басқадан алған).
+document.fonts.ready.then(async () => {
+  const cv = document.createElement('canvas').getContext('2d');
+  const letters = [...'ӘәҒғҚқҢңӨөҰұҮүҺһІі'];
+  for (const x of FONTS) {
+    await document.fonts.load(`600 40px "${x.f}"`, KZ);
+    const missing = letters.filter(ch => {
+      cv.font = `600 40px "${x.f}", monospace`; const a = cv.measureText(ch).width;
+      cv.font = `600 40px "${x.f}", serif`; const b = cv.measureText(ch).width;
+      return Math.abs(a - b) > .01;
+    });
+    const el = document.querySelector(`[data-chk="${x.f}"]`);
+    el.className = 'chk ' + (missing.length ? 'bad' : 'ok');
+    el.textContent = missing.length ? 'жоқ: ' + missing.join(' ') : '✓ барлық әріп бар';
+  }
+});
+</script>
+</body>
+</html>

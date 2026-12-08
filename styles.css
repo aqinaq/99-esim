@@ -1182,3 +1182,36 @@ a, button, [data-flip], .tap, .nrow, .story { touch-action: manipulation; }
 .fl-ar, .q-ar { white-space: nowrap; max-width: 100%; }
 .flip { height: auto; min-height: 330px; display: grid; }
 .flip-in { min-height: 330px; }
+
+/* =====================================================================
+   Қаріп: Montserrat Alternates — қазақтың барлық әріптері бар
+   (Manrope-та Ә Ғ Қ Ң Ұ жоқ болатын)
+   ===================================================================== */
+:root, :root[data-theme="dark"], :root[data-theme="light"] {
+  --ui: "Montserrat Alternates", -apple-system, "Segoe UI", Roboto, sans-serif !important;
+  --serif: "Montserrat Alternates", -apple-system, "Segoe UI", Roboto, sans-serif !important;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --ui: "Montserrat Alternates", -apple-system, "Segoe UI", Roboto, sans-serif !important;
+    --serif: "Montserrat Alternates", -apple-system, "Segoe UI", Roboto, sans-serif !important;
+  }
+}
+body { letter-spacing: -.1px; }
+.large-title { letter-spacing: -1.2px; font-weight: 800; }
+.tabbar a { font-size: 10px; letter-spacing: -.1px; }
+.chip { font-size: 12.5px; }
+.nrow-top b { font-size: 15px; }
+.nrow-sub { font-size: 12.5px; }
+.virtues li { font-size: 15px; line-height: 1.75; }
+.rom, .rom-i, .tap .say small, .ts-rom { font-style: normal; }
+
+/* Ашылу экраны иконкамен бірдей: хром «99» */
+#splash { background: linear-gradient(180deg, #16302d, #0a1716); }
+.splash-99 {
+  font-family: "Montserrat Alternates", sans-serif; font-weight: 900; font-size: 120px; letter-spacing: -4px;
+  background: linear-gradient(180deg, #ffffff 0%, #e9eef0 30%, #98a5aa 48%, #5c6a6f 52%, #cdd6d9 56%, #f6f8f9 80%, #b3bec2 100%);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+  filter: drop-shadow(0 6px 14px rgba(0,0,0,.45));
+}
+.splash-sub { font-family: "Montserrat Alternates", sans-serif; color: #cdd6d9; }
