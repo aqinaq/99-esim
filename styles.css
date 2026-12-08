@@ -1176,3 +1176,6 @@ a, button, [data-flip], .tap, .nrow, .story { touch-action: manipulation; }
 .ach:not(.ok) b { color: var(--ink-2); }
 .push-state { font-size: 14px; font-weight: 600; color: var(--ink); margin: 4px 0 10px; }
 #pushCfg { width: 100%; font: 12px ui-monospace, Menlo, monospace; border-radius: 12px; border: 1px solid var(--hair); background: var(--surface-2); color: var(--ink-2); padding: 10px; margin: 6px 0 8px; -webkit-user-select: text; user-select: text; }
+/* жаттау карточкасы: арабша құйрықтары кесілмейді, латынша оқылуы */
+.fl-ar, .q-ar, .d-hero .ar, .dn-ar { padding: .08em .12em .22em; line-height: 1.7; }
+.fl-rom { font-size: 18px; margin: -4px 0 6px; }

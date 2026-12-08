@@ -1139,7 +1139,7 @@ function viewLearn() {
     const n = byId.get(learnState.order[learnState.idx % learnState.order.length]);
     body = `<div class="flip ${learnState.flipped ? 'on' : ''}" data-flip>
         <div class="flip-in">
-          <div class="face-f"><span class="badge">${ICON.s8}<span>${n.order}</span></span><div class="fl-ar" lang="ar">${esc(n.ar)}</div><p class="fl-hint">Есімі мен мағынасын еске түсіріңіз, сосын басыңыз</p></div>
+          <div class="face-f"><span class="badge">${ICON.s8}<span>${n.order}</span></span><div class="fl-ar" lang="ar">${esc(n.ar)}</div><div class="rom fl-rom">${esc(n.rom)}</div><p class="fl-hint">Есімі мен мағынасын еске түсіріңіз, сосын басыңыз</p></div>
           <div class="face-b"><div class="fl-ar sm" lang="ar">${esc(n.ar)}</div><div class="fl-tr">${esc(n.tr)}</div><div class="rom">${esc(n.rom)}</div><p class="fl-mean">${esc(n.meaning)}</p>${L[n.id] ? '<span class="pill done">✓ жатталған</span>' : ''}</div>
         </div>
       </div>
