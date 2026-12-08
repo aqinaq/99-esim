@@ -29,15 +29,12 @@ function draw(size, pad) {
   // «99» жеке қабатта сызылады (жылтыр тек санға түседі)
   const L = document.createElement('canvas'); L.width = L.height = S;
   const t = L.getContext('2d'); t.font = g.font; t.textAlign = 'center'; t.textBaseline = 'alphabetic';
+  // минимал: ақтан ашық күміске жұмсақ ауысу, сызықсыз
   const ch = t.createLinearGradient(0, top, 0, bot);
-  ch.addColorStop(0, '#ffffff'); ch.addColorStop(.3, '#e9eef0'); ch.addColorStop(.48, '#98a5aa');
-  ch.addColorStop(.52, '#5c6a6f'); ch.addColorStop(.56, '#cdd6d9'); ch.addColorStop(.8, '#f6f8f9'); ch.addColorStop(1, '#b3bec2');
+  ch.addColorStop(0, '#ffffff'); ch.addColorStop(1, '#c9d2d5');
   t.fillStyle = ch; t.fillText('99', S / 2, y);
-  t.globalCompositeOperation = 'source-atop';
-  const hl = t.createLinearGradient(0, top, 0, top + h * .22); hl.addColorStop(0, 'rgba(255,255,255,.85)'); hl.addColorStop(1, 'rgba(255,255,255,0)');
-  t.fillStyle = hl; t.fillRect(0, top, S, h * .22);
   // көлеңкемен негізгі иконкаға
-  g.save(); g.shadowColor = 'rgba(0,0,0,.5)'; g.shadowBlur = S * .035; g.shadowOffsetY = S * .018;
+  g.save(); g.shadowColor = 'rgba(0,0,0,.28)'; g.shadowBlur = S * .03; g.shadowOffsetY = S * .012;
   g.drawImage(L, 0, 0); g.restore();
   return c;
 }

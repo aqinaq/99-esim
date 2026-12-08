@@ -1210,9 +1210,9 @@ body { letter-spacing: -.1px; }
 #splash { background: linear-gradient(180deg, #16302d, #0a1716); }
 .splash-99 {
   font-family: "Montserrat Alternates", sans-serif; font-weight: 900; font-size: 120px; letter-spacing: -4px;
-  background: linear-gradient(180deg, #ffffff 0%, #e9eef0 30%, #98a5aa 48%, #5c6a6f 52%, #cdd6d9 56%, #f6f8f9 80%, #b3bec2 100%);
+  background: linear-gradient(180deg, #ffffff, #c9d2d5);
   -webkit-background-clip: text; background-clip: text; color: transparent;
-  filter: drop-shadow(0 6px 14px rgba(0,0,0,.45));
+  filter: drop-shadow(0 4px 10px rgba(0,0,0,.28));
 }
 .splash-sub { font-family: "Montserrat Alternates", sans-serif; color: #cdd6d9; }
 
