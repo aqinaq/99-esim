@@ -936,7 +936,8 @@ function planHTML() {
       }).join('')}
     </div>`;
   }).join('')}</section>
-  ${reminderHTML(groups.map(([g]) => g))}`;
+  ${reminderHTML(groups.map(([g]) => g))}
+  ${pushHTML()}`;
 }
 
 // ---------- Еске салғыш (.ics) ----------
@@ -1610,6 +1611,79 @@ document.addEventListener('change', e => {
   }
 });
 document.addEventListener('input', e => { if (setDraft && e.target.id === 'setTitle') setDraft.title = e.target.value; });
+
+
+// ---------- Хабарламалар (Web Push → GitHub Actions жібереді) ----------
+const VAPID_PUBLIC = 'BG0QOx3P76rUTJaxjMNf_Znt5Rp2_q9qqi7kYlcrZBDZHo0j7mETsVR5Xo5-iBLPi6Xn6UcgwiLjxxbpHvlhJBE';
+const b64u = s => { const p = '='.repeat((4 - s.length % 4) % 4); const b = atob((s + p).replace(/-/g, '+').replace(/_/g, '/')); return Uint8Array.from(b, c => c.charCodeAt(0)); };
+const pushSupported = () => 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window;
+function pushConfig(sub) {
+  const times = store.flag('remind') || {};
+  const reminders = planGroups().map(([g, rows]) => {
+    const gi = groupInfo(g);
+    return { id: g, time: times[g] || DEFAULT_TIMES[g], days: g === 't_juma' ? 'fri' : 'daily',
+      title: `Зікір уақыты · ${gi.title}`,
+      body: rows.map(({ n, c }) => `${n.say} — ${c.target}`).join(' · '), url: './#/fav' };
+  });
+  for (const s of getSets()) {
+    const t = (store.flag('setTimes') || {})[s.id];
+    if (t) reminders.push({ id: 'set-' + s.id, time: t, days: 'daily', title: `Зікір жинағы · ${s.title}`, body: s.items.map(it => byId.get(it.id).say + ' — ' + it.target).join(' · '), url: './#/fav' });
+  }
+  return { v: 1, tzOffsetMin: -new Date().getTimezoneOffset(), sub, reminders };
+}
+async function currentSub() {
+  if (!pushSupported()) return null;
+  const reg = await navigator.serviceWorker.ready;
+  return reg.pushManager.getSubscription();
+}
+function pushHTML() {
+  if (!pushSupported()) return `<details class="fold"><summary>Хабарламалар</summary><div class="body">
+    <p>Хабарлама алу үшін сайтты телефонның басты экранына қосып, сол иконкадан ашыңыз (iPhone-да iOS 16.4 немесе одан жаңасы керек). Сосын осы бөлім қайта пайда болады.</p></div></details>`;
+  return `<details class="fold" id="pushBox"><summary>Хабарламалар</summary><div class="body">
+    <p>Жоспардағы уақыттарда телефонға хабарлама келеді. Жіберуді GitHub жасайды, сондықтан хабарлама 5–15 минут кешігуі мүмкін.</p>
+    <div class="push-state" id="pushState">Тексерілуде…</div>
+    <div class="data-btns">
+      <button class="btn primary" data-push-enable>Хабарламаны қосу</button>
+      <button class="btn" data-push-test>Тексеру</button>
+    </div>
+    <div id="pushCfgWrap" hidden>
+      <p class="hint">Төмендегі баптау жазбасын GitHub-тағы <b>PUSH_CONFIG</b> құпиясына сақтаңыз. Жоспардағы уақытты өзгертсеңіз, жазбаны қайта көшіріңіз.</p>
+      <textarea id="pushCfg" readonly rows="4"></textarea>
+      <button class="btn" data-push-copy>Жазбаны көшіру</button>
+    </div>
+  </div></details>`;
+}
+async function refreshPushUI() {
+  const st = $('#pushState'); if (!st) return;
+  const sub = await currentSub().catch(() => null);
+  const perm = Notification.permission;
+  st.textContent = sub ? 'Қосулы: осы телефон хабарлама алады.' : perm === 'denied' ? 'Рұқсат берілмеген. Телефон баптауларынан хабарламаға рұқсат беріңіз.' : 'Әзірге қосылмаған.';
+  const wrap = $('#pushCfgWrap');
+  if (sub && wrap) { wrap.hidden = false; $('#pushCfg').value = JSON.stringify(pushConfig(sub.toJSON())); }
+}
+document.addEventListener('toggle', e => { if (e.target.id === 'pushBox' && e.target.open) refreshPushUI(); }, true);
+document.addEventListener('click', async e => {
+  const t = e.target.closest('button'); if (!t) return;
+  if (t.hasAttribute('data-push-enable')) {
+    try {
+      const perm = await Notification.requestPermission();
+      if (perm !== 'granted') { toast('Хабарламаға рұқсат берілмеді'); refreshPushUI(); return; }
+      const reg = await navigator.serviceWorker.ready;
+      let sub = await reg.pushManager.getSubscription();
+      if (!sub) sub = await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: b64u(VAPID_PUBLIC) });
+      toast('Хабарлама қосылды'); refreshPushUI();
+    } catch (err) { toast('Қосу мүмкін болмады: ' + (err.message || err)); }
+  } else if (t.hasAttribute('data-push-test')) {
+    try {
+      if (Notification.permission !== 'granted') { toast('Алдымен хабарламаны қосыңыз'); return; }
+      const reg = await navigator.serviceWorker.ready;
+      reg.showNotification('99 есім', { body: 'Хабарлама жұмыс істейді. Зікір уақыты келгенде осылай келеді.', icon: 'icons/icon-192.png', tag: 'test' });
+    } catch (err) { toast('Тексеру мүмкін болмады'); }
+  } else if (t.hasAttribute('data-push-copy')) {
+    const ta = $('#pushCfg'); if (!ta) return;
+    try { await navigator.clipboard.writeText(ta.value); toast('Көшірілді'); } catch { ta.select(); document.execCommand('copy'); toast('Көшірілді'); }
+  }
+});
 
 // ---------- Шетінен сырғытып артқа қайту (басты экранға орнатылғанда) ----------
 (() => {

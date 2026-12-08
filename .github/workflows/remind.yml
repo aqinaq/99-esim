@@ -1,0 +1,51 @@
+name: Зікір хабарламалары
+
+on:
+  schedule:
+    - cron: "*/10 * * * *"      # әр 10 минут (GitHub кейде кешіктіреді)
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "schedule — уақытына қарай, test — бірден тексеру хабарламасы"
+        default: test
+
+permissions:
+  contents: read
+
+concurrency:
+  group: zikr-push
+  cancel-in-progress: false
+
+jobs:
+  push:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: tools
+      - name: Бүгінгі күн (UTC+5)
+        id: day
+        run: echo "day=$(TZ=Etc/GMT-5 date +%F)" >> "$GITHUB_OUTPUT"
+      - name: Бүгін жіберілгендерді алу
+        uses: actions/cache/restore@v4
+        with:
+          path: sent.json
+          key: push-sent-${{ steps.day.outputs.day }}-${{ github.run_id }}
+          restore-keys: push-sent-${{ steps.day.outputs.day }}-
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install --quiet "pywebpush>=2,<3"
+      - name: Жіберу
+        id: send
+        env:
+          PUSH_CONFIG: ${{ secrets.PUSH_CONFIG }}
+          VAPID_PRIVATE_KEY: ${{ secrets.VAPID_PRIVATE_KEY }}
+        run: python tools/send_push.py "${{ inputs.mode || 'schedule' }}"
+      - name: Жіберілгендерді сақтау
+        if: steps.send.outputs.sent == '1'
+        uses: actions/cache/save@v4
+        with:
+          path: sent.json
+          key: push-sent-${{ steps.day.outputs.day }}-${{ github.run_id }}
