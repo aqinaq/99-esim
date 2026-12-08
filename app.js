@@ -1,4 +1,4 @@
-// Әсмә хусна — static PWA. Деректер: data/names.json, сақтау: localStorage (тек осы құрылғыда).
+// 99 есім — static PWA. Деректер: data/names.json, сақтау: localStorage (тек осы құрылғыда).
 
 const $ = (s, el = document) => el.querySelector(s);
 const app = $('#app');
@@ -273,8 +273,8 @@ function viewList(params) {
   const isTime = DATA.catById.get(cat)?.group === 'time';
 
   app.innerHTML = `<div class="view">
-    ${largeTitle('Әсмә хусна', `${THEME_BTN}<a href="#/about" class="round-btn" aria-label="Кітап туралы"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg></a>`)}
-    <div class="lt-sub"><span class="calli-sm" lang="ar">الأَسْمَاءُ الحُسْنَى</span><span>Бүгін <b>${total}</b> зікір</span></div>
+    ${largeTitle('99 есім', `${THEME_BTN}<a href="#/about" class="round-btn" aria-label="Кітап туралы"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg></a>`)}
+    <div class="lt-sub"><span>${hijriText()}</span><span>· Бүгін <b>${total}</b> зікір</span></div>
     ${searching ? '' : storiesHTML()}
     <div class="search-wrap">
       <div class="search">
@@ -293,12 +293,12 @@ function viewList(params) {
           `<button class="chip chip-time" data-cat="${c.id}" aria-pressed="${cat === c.id}">${c.icon} ${esc(c.title)}<span class="n">${counts.get(c.id)}</span></button>`).join('')}
       </div>
     </div>
-    ${searching ? '' : `${dayNameHTML()}${installBanner()}`}
+    ${searching ? '' : `${dayNameHTML()}${installBanner()}${suggestHTML()}`}
     <div class="list-head">${searching ? `${res.length} есім табылды` : '99 есім'}</div>
     ${res.length ? listGroup(res.map(r => row(r.n, q, r.hit, isTime ? cat : null)).join('')) : emptyState('Ештеңе табылмады', 'Басқа сөзбен іздеп көріңіз.')}
     ${searching ? '' : introFolds()}
   </div>`;
-  setNav({ title: 'Әсмә хусна', watch: '.large-title' });
+  setNav({ title: '99 есім', watch: '.large-title' });
   const input = $('#q');
   input.addEventListener('input', () => {
     const p = new URLSearchParams(); if (input.value) p.set('q', input.value); if (cat) p.set('c', cat);
@@ -334,7 +334,7 @@ function viewFav() {
   const best = favs.reduce((m, n) => Math.max(m, streak(n)), 0);
   const pct = favs.length ? Math.round(doneCount / favs.length * 100) : 0;
   app.innerHTML = `<div class="view">
-    ${largeTitle('Зікірім')}
+    ${largeTitle('Зікірім', `<a class="round-btn" href="#/stats" aria-label="Статистика"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V11M12 20V4M19 20v-7"/></svg></a>`)}
     <p class="lt-note">${favs.length ? (doneCount === favs.length ? 'Бүгінгі зікір толық орындалды. Мәшә Аллаһ!' : 'Бүгінгі мақсаттарыңыз') : 'Таңдаулы есімдер осында жиналады'}</p>
     ${favs.length ? storiesHTML() : ''}
     <div class="stats3">
@@ -344,6 +344,7 @@ function viewFav() {
     </div>
     ${favs.length ? `<div class="progress-line"><i style="width:${pct}%"></i></div>` : ''}
     ${planHTML()}
+    ${setsSectionHTML()}
     <div class="section-title">Күнтізбе</div>
     <section class="block cal-block">${calendarHTML()}</section>
     <div class="list-head">Таңдаулы есімдер</div>
@@ -667,6 +668,8 @@ function render() {
   if (parts[0] !== 'tasbih' && document.body.classList.contains('in-tasbih')) exitTasbih();
   if (parts[0] === 'tasbih') { viewTasbih(parts[1], params); tab = ''; }
   else if (parts[0] === 'learn') { viewLearn(); tab = 'learn'; }
+  else if (parts[0] === 'set') { viewSet(parts[1]); tab = 'fav'; }
+  else if (parts[0] === 'stats') { viewStats(); tab = 'fav'; }
   else if (parts[0] === 'name') { viewName(parts[1]); tab = ''; }
   else if (parts[0] === 'fav') { viewFav(); tab = 'fav'; }
   else if (parts[0] === 'about') { viewAbout(parts[1]); tab = 'about'; }
@@ -677,7 +680,7 @@ function render() {
 let lastPath = '', lastHash = location.hash;
 const scrollMem = new Map();
 let skipVT = false;
-const depthOf = path => path.startsWith('/tasbih') ? 2 : path.startsWith('/name') ? 1 : 0;
+const depthOf = path => path.startsWith('/tasbih') ? 2 : /^\/(name|set|stats)/.test(path) ? 1 : 0;
 function navigate() {
   const hash = location.hash;
   const path = (hash.slice(1) || '/').split('?')[0];
@@ -713,13 +716,13 @@ function countTap(n, t, e) {
   const day = dayKey();
   const i = +t.dataset.tap, c = n.counters[i], k = ckey(n.id, i);
   const v = store.count(day, k) + 1;
-  store.setCount(day, k, v); store.addTotal(k, 1);
+  store.setCount(day, k, v); store.addTotal(k, 1); recordPace();
   ripple(t, e);
   updateCounter(n, i);
   if (v === c.target) {
     haptic(true); chime(); celebrate($('#zikr'));
     $('.zikr-head .streak').textContent = `${streak(n)} күн қатарынан`;
-    toast(`Мақсат орындалды: ${c.target} рет`);
+    toast(`Мақсат орындалды: ${c.target} рет`); checkAchievements();
   } else haptic();
 }
 document.addEventListener('pointerdown', e => {
@@ -959,7 +962,7 @@ function buildICS() {
   const stamp = now.toISOString().replace(/[-:]/g, '').replace(/\.\d+/, '');
   const esc_ = s => s.replace(/\\/g, '\\\\').replace(/;/g, '\\;').replace(/,/g, '\\,').replace(/\n/g, '\\n');
   const fold = line => { const out = []; let s = line; while (s.length > 70) { out.push(s.slice(0, 70)); s = ' ' + s.slice(70); } out.push(s); return out.join('\r\n'); };
-  const lines = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Asma Husna//KK', 'CALSCALE:GREGORIAN', 'X-WR-CALNAME:Әсмә хусна — зікір'];
+  const lines = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Asma Husna//KK', 'CALSCALE:GREGORIAN', 'X-WR-CALNAME:99 есім — зікір'];
   for (const [g, rows] of groups) {
     const gi = groupInfo(g);
     const [hh, mm] = (times[g] || DEFAULT_TIMES[g]).split(':');
@@ -1005,6 +1008,13 @@ function viewTasbih(id, params) {
   const n = byId.get(+id);
   if (!n) { location.hash = '#/'; return; }
   let i = params.has('c') ? Math.min(+params.get('c'), n.counters.length - 1) : selCounter(n.id);
+  const set = params.get('set') ? getSets().find(s => s.id === params.get('set')) : null;
+  const step = +(params.get('step') || 0);
+  if (set && set.items[step]) i = counterIndexFor(n, set.items[step].target);
+  const goNextInSet = () => {
+    if (!set) return;
+    if (step < set.items.length - 1) { const it = set.items[step + 1]; exitTasbih(false); location.replace(`#/tasbih/${it.id}?set=${set.id}&step=${step + 1}`); }
+  };
   document.body.classList.add('in-tasbih');
   keepAwake(true);
   // ---- таймер: бірінші басқанда басталады, мақсатқа жеткенде тоқтайды ----
@@ -1024,11 +1034,11 @@ function viewTasbih(id, params) {
   }, 250);
   const draw = () => {
     const c = n.counters[i], v = store.count(dayKey(), c.key), done = v >= c.target;
-    const nx = done ? nextInPlan(n.id) : null;
+    const nx = done && !set ? nextInPlan(n.id) : null;
     app.innerHTML = `<div class="tasbih ${done ? 'done' : ''}" id="tasbih">
       <div class="ts-top">
         <button class="ts-btn" data-ts-close aria-label="Жабу">✕</button>
-        ${n.counters.length > 1 ? `<div class="ts-seg">${n.counters.map((cc, j) => `<button data-ts-sel="${j}" aria-pressed="${j === i}">${cc.target}</button>`).join('')}</div>` : '<span></span>'}
+        ${set ? `<div class="ts-setinfo"><b>${esc(set.title)}</b><span class="ts-dots">${set.items.map((_, k) => `<i class="${k < step ? 'd' : k === step ? 'c' : ''}"></i>`).join('')}</span></div>` : n.counters.length > 1 ? `<div class="ts-seg">${n.counters.map((cc, j) => `<button data-ts-sel="${j}" aria-pressed="${j === i}">${cc.target}</button>`).join('')}</div>` : '<span></span>'}
         <button class="ts-btn" data-ts-minus aria-label="Бір кем">−1</button>
       </div>
       <div class="ts-center">
@@ -1049,7 +1059,8 @@ function viewTasbih(id, params) {
         ${lastTime(c) ? `<div class="ts-last">Соңғы толық зікір: ${fmtTime(lastTime(c))}</div>` : ''}
       </div>
       <div class="ts-bottom">
-        ${nx ? `<button class="btn primary" data-ts-next="${nx.n.id}" data-ci="${nx.i}">Келесі: ${esc(nx.n.tr)} →</button>`
+        ${set ? (done ? (step < set.items.length - 1 ? `<p class="ts-hint">Келесі: ${esc(byId.get(set.items[step + 1].id).tr)} — ${set.items[step + 1].target} рет…</p>` : `<p class="ts-hint">Жинақ толық орындалды. Мәшә Аллаһ!</p>`) : `<p class="ts-hint">${step + 1} / ${set.items.length} · Экранның кез келген жерін басыңыз</p>`)
+          : nx ? `<button class="btn primary" data-ts-next="${nx.n.id}" data-ci="${nx.i}">Келесі: ${esc(nx.n.tr)} →</button>`
           : `<p class="ts-hint">${done ? 'Мәшә Аллаһ! Қаласаңыз, жалғастыра беріңіз.' : 'Экранның кез келген жерін басыңыз'}</p>`}
       </div>
     </div>`;
@@ -1062,7 +1073,7 @@ function viewTasbih(id, params) {
     if (e.button > 0) return;
     e.preventDefault();
     const c = n.counters[i];
-    tStart(); timer.taps++;
+    tStart(); timer.taps++; recordPace();
     const v = store.count(dayKey(), c.key) + 1;
     store.setCount(dayKey(), c.key, v); store.addTotal(c.key, 1);
     const el = $('#tasbih');
@@ -1075,13 +1086,15 @@ function viewTasbih(id, params) {
       tStop();
       const all = { ...(store.flag('tstime') || {}) }; all[c.key] = timerMs(); store.flag('tstime', all);
       haptic(true); chime(); draw(); celebrate($('#tasbih')); toast(`Мақсат орындалды: ${c.target} рет · ${fmtTime(timerMs())}`);
+      if (set) { if (step < set.items.length - 1) setTimeout(goNextInSet, 1400); else { markSetDone(set.id); } }
+      checkAchievements();
     }
     else haptic();
   };
   const onClick = e => {
     const b = e.target.closest('button');
     if (!b || !document.body.classList.contains('in-tasbih')) return;
-    if (b.hasAttribute('data-ts-close')) { exitTasbih(); location.hash = `#/name/${n.id}`; }
+    if (b.hasAttribute('data-ts-close')) { exitTasbih(); location.hash = set ? '#/fav' : `#/name/${n.id}`; }
     else if (b.dataset.tsSel !== undefined) { i = +b.dataset.tsSel; setSel(n.id, i); tReset(); haptic(); draw(); }
     else if (b.hasAttribute('data-ts-timer')) { timer.running ? tStop() : tStart(); haptic(); draw(); }
     else if (b.hasAttribute('data-ts-treset')) { tReset(); haptic(); draw(); }
@@ -1239,7 +1252,7 @@ async function shareImage(n) {
   g.fillStyle = 'rgba(224,184,102,.9)'; g.font = '600 28px Manrope, sans-serif';
   g.fillText(`«${DATA.book.title}» кітабынан`, W / 2, H - 110);
   g.fillStyle = 'rgba(238,240,234,.5)'; g.font = '500 26px Manrope, sans-serif';
-  g.fillText('Әсмә хусна — Алланың 99 көркем есімі', W / 2, H - 66);
+  g.fillText('99 есім — Алланың көркем есімдері', W / 2, H - 66);
   const blob = await new Promise(r => cv.toBlob(r, 'image/png'));
   const file = new File([blob], `asma-${n.id}.png`, { type: 'image/png' });
   if (navigator.canShare?.({ files: [file] })) {
@@ -1276,7 +1289,7 @@ document.addEventListener('click', e => {
     const a = t.dataset.learn;
     if (a === 'nextq') { newQuiz(); viewLearn(); return; }
     const id = learnState.order[learnState.idx % learnState.order.length];
-    if (a === 'know') { setLearned(id, true); toast('Жатталды ✓'); }
+    if (a === 'know') { setLearned(id, true); toast('Жатталды ✓'); checkAchievements(); }
     learnState.idx++; learnState.flipped = false;
     if (learnState.idx >= learnState.order.length) { learnState.order = null; toast('Карточкалар қайта араластырылды'); }
     haptic(); viewLearn();
@@ -1302,6 +1315,301 @@ app.addEventListener('input', e => {
     saveNote.t = setTimeout(() => { saveNote(+t.dataset.noteId, t.value); const s = $('.note-saved'); if (s) { s.textContent = 'Сақталды ✓'; } }, 400);
   }
 });
+
+
+// =====================================================================
+//  Зікір жинақтары · Хижра күнтізбесі · Статистика · Жетістіктер
+// =====================================================================
+
+// ---------- Зікір жинақтары ----------
+const getSets = () => store.flag('sets') || [];
+const saveSets = sets => store.flag('sets', sets);
+const uid = () => Math.random().toString(36).slice(2, 9);
+const setDoneToday = id => ((store.flag('setdone') || {})[dayKey()] || []).includes(id);
+function markSetDone(id) {
+  const all = { ...(store.flag('setdone') || {}) };
+  const d = dayKey(); all[d] = [...new Set([...(all[d] || []), id])];
+  store.flag('setdone', all);
+}
+// жинақтағы есімнің санағыш индексі (кітапта жоқ сан болса — өз санағышы ретінде қосылады)
+function counterIndexFor(n, target) {
+  let i = n.counters.findIndex(c => c.target === target);
+  if (i < 0) i = addCustomCounter(n, target);
+  return i;
+}
+function setProgress(set) {
+  const day = dayKey();
+  let done = 0;
+  for (const it of set.items) {
+    const n = byId.get(it.id); if (!n) continue;
+    const c = n.counters.find(c => c.target === it.target);
+    if (c && store.count(day, c.key) >= it.target) done++;
+  }
+  return done;
+}
+// уақыт категориясынан дайын жинақ (кітаптағы нақты сандармен)
+function templateFromTime(cat) {
+  const gi = groupInfo(cat);
+  const items = [];
+  for (const n of DATA.names) {
+    const hit = n.times.find(t => t.cat === cat);
+    if (!hit) continue;
+    const c = n.bookCounters.find(c => c.items?.includes(hit.item)) || n.bookCounters[0];
+    items.push({ id: n.id, target: c.target });
+  }
+  return { id: uid(), title: gi.title, items };
+}
+
+function setsSectionHTML() {
+  const sets = getSets();
+  return `<div class="section-title">Зікір жинақтары</div>
+    <section class="sets">
+      ${sets.map(s => {
+        const p = setProgress(s), total = s.items.length, done = p >= total && total > 0;
+        return `<div class="set-card ${done ? 'done' : ''}">
+          <a class="set-main" href="#/set/${s.id}">
+            <b>${esc(s.title || 'Атаусыз жинақ')}</b>
+            <span>${total} есім · ${s.items.reduce((a, b) => a + b.target, 0)} рет${done ? ' · бүгін орындалды' : p ? ` · ${p}/${total}` : ''}</span>
+          </a>
+          <button class="plan-go" data-set-play="${s.id}" ${total ? '' : 'disabled'} aria-label="Жинақты бастау">▶</button>
+        </div>`;
+      }).join('')}
+      <a class="set-new" href="#/set/new">＋ Жаңа жинақ</a>
+    </section>`;
+}
+
+let setDraft = null;
+function viewSet(id) {
+  if (!setDraft || setDraft._for !== id) {
+    const found = getSets().find(s => s.id === id);
+    setDraft = found ? JSON.parse(JSON.stringify(found)) : { id: uid(), title: '', items: [] };
+    setDraft._for = id;
+    setDraft._new = !found;
+  }
+  const d = setDraft;
+  const opts = DATA.names.map(n => `<option value="${n.id}">${n.order}. ${esc(n.tr)}</option>`).join('');
+  const times = DATA.categories.filter(c => c.group === 'time');
+  app.innerHTML = `<div class="view">
+    ${largeTitle(d._new ? 'Жаңа жинақ' : 'Жинақ')}
+    <div class="block set-edit">
+      <label class="field"><span>Атауы</span><input id="setTitle" value="${esc(d.title)}" placeholder="Мысалы: Таңғы зікір" maxlength="60"></label>
+      <div class="set-items">${d.items.map((it, k) => {
+        const n = byId.get(it.id);
+        return `<div class="set-item">
+          <span class="si-num">${k + 1}</span>
+          <span class="si-main"><b>${esc(n.tr)}</b><span class="rom-i">${esc(n.romSay)}</span></span>
+          <input class="si-target" type="number" inputmode="numeric" min="1" max="100000" value="${it.target}" data-si-target="${k}" aria-label="Неше рет">
+          <span class="si-btns">
+            <button class="si-btn" data-si-up="${k}" ${k ? '' : 'disabled'} aria-label="Жоғары">↑</button>
+            <button class="si-btn" data-si-down="${k}" ${k < d.items.length - 1 ? '' : 'disabled'} aria-label="Төмен">↓</button>
+            <button class="si-btn del" data-si-del="${k}" aria-label="Алып тастау">✕</button>
+          </span>
+        </div>`;
+      }).join('') || '<p class="hint">Әзірге есім жоқ. Төменнен қосыңыз немесе дайын үлгіні таңдаңыз.</p>'}</div>
+      <div class="set-add">
+        <select id="setPick" aria-label="Есім таңдау"><option value="">Есім қосу…</option>${opts}</select>
+      </div>
+      ${d.items.length ? '' : `<div class="set-tpl"><span>Кітаптағы уақыт бойынша дайын үлгі:</span>
+        ${times.map(c => `<button class="chip" data-set-tpl="${c.id}">${esc(c.title)}</button>`).join('')}</div>`}
+    </div>
+    <div class="set-actions">
+      <button class="btn primary" data-set-save>Сақтау</button>
+      ${d._new ? '' : '<button class="btn" data-set-delete>Жинақты өшіру</button>'}
+    </div>
+  </div>`;
+  setNav({ title: d._new ? 'Жаңа жинақ' : (d.title || 'Жинақ'), back: true, watch: '.large-title' });
+}
+function startSet(id) {
+  const s = getSets().find(x => x.id === id);
+  if (!s || !s.items.length) return;
+  // бірінші орындалмаған есімнен бастаймыз
+  const day = dayKey();
+  let step = s.items.findIndex(it => { const n = byId.get(it.id); const c = n.counters.find(c => c.target === it.target); return !c || store.count(day, c.key) < it.target; });
+  if (step < 0) step = 0;
+  location.hash = `#/tasbih/${s.items[step].id}?set=${s.id}&step=${step}`;
+}
+
+// ---------- Хижра күнтізбесі ----------
+const HIJRI_MONTHS = ['Мұхаррам', 'Сафар', 'Рабиғ әл-әууәл', 'Рабиғ әс-сәни', 'Жұмада әл-ула', 'Жұмада әс-сәни', 'Ражаб', 'Шағбан', 'Рамазан', 'Шәууәл', 'Зулқағда', 'Зулхижжа'];
+function hijri(date = new Date()) {
+  try {
+    const parts = new Intl.DateTimeFormat('en-u-ca-islamic-umalqura-nu-latn', { day: 'numeric', month: 'numeric', year: 'numeric' }).formatToParts(date);
+    const get = t => +parts.find(p => p.type === t)?.value;
+    const d = get('day'), m = get('month'), y = get('year');
+    if (!d || !m) return null;
+    return { d, m, y, month: HIJRI_MONTHS[m - 1] };
+  } catch { return null; }
+}
+const hijriText = (h = hijri()) => h ? `${h.d} ${h.month} ${h.y}` : '';
+// бүгінге сай есімдер (кітап бойынша)
+function todaySuggest() {
+  const h = hijri(), wd = new Date().getDay();
+  const out = [];
+  if (h && h.d >= 13 && h.d <= 15) out.push({ title: `Айдың ${h.d}-күні («ақ күндер»)`, note: 'Кітапта айдың 13, 14, 15 күндері ораза ұстап оқу ұсынылған есімдер', names: DATA.names.filter(n => n.times.some(t => t.cat === 't_fast' && /айдың/.test(t.phrase))) });
+  if (wd === 5) out.push({ title: 'Жұма күні', note: 'Кітапта жұма күні оқу ұсынылған есімдер', names: DATA.names.filter(n => n.times.some(t => t.cat === 't_juma')) });
+  if (wd === 4) out.push({ title: 'Жұма түні (бейсенбі кеші)', note: 'Кітапта жұмаға қараған түні оқу ұсынылған есімдер', names: DATA.names.filter(n => n.virtues.some(v => /жұмаға қараған түні/i.test(v.text))) });
+  if (h && h.m === 9) out.push({ title: 'Рамазан айы', note: 'Ораза мен ауызашарға қатысты есімдер', names: DATA.names.filter(n => n.times.some(t => t.cat === 't_fast')) });
+  return out.filter(s => s.names.length);
+}
+function suggestHTML() {
+  const sg = todaySuggest();
+  if (!sg.length) return '';
+  return sg.map(s => `<div class="list-head">${esc(s.title)}</div>
+    <p class="sg-note">${esc(s.note)}</p>
+    ${listGroup(s.names.map(n => row(n, '')).join(''))}`).join('');
+}
+function nextWhiteDays() {
+  const d = new Date();
+  for (let k = 0; k < 40; k++) { const h = hijri(d); if (h && h.d === 13) return { date: new Date(d), h }; d.setDate(d.getDate() + 1); }
+  return null;
+}
+
+// ---------- Жылдамдық (тәспих таймері мен санағыштан) ----------
+let lastPaceTap = 0;
+function recordPace() {
+  const now = Date.now();
+  if (lastPaceTap && now - lastPaceTap < 15000) {
+    const p = { ...(store.flag('pace') || { ms: 0, taps: 0 }) };
+    p.ms += now - lastPaceTap; p.taps += 1; store.flag('pace', p);
+  }
+  lastPaceTap = now;
+}
+
+// ---------- Жетістіктер ----------
+function bestOverallStreak() { return streaks(anyDoneOn).best; }
+function allTimeTotal() { return Object.values(store.get().log).reduce((a, d) => a + Object.values(d).reduce((x, y) => x + y, 0), 0); }
+const ACH = [
+  { id: 'first', t: 'Алғашқы зікір', d: 'Бір есімнің мақсатын орындау', ok: () => Object.keys(store.get().log).some(anyDoneOn) },
+  { id: 's7', t: '7 күн', d: 'Қатарынан 7 күн зікір', ok: () => bestOverallStreak() >= 7, p: () => Math.min(1, bestOverallStreak() / 7) },
+  { id: 's30', t: '30 күн', d: 'Қатарынан 30 күн зікір', ok: () => bestOverallStreak() >= 30, p: () => Math.min(1, bestOverallStreak() / 30) },
+  { id: 's99', t: '99 күн', d: 'Қатарынан 99 күн зікір', ok: () => bestOverallStreak() >= 99, p: () => Math.min(1, bestOverallStreak() / 99) },
+  { id: 't1k', t: '1 000', d: 'Барлығы 1 000 зікір', ok: () => allTimeTotal() >= 1000, p: () => Math.min(1, allTimeTotal() / 1000) },
+  { id: 't10k', t: '10 000', d: 'Барлығы 10 000 зікір', ok: () => allTimeTotal() >= 10000, p: () => Math.min(1, allTimeTotal() / 10000) },
+  { id: 'l33', t: '33 есім', d: '33 есімді жаттау', ok: () => Object.keys(learned()).length >= 33, p: () => Math.min(1, Object.keys(learned()).length / 33) },
+  { id: 'l99', t: '99 есім', d: '99 есімнің бәрін жаттау', ok: () => Object.keys(learned()).length >= 99, p: () => Math.min(1, Object.keys(learned()).length / 99) },
+  { id: 'set', t: 'Жинақ', d: 'Бір жинақты толық орындау', ok: () => Object.values(store.flag('setdone') || {}).some(a => a.length) },
+  { id: 'allnames', t: 'Барлық есім', d: '99 есімнің әрқайсысын кем дегенде бір рет айту', ok: () => namesTouched() >= 99, p: () => Math.min(1, namesTouched() / 99) },
+];
+function namesTouched() {
+  const ids = new Set();
+  for (const [k, v] of Object.entries(store.get().total)) if (v > 0) ids.add(k.split(':')[0]);
+  return ids.size;
+}
+function checkAchievements() {
+  const got = { ...(store.flag('ach') || {}) };
+  const fresh = ACH.filter(a => !got[a.id] && a.ok());
+  if (!fresh.length) return;
+  for (const a of fresh) got[a.id] = dayKey();
+  store.flag('ach', got);
+  setTimeout(() => toast(`Жетістік: ${fresh[0].t} — ${fresh[0].d}`), 900);
+}
+
+// ---------- Статистика беті ----------
+function lastNDays(n) {
+  const out = []; const d = new Date();
+  for (let k = n - 1; k >= 0; k--) { const x = new Date(d); x.setDate(d.getDate() - k); out.push(x); }
+  return out;
+}
+function barsSVG(vals, labels, { h = 120, gap = 4, labelEvery = 1, hl = -1 } = {}) {
+  const max = Math.max(1, ...vals), W = 320, bw = (W - gap * (vals.length - 1)) / vals.length;
+  return `<svg class="bars" viewBox="0 0 ${W} ${h + 22}" role="img" aria-label="График">
+    ${vals.map((v, k) => {
+      const bh = v ? Math.max(3, v / max * h) : 2, x = k * (bw + gap);
+      return `<rect x="${x.toFixed(1)}" y="${(h - bh).toFixed(1)}" width="${bw.toFixed(1)}" height="${bh.toFixed(1)}" rx="${Math.min(4, bw / 2).toFixed(1)}" class="${v ? 'on' : 'off'} ${k === hl ? 'hl' : ''}"><title>${labels[k]}: ${v}</title></rect>
+        ${k % labelEvery === 0 || k === vals.length - 1 ? `<text x="${(x + bw / 2).toFixed(1)}" y="${h + 16}" text-anchor="middle">${labels[k]}</text>` : ''}`;
+    }).join('')}
+  </svg>`;
+}
+function viewStats() {
+  const days7 = lastNDays(7), days30 = lastNDays(30);
+  const v7 = days7.map(d => dayTotal(dayKey(d))), v30 = days30.map(d => dayTotal(dayKey(d)));
+  const wd = ['Жс', 'Дс', 'Сс', 'Ср', 'Бс', 'Жм', 'Сб'];
+  // соңғы 6 ай
+  const months = []; const now = new Date();
+  for (let k = 5; k >= 0; k--) { const m = new Date(now.getFullYear(), now.getMonth() - k, 1); months.push(m); }
+  const mv = months.map(m => Object.entries(store.get().log).filter(([d]) => d.startsWith(`${m.getFullYear()}-${pad(m.getMonth() + 1)}`)).reduce((a, [, o]) => a + Object.values(o).reduce((x, y) => x + y, 0), 0));
+  const total = allTimeTotal();
+  const activeDays = Object.values(store.get().log).filter(o => Object.values(o).some(v => v > 0)).length;
+  const st = streaks(anyDoneOn);
+  const pace = store.flag('pace');
+  const paceTxt = pace && pace.taps > 5 ? `${(pace.ms / pace.taps / 1000).toFixed(1)} с` : '—';
+  // ең көп айтылған есімдер
+  const per = new Map();
+  for (const [k, v] of Object.entries(store.get().total)) { const id = +k.split(':')[0]; per.set(id, (per.get(id) || 0) + Math.max(0, v)); }
+  const top = [...per].filter(([, v]) => v > 0).sort((a, b) => b[1] - a[1]).slice(0, 5);
+  const topMax = top[0]?.[1] || 1;
+  const got = store.flag('ach') || {};
+  app.innerHTML = `<div class="view">
+    ${largeTitle('Статистика')}
+    <div class="stats-grid">
+      <div><b>${total.toLocaleString('ru-RU')}</b><span>барлық зікір</span></div>
+      <div><b>${activeDays}</b><span>белсенді күн</span></div>
+      <div><b>${st.cur}</b><span>қазіргі қатар</span></div>
+      <div><b>${st.best}</b><span>ең ұзақ қатар</span></div>
+      <div><b>${namesTouched()}</b><span>айтылған есім</span></div>
+      <div><b>${paceTxt}</b><span>орташа, 1 рет</span></div>
+    </div>
+    <div class="section-title">Соңғы 7 күн</div>
+    <section class="block chart">${barsSVG(v7, days7.map(d => wd[d.getDay()]), { hl: 6 })}<p class="chart-cap">Барлығы: <b>${v7.reduce((a, b) => a + b, 0)}</b> · орташа күніне <b>${Math.round(v7.reduce((a, b) => a + b, 0) / 7)}</b></p></section>
+    <div class="section-title">Соңғы 30 күн</div>
+    <section class="block chart">${barsSVG(v30, days30.map(d => String(d.getDate())), { gap: 2, labelEvery: 5, hl: 29 })}<p class="chart-cap">Барлығы: <b>${v30.reduce((a, b) => a + b, 0)}</b></p></section>
+    <div class="section-title">Айлар</div>
+    <section class="block chart">${barsSVG(mv, months.map(m => MONTHS[m.getMonth()].slice(0, 3)), { gap: 10, hl: 5 })}</section>
+    <div class="section-title">Ең көп айтылған есімдер</div>
+    ${top.length ? listGroup(top.map(([id, v]) => { const n = byId.get(id); return `<a class="nrow top-row" href="#/name/${id}">
+        <span class="nrow-tile"><span lang="ar" style="font-size:${arSize(n.ar)}px">${esc(n.ar)}</span></span>
+        <span class="nrow-mid"><span class="nrow-top"><b>${esc(n.tr)}</b></span><span class="top-bar"><i style="width:${v / topMax * 100}%"></i></span></span>
+        <span class="nrow-end"><small class="top-v">${v.toLocaleString('ru-RU')}</small></span></a>`; }).join('')) : '<p class="hint">Әзірге дерек жоқ — зікір бастаңыз.</p>'}
+    <div class="section-title">Жетістіктер</div>
+    <section class="ach-grid">${ACH.map(a => {
+      const ok = !!got[a.id] || a.ok(), p = a.p ? a.p() : (ok ? 1 : 0);
+      return `<div class="ach ${ok ? 'ok' : ''}" style="--p:${Math.round(p * 360)}deg">
+        <span class="ach-ring"><span>${ok ? '✓' : Math.round(p * 100) + '%'}</span></span>
+        <b>${esc(a.t)}</b><small>${esc(a.d)}</small></div>`;
+    }).join('')}</section>
+  </div>`;
+  setNav({ title: 'Статистика', back: true, watch: '.large-title' });
+}
+
+// ---------- Оқиғалар ----------
+document.addEventListener('click', e => {
+  const t = e.target.closest('button');
+  if (!t) return;
+  if (t.dataset.setPlay) { e.preventDefault(); startSet(t.dataset.setPlay); return; }
+  if (!location.hash.startsWith('#/set/') || !setDraft) return;
+  const d = setDraft;
+  const k = +(t.dataset.siUp ?? t.dataset.siDown ?? t.dataset.siDel ?? -1);
+  if (t.dataset.siUp !== undefined && k > 0) { [d.items[k - 1], d.items[k]] = [d.items[k], d.items[k - 1]]; viewSet(d._for); }
+  else if (t.dataset.siDown !== undefined && k < d.items.length - 1) { [d.items[k + 1], d.items[k]] = [d.items[k], d.items[k + 1]]; viewSet(d._for); }
+  else if (t.dataset.siDel !== undefined) { d.items.splice(k, 1); viewSet(d._for); }
+  else if (t.dataset.setTpl) { const tp = templateFromTime(t.dataset.setTpl); d.items = tp.items; if (!d.title) d.title = tp.title; viewSet(d._for); }
+  else if (t.hasAttribute('data-set-save')) {
+    d.title = ($('#setTitle')?.value || '').trim() || 'Атаусыз жинақ';
+    if (!d.items.length) { toast('Кемінде бір есім қосыңыз'); return; }
+    for (const it of d.items) { const n = byId.get(it.id); counterIndexFor(n, it.target); }
+    const clean = { id: d.id, title: d.title, items: d.items.map(it => ({ id: it.id, target: it.target })) };
+    const sets = getSets().filter(s => s.id !== d.id); sets.push(clean);
+    saveSets(sets); setDraft = null; haptic(); toast('Жинақ сақталды');
+    location.hash = '#/fav';
+  } else if (t.hasAttribute('data-set-delete')) {
+    if (!confirm('Бұл жинақты өшіресіз бе?')) return;
+    saveSets(getSets().filter(s => s.id !== d.id)); setDraft = null; location.hash = '#/fav';
+  }
+});
+document.addEventListener('change', e => {
+  if (!setDraft) return;
+  const t = e.target;
+  if (t.id === 'setPick' && t.value) {
+    const n = byId.get(+t.value);
+    setDraft.title = $('#setTitle')?.value ?? setDraft.title;
+    setDraft.items.push({ id: n.id, target: n.counters[selCounter(n.id)].target });
+    viewSet(setDraft._for);
+  } else if (t.dataset.siTarget !== undefined) {
+    const v = Math.max(1, Math.min(100000, parseInt(t.value, 10) || 1));
+    setDraft.items[+t.dataset.siTarget].target = v; t.value = v;
+  }
+});
+document.addEventListener('input', e => { if (setDraft && e.target.id === 'setTitle') setDraft.title = e.target.value; });
 
 // ---------- Шетінен сырғытып артқа қайту (басты экранға орнатылғанда) ----------
 (() => {
@@ -1359,4 +1667,6 @@ if ('serviceWorker' in navigator && location.protocol !== 'file:') {
   }
   lastPath = (location.hash.slice(1) || '/').split('?')[0];
   render();
+  // ашылу экраны: жұмсақ жоғалады
+  const sp = $('#splash'); if (sp) { setTimeout(() => { sp.classList.add('out'); setTimeout(() => sp.remove(), 600); }, 450); }
 })();

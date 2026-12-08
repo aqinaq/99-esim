@@ -1,8 +1,8 @@
 // Офлайн жұмыс: сайт файлдары — алдымен желіден, болмаса кэштен; Google Fonts — кэштен.
-const CACHE = 'asma-v13';
+const CACHE = 'asma-v14';
 const FONTS = 'asma-fonts-v1';
 const ASSETS = ['./', 'index.html', 'styles.css', 'app.js', 'data/names.json', 'manifest.webmanifest',
-  'icons/icon.svg', 'icons/icon-180.png', 'icons/icon-192.png', 'icons/icon-512.png'];
+  'icons/icon-64.png', 'icons/icon-180.png', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-maskable-512.png'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(ASSETS.map(u => new Request(u, { cache: 'reload' })))).then(() => self.skipWaiting()));
