@@ -1399,3 +1399,16 @@ body { letter-spacing: -.1px; }
 
 /* тәспих: сан ауысқанда бет жарқылдамайды */
 .tasbih .ts-count, .tasbih .ts-of { transition: color .3s; }
+/* тәспихтағы жазба */
+.ts-note { max-width: min(86vw, 420px); margin: 10px auto 0; padding: 10px 14px; border-radius: 14px; text-align: center;
+  font-size: 14px; line-height: 1.45; white-space: pre-line; max-height: 4.5em; overflow: hidden;
+  background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.1); color: rgba(238,240,234,.85); }
+.ts-note small { display: block; font-size: 11px; font-weight: 700; letter-spacing: .4px; color: #e0b866; margin-bottom: 2px; }
+:root[data-theme="light"] .ts-note { background: rgba(255,255,255,.6); border-color: rgba(255,255,255,.9); color: var(--ink-2); }
+:root[data-theme="light"] .ts-note small { color: var(--gold); }
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) .ts-note { background: rgba(255,255,255,.6); border-color: rgba(255,255,255,.9); color: var(--ink-2); }
+  :root:not([data-theme="dark"]) .ts-note small { color: var(--gold); }
+}
+.ts-note { max-height: none; }
+.ts-note span { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }

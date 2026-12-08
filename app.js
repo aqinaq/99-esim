@@ -1060,6 +1060,7 @@ function viewTasbih(id, params) {
         <div class="ts-ar" lang="ar">${esc(n.ar)}</div>
         <div class="ts-say">${esc(n.say)}</div>
         <div class="ts-rom">${esc(n.romSay)}</div>
+        ${noteOf(n.id) ? `<div class="ts-note"><small>Жазбам</small><span>${esc(noteOf(n.id))}</span></div>` : ''}
         <div class="ts-ring">
           <svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="47" class="ts-track"/><circle cx="50" cy="50" r="47" class="ts-prog" stroke-dasharray="${2 * Math.PI * 47}" stroke-dashoffset="${2 * Math.PI * 47 * (1 - Math.min(1, v / c.target))}"/></svg>
           <div class="ts-count">${v}</div>
