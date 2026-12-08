@@ -1,8 +1,9 @@
 name: Зікір хабарламалары
 
+# Кесте әзірге өшірулі: телефонның PUSH_CONFIG жазбасы қосылғанда төмендегі schedule-ді қайта қосыңыз.
 on:
-  schedule:
-    - cron: "*/10 * * * *"      # әр 10 минут (GitHub кейде кешіктіреді)
+  # schedule:
+  #   - cron: "*/10 * * * *"
   workflow_dispatch:
     inputs:
       mode:

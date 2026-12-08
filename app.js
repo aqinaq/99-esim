@@ -936,8 +936,7 @@ function planHTML() {
       }).join('')}
     </div>`;
   }).join('')}</section>
-  ${reminderHTML(groups.map(([g]) => g))}
-  ${pushHTML()}`;
+  ${reminderHTML(groups.map(([g]) => g))}`;
 }
 
 // ---------- Еске салғыш (.ics) ----------
