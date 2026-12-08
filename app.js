@@ -36,7 +36,11 @@ const dayKey = (d = new Date()) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-
 const ckey = (id, i) => byId.get(id)?.counters?.[i]?.key ?? `${id}:${i}`;
 
 function nameDoneOn(n, day) {
-  return n.counters.some((c, i) => store.count(day, ckey(n.id, i)) >= c.target);
+  if (n.counters.some((c, i) => store.count(day, ckey(n.id, i)) >= c.target)) return true;
+  // өшірілген өз санағыштарының сол күнгі есебі де саналады
+  const log = store.get().log[day]; if (!log) return false;
+  const pre = n.id + ':u';
+  return Object.entries(log).some(([k, v]) => k.startsWith(pre) && v >= +k.slice(pre.length));
 }
 function streak(n) {
   const d = new Date();
@@ -217,7 +221,7 @@ function storiesHTML() {
   const favs = store.get().fav.map(id => byId.get(id)).filter(Boolean);
   const short = n => n.say.replace(/^Я, /, '');
   const items = favs.map(n => {
-    const p = storyProgress(n), done = p >= 1 || nameDoneOn(n, dayKey());
+    const p = storyProgress(n), done = p >= 1;
     return `<a class="story ${done ? 'done' : ''}" href="#/name/${n.id}" style="--p:${Math.round((done ? 1 : p) * 360)}deg">
       <span class="story-ring"><span class="story-in" lang="ar" style="font-size:${Math.min(arSize(n.ar), 17)}px">${esc(n.ar)}</span></span>
       <span class="story-tr">${esc(short(n))}</span></a>`;
@@ -302,11 +306,12 @@ function viewList(params) {
     history.replaceState(null, '', '#/' + (p.toString() ? '?' + p : ''));
     clearTimeout(viewList.t);
     viewList.t = setTimeout(() => {
+      if (!$('#q')) return;
       const pos = input.selectionStart;
       document.body.classList.add('no-anim');
       render();
       requestAnimationFrame(() => document.body.classList.remove('no-anim'));
-      const i = $('#q'); i.focus({ preventScroll: true }); i.setSelectionRange(pos, pos);
+      const i = $('#q'); if (i) { i.focus({ preventScroll: true }); i.setSelectionRange(pos, pos); }
     }, 140);
   });
   input.addEventListener('keydown', e => { if (e.key === 'Enter') input.blur(); });
@@ -327,7 +332,8 @@ function bookCite() {
 function viewFav(tabName) {
   const favs = store.get().fav.map(id => byId.get(id)).filter(Boolean);
   const today = dayKey();
-  const doneCount = favs.filter(n => nameDoneOn(n, today)).length;
+  const planDone = n => { const c = n.counters[selCounter(n.id)]; return store.count(today, c.key) >= c.target; };
+  const doneCount = favs.filter(planDone).length;
   const pct = favs.length ? Math.round(doneCount / favs.length * 100) : 0;
   const prog = tabName === 'progress';
   const seg = `<div class="seg wide fav-seg"><a href="#/fav" aria-pressed="${!prog}" class="segl">Бүгін</a><a href="#/fav/progress" aria-pressed="${prog}" class="segl">Прогресс</a></div>`;
@@ -379,7 +385,7 @@ function streaks(isDone) {
   let best = 0, run = 0, prev = null;
   for (const d of days) {
     const t = new Date(d + 'T00:00');
-    run = prev && (t - prev) / 864e5 === 1 ? run + 1 : 1;
+    run = prev && Math.round((t - prev) / 864e5) === 1 ? run + 1 : 1;
     best = Math.max(best, run); prev = t;
   }
   const d = new Date();
@@ -485,8 +491,12 @@ function markTimes(n, item, text) {
 }
 
 // таңдалған санағыш (есім бойынша)
-const selCounter = id => Math.min(store.flag('sel')?.[id] ?? 0, byId.get(id).counters.length - 1);
-function setSel(id, i) { const s = { ...(store.flag('sel') || {}) }; s[id] = i; store.flag('sel', s); }
+function selCounter(id) {
+  const n = byId.get(id), v = store.flag('sel')?.[id];
+  if (typeof v === 'string') { const k = n.counters.findIndex(c => c.key === v); return k >= 0 ? k : 0; }
+  return Math.max(0, Math.min(+v || 0, n.counters.length - 1)); // ескі (индекс) жазба
+}
+function setSel(id, i) { const n = byId.get(id); const s = { ...(store.flag('sel') || {}) }; s[id] = n.counters[i]?.key ?? i; store.flag('sel', s); }
 
 function viewName(id) {
   const n = byId.get(+id);
@@ -601,7 +611,8 @@ function updateCounter(n, i) {
   $('.of', el).textContent = done ? '✓ Мақсат орындалды' : `/ ${c.target}`;
   $('.tap', el).setAttribute('aria-label', `${n.tr}: зікірді санау, ${v} / ${c.target}`);
   $('.zikr-stats', el).innerHTML = `<span>Барлығы: <b>${store.get().total[ckey(n.id, i)] || 0}</b></span><span>Бүгін: <b>${v}</b></span>`;
-  $(`.seg [data-sel="${i}"]`, el)?.classList.toggle('done', done);
+  $(`.cpick [data-sel="${i}"]`, el)?.classList.toggle('done', done);
+  const stk = $('.zikr-head .streak', el); if (stk) stk.textContent = streak(n) ? `${streak(n)} күн қатарынан` : '';
   clearTimeout(refreshNameCal.t); refreshNameCal.t = setTimeout(() => refreshNameCal(n), 250);
 }
 
@@ -674,6 +685,7 @@ function render() {
   const parts = path.split('/').filter(Boolean);
   let tab = 'all';
   if (parts[0] !== 'tasbih' && document.body.classList.contains('in-tasbih')) exitTasbih();
+  if (parts[0] !== 'set' && typeof setDraft !== 'undefined') setDraft = null;
   if (parts[0] === 'tasbih') { viewTasbih(parts[1], params); tab = ''; }
   else if (parts[0] === 'learn') { viewLearn(); tab = 'learn'; }
   else if (parts[0] === 'set') { viewSet(parts[1]); tab = 'fav'; }
@@ -734,14 +746,22 @@ function countTap(n, t, e) {
     toast(`Мақсат орындалды: ${c.target} рет`); checkAchievements();
   } else haptic();
 }
+let tapStart = null;
 document.addEventListener('pointerdown', e => {
   if (!e.isPrimary || e.button > 0) return;
   const t = e.target.closest('[data-tap]');
-  if (!t) return;
+  tapStart = t ? { t, x: e.clientX, y: e.clientY, at: Date.now() } : null;
+});
+document.addEventListener('pointercancel', () => { tapStart = null; });
+document.addEventListener('pointerup', e => {
+  const st = tapStart; tapStart = null;
+  if (!st || !e.isPrimary) return;
+  if (Math.hypot(e.clientX - st.x, e.clientY - st.y) > 12) return; // айналдыру/жылжыту — санамаймыз
+  if (e.target.closest('[data-tap]') !== st.t) return;
   const n = byId.get(+(location.hash.match(/name\/(\d+)/)?.[1]));
   if (!n) return;
   lastTapDown = Date.now();
-  countTap(n, t, e);
+  countTap(n, st.t, e);
 });
 
 // ---------- events ----------
@@ -811,14 +831,14 @@ document.addEventListener('click', e => {
     const i = +t.dataset.sel; setSel(n.id, i); haptic(); refreshZikr(n, i);
   } else if (t.dataset.tap !== undefined) {
     // саусақпен басқанда pointerdown санап қойған — click-ті қайталамаймыз (тек пернетақта үшін)
-    if (Date.now() - lastTapDown < 700) return;
+    if (e.detail !== 0 || Date.now() - lastTapDown < 700) return; // тінтуір/саусақ pointerup арқылы саналды
     countTap(n, t, e);
   } else if (t.dataset.minus !== undefined) {
     const i = +t.dataset.minus, k = ckey(n.id, i), v = store.count(day, k);
     if (v > 0) { store.setCount(day, k, v - 1); store.addTotal(k, -1); updateCounter(n, i); }
   } else if (t.dataset.reset !== undefined) {
     const i = +t.dataset.reset, k = ckey(n.id, i);
-    store.setCount(day, k, 0); updateCounter(n, i);
+    store.addTotal(k, -store.count(day, k)); store.setCount(day, k, 0); updateCounter(n, i);
   }
 });
 
@@ -999,7 +1019,7 @@ function downloadFile(name, content, type) {
 let wakeLock = null;
 async function keepAwake(on) {
   try {
-    if (on && 'wakeLock' in navigator) wakeLock = await navigator.wakeLock.request('screen');
+    if (on && 'wakeLock' in navigator) { if (wakeLock && !wakeLock.released) return; wakeLock = await navigator.wakeLock.request('screen'); }
     else if (!on && wakeLock) { await wakeLock.release(); wakeLock = null; }
   } catch { /* қолдамаса — ештеңе етпейміз */ }
 }
@@ -1016,10 +1036,11 @@ function nextInPlan(curId) {
 function viewTasbih(id, params) {
   const n = byId.get(+id);
   if (!n) { location.hash = '#/'; return; }
-  let i = params.has('c') ? Math.min(+params.get('c'), n.counters.length - 1) : selCounter(n.id);
+  let i = params.has('c') ? Math.max(0, Math.min(+params.get('c') || 0, n.counters.length - 1)) : selCounter(n.id);
   const set = params.get('set') ? getSets().find(s => s.id === params.get('set')) : null;
   const step = +(params.get('step') || 0);
   if (set && set.items[step]) i = counterIndexFor(n, set.items[step].target);
+  let nextTid = 0;
   const goNextInSet = () => {
     if (!set) return;
     if (step < set.items.length - 1) { const it = set.items[step + 1]; exitTasbih(false); location.replace(`#/tasbih/${it.id}?set=${set.id}&step=${step + 1}`); }
@@ -1071,13 +1092,14 @@ function viewTasbih(id, params) {
         </button>
       </div>
       <div class="ts-bottom">
-        ${set ? (done ? (step < set.items.length - 1 ? `<p class="ts-hint">Келесі: ${esc(byId.get(set.items[step + 1].id).tr)} — ${set.items[step + 1].target} рет…</p>` : `<p class="ts-hint">Жинақ толық орындалды. Мәшә Аллаһ!</p>`) : `<p class="ts-hint">${step + 1} / ${set.items.length}</p>`)
+        ${set ? (done ? (step < set.items.length - 1 ? `<button class="btn primary" data-ts-setnext>Келесі: ${esc(byId.get(set.items[step + 1].id).tr)} — ${set.items[step + 1].target} рет →</button>` : `<p class="ts-hint">Жинақ толық орындалды. Мәшә Аллаһ!</p>`) : `<p class="ts-hint">${step + 1} / ${set.items.length}</p>`)
           : nx ? `<button class="btn primary" data-ts-next="${nx.n.id}" data-ci="${nx.i}">Келесі: ${esc(nx.n.tr)} →</button>`
           : `<p class="ts-hint">${done ? 'Мәшә Аллаһ!' : v === 0 ? 'Экранның кез келген жерін басыңыз' : ''}</p>`}
       </div>
     </div>`;
   };
   draw(); firstDraw = false;
+  if (set && setProgress(set) >= set.items.length) markSetDone(set.id);
   const surf = $('#app');
   const onDown = e => {
     if (!document.body.classList.contains('in-tasbih')) return;
@@ -1099,7 +1121,7 @@ function viewTasbih(id, params) {
       tStop();
       const all = { ...(store.flag('tstime') || {}) }; all[c.key] = timerMs(); store.flag('tstime', all);
       haptic(true); chime(); draw(); celebrate($('#tasbih')); toast(`Мақсат орындалды: ${c.target} рет · ${fmtTime(timerMs())}`);
-      if (set) { if (step < set.items.length - 1) setTimeout(goNextInSet, 1400); else { markSetDone(set.id); } }
+      if (set) { if (setProgress(set) >= set.items.length) markSetDone(set.id); if (step < set.items.length - 1) { clearTimeout(nextTid); nextTid = setTimeout(goNextInSet, 1400); } }
       checkAchievements();
     }
     else haptic();
@@ -1115,17 +1137,19 @@ function viewTasbih(id, params) {
       const c = n.counters[i], v = store.count(dayKey(), c.key);
       if (v > 0) {
         const wasDone = v >= c.target;
+        clearTimeout(nextTid);
         store.setCount(dayKey(), c.key, v - 1); store.addTotal(c.key, -1);
         if (wasDone) draw();
         else { const el = $('#tasbih'); $('.ts-count', el).textContent = v - 1; $('.ts-prog', el).setAttribute('stroke-dashoffset', 2 * Math.PI * 47 * (1 - Math.min(1, (v - 1) / c.target))); }
       }
     }
     else if (b.dataset.tsNext) { exitTasbih(false); location.hash = `#/tasbih/${b.dataset.tsNext}?c=${b.dataset.ci}`; }
+    else if (b.hasAttribute('data-ts-setnext')) { clearTimeout(nextTid); goNextInSet(); }
   };
   exitTasbih.cleanup?.();
   surf.addEventListener('pointerdown', onDown);
   surf.addEventListener('click', onClick);
-  exitTasbih.cleanup = () => { clearInterval(tick); surf.removeEventListener('pointerdown', onDown); surf.removeEventListener('click', onClick); };
+  exitTasbih.cleanup = () => { clearInterval(tick); clearTimeout(nextTid); surf.removeEventListener('pointerdown', onDown); surf.removeEventListener('click', onClick); };
 }
 function exitTasbih(release = true) {
   document.body.classList.remove('in-tasbih');
@@ -1320,7 +1344,7 @@ document.addEventListener('click', e => {
     q.picked = +t.dataset.pick;
     const ok = q.picked === q.ans.id;
     if (ok) { learnState.score++; learnState.streakQ++; setLearned(q.ans.id, true); haptic(); }
-    else { learnState.streakQ = 0; setLearned(q.ans.id, false); haptic(true); }
+    else { learnState.streakQ = 0; haptic(true); }
     viewLearn();
   } else if (t.dataset.unlearn) { setLearned(+t.dataset.unlearn, false); viewLearn(); }
 });
@@ -1328,7 +1352,7 @@ app.addEventListener('change', e => {
   const t = e.target;
   if (t.dataset.remind) { const r = { ...(store.flag('remind') || {}) }; r[t.dataset.remind] = t.value; store.flag('remind', r); }
   else if (t.hasAttribute('data-onlynew')) { learnState.onlyNew = t.checked; learnState.order = null; learnState.quiz = null; viewLearn(); }
-  else if (t.id === 'importFile' && t.files[0]) importData(t.files[0]);
+  else if (t.id === 'importFile' && t.files[0]) { const f = t.files[0]; t.value = ''; importData(f); }
 });
 app.addEventListener('input', e => {
   const t = e.target;
@@ -1883,7 +1907,7 @@ function showOnboarding() {
 function closeOnboarding(goPlan) {
   store.flag('onboarded', true);
   const el = $('#onb'); if (el) { el.classList.remove('open'); setTimeout(() => el.remove(), 320); }
-  if (goPlan) location.hash = '#/fav'; else render();
+  if (goPlan && location.hash !== '#/fav') location.hash = '#/fav'; else render();
 }
 
 // ---------- Оқиғалар ----------
