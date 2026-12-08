@@ -1139,7 +1139,7 @@ function viewLearn() {
     const n = byId.get(learnState.order[learnState.idx % learnState.order.length]);
     body = `<div class="flip ${learnState.flipped ? 'on' : ''}" data-flip>
         <div class="flip-in">
-          <div class="face-f"><span class="badge">${ICON.s8}<span>${n.order}</span></span><div class="fl-ar" lang="ar">${esc(n.ar)}</div><div class="rom fl-rom">${esc(n.rom)}</div><p class="fl-hint">Есімі мен мағынасын еске түсіріңіз, сосын басыңыз</p></div>
+          <div class="face-f"><span class="badge">${ICON.s8}<span>${n.order}</span></span><div class="fl-ar" lang="ar" style="font-size:${n.ar.length > 16 ? 36 : n.ar.length > 11 ? 50 : 72}px">${esc(n.ar)}</div><div class="rom fl-rom">${esc(n.rom)}</div><p class="fl-hint">Есімі мен мағынасын еске түсіріңіз, сосын басыңыз</p></div>
           <div class="face-b"><div class="fl-ar sm" lang="ar">${esc(n.ar)}</div><div class="fl-tr">${esc(n.tr)}</div><div class="rom">${esc(n.rom)}</div><p class="fl-mean">${esc(n.meaning)}</p>${L[n.id] ? '<span class="pill done">✓ жатталған</span>' : ''}</div>
         </div>
       </div>
@@ -1151,7 +1151,7 @@ function viewLearn() {
   } else {
     const q = learnState.quiz;
     const prompt = q.dir === 'ar'
-      ? `<div class="q-ar" lang="ar">${esc(q.ans.ar)}</div><p class="q-ask">Бұл қай есім?</p>`
+      ? `<div class="q-ar" lang="ar" style="font-size:${q.ans.ar.length > 16 ? 36 : q.ans.ar.length > 11 ? 50 : 72}px">${esc(q.ans.ar)}</div><p class="q-ask">Бұл қай есім?</p>`
       : `<p class="q-mean">«${esc(q.ans.meaning)}»</p><p class="q-ask">Бұл мағына қай есімге тән?</p>`;
     body = `<div class="quiz">${prompt}
       <div class="q-opts">${q.opts.map(o => {

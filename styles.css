@@ -1179,3 +1179,6 @@ a, button, [data-flip], .tap, .nrow, .story { touch-action: manipulation; }
 /* жаттау карточкасы: арабша құйрықтары кесілмейді, латынша оқылуы */
 .fl-ar, .q-ar, .d-hero .ar, .dn-ar { padding: .08em .12em .22em; line-height: 1.7; }
 .fl-rom { font-size: 18px; margin: -4px 0 6px; }
+.fl-ar, .q-ar { white-space: nowrap; max-width: 100%; }
+.flip { height: auto; min-height: 330px; display: grid; }
+.flip-in { min-height: 330px; }
