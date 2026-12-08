@@ -514,8 +514,9 @@ function viewName(id) {
   app.innerHTML = `<div class="view">
     <section class="d-hero">
       <span class="num">№ ${n.order}</span>
-      <div class="ar" lang="ar">${esc(n.ar)}</div>
+      <button class="ar ar-btn" lang="ar" data-open-tasbih aria-label="${esc(n.tr)}: тәспихпен айту">${esc(n.ar)}</button>
       <div class="rom">${esc(n.rom)}</div>
+      <button class="ar-hint" data-open-tasbih>▶ Басып айту</button>
       <div class="tr">${esc(n.tr)}</div>
       <p class="meaning">${esc(n.meaning)}</p>
       ${n.arNote ? `<p class="ar-note">※ ${esc(n.arNote)}</p>` : ''}
