@@ -131,6 +131,8 @@
    "heading": "Алла",
    "ar": "اَللّٰهُ",
    "arNote": null,
+   "rom": "Allāh",
+   "romSay": "Yā Allāh",
    "meaning": "Алла",
    "say": "Я, Алла",
    "virtues": [
@@ -204,6 +206,8 @@
    "heading": "Әл-Алим",
    "ar": "اَلْعَلِيمُ",
    "arNote": null,
+   "rom": "Al-ʿAlīm",
+   "romSay": "Yā ʿAlīm",
    "meaning": "Болған-болатын, үлкен-кіші – бәрін білуші",
    "say": "Я, Алим",
    "virtues": [
@@ -344,6 +348,8 @@
    "heading": "Әл-Азиз",
    "ar": "اَلْعَزِيزُ",
    "arNote": null,
+   "rom": "Al-ʿAzīz",
+   "romSay": "Yā ʿAzīz",
    "meaning": "Теңдесі жоқ ең Ұлы",
    "say": "Я, Азиз",
    "virtues": [
@@ -397,6 +403,8 @@
    "heading": "Әл-Азим",
    "ar": "اَلْعَظِيمُ",
    "arNote": null,
+   "rom": "Al-ʿAẓīm",
+   "romSay": "Yā ʿAẓīm",
    "meaning": "Ең ұлы, ең үлкен",
    "say": "Я, Азим",
    "virtues": [
@@ -499,6 +507,8 @@
    "heading": "Әл-Адл",
    "ar": "اَلْعَدْلُ",
    "arNote": null,
+   "rom": "Al-ʿAdl",
+   "romSay": "Yā ʿAdl",
    "meaning": "Әділ, әділетті",
    "say": "Я, Адл",
    "virtues": [
@@ -558,6 +568,8 @@
    "heading": "Әл-Али",
    "ar": "اَلْعَلِيُّ",
    "arNote": null,
+   "rom": "Al-ʿAliyy",
+   "romSay": "Yā ʿAliyy",
    "meaning": "Бәрінен ұлы, асқақ",
    "say": "Я, Али",
    "virtues": [
@@ -602,6 +614,8 @@
    "heading": "Әл-Афу",
    "ar": "اَلْعَفُوُّ",
    "arNote": null,
+   "rom": "Al-ʿAfuww",
+   "romSay": "Yā ʿAfuww",
    "meaning": "Ғафу етуші, кешіруші. Күнәні сауапқа айналдырушы",
    "say": "Я, Афу",
    "virtues": [
@@ -643,6 +657,8 @@
    "heading": "Әл-Ахир",
    "ar": "اَلْآخِرُ",
    "arNote": null,
+   "rom": "Al-Ākhir",
+   "romSay": "Yā Ākhir",
    "meaning": "Бар екенінің соңы жоқ, Мәңгі бар",
    "say": "Я, Ахир",
    "virtues": [
@@ -684,6 +700,8 @@
    "heading": "Әл-Әууәл",
    "ar": "اَلْأَوَّلُ",
    "arNote": null,
+   "rom": "Al-Awwal",
+   "romSay": "Yā Awwal",
    "meaning": "Бар екенінің басы жоқ, Мәңгі бар",
    "say": "Я, Әууәл",
    "virtues": [
@@ -724,6 +742,8 @@
    "heading": "Әл-Бақи",
    "ar": "اَلْبَاقِي",
    "arNote": null,
+   "rom": "Al-Bāqī",
+   "romSay": "Yā Bāqī",
    "meaning": "Мәңгі-бақи бар, фәни емес Мәңгі",
    "say": "Я, Бақи",
    "virtues": [
@@ -759,6 +779,8 @@
    "heading": "Әл-Бәри",
    "ar": "اَلْبَارِئُ",
    "arNote": null,
+   "rom": "Al-Bāriʾ",
+   "romSay": "Yā Bāriʾ",
    "meaning": "Жоқтан бар етуші (Жаратушы)",
    "say": "Я, Бари",
    "virtues": [
@@ -800,6 +822,8 @@
    "heading": "Әл-Барр",
    "ar": "اَلْبَرُّ",
    "arNote": null,
+   "rom": "Al-Barr",
+   "romSay": "Yā Barr",
    "meaning": "Күллі игіліктің, жомарттықтың иесі",
    "say": "Я, Барр",
    "virtues": [
@@ -840,6 +864,8 @@
    "heading": "Әл-Басит",
    "ar": "اَلْبَاسِطُ",
    "arNote": null,
+   "rom": "Al-Bāsiṭ",
+   "romSay": "Yā Bāsiṭ",
    "meaning": "Кеңейтуші, береке беруші",
    "say": "Я, Басит",
    "virtues": [
@@ -932,6 +958,8 @@
    "heading": "Әл-Басир",
    "ar": "اَلْبَصِيرُ",
    "arNote": "Кітаптағы арабша жазу сканда анық оқылмайды; стандарт жазылуы берілді.",
+   "rom": "Al-Baṣīr",
+   "romSay": "Yā Baṣīr",
    "meaning": "Бәрін көруші",
    "say": "Я, Басир",
    "virtues": [
@@ -976,6 +1004,8 @@
    "heading": "Әл-Батин",
    "ar": "اَلْبَاطِنُ",
    "arNote": null,
+   "rom": "Al-Bāṭin",
+   "romSay": "Yā Bāṭin",
    "meaning": "Жасырын, барлық нәрсені қамтушы",
    "say": "Я, Батин",
    "virtues": [
@@ -1013,6 +1043,8 @@
    "heading": "Әл-Бәғис",
    "ar": "اَلْبَاعِثُ",
    "arNote": null,
+   "rom": "Al-Bāʿith",
+   "romSay": "Yā Bāʿith",
    "meaning": "Өлген соң қайта тірілтуші",
    "say": "Я, Бағис",
    "virtues": [
@@ -1071,6 +1103,8 @@
    "heading": "Әл-Бәди",
    "ar": "اَلْبَدِيعُ",
    "arNote": null,
+   "rom": "Al-Badīʿ",
+   "romSay": "Yā Badīʿ",
    "meaning": "Көркем жаратушы",
    "say": "Я, Бадиғ",
    "virtues": [
@@ -1111,6 +1145,8 @@
    "heading": "Әл-Ғани",
    "ar": "اَلْغَنِيُّ",
    "arNote": null,
+   "rom": "Al-Ghaniyy",
+   "romSay": "Yā Ghaniyy",
    "meaning": "Ешкімге мұқтаж емес",
    "say": "Я, Ғани",
    "virtues": [
@@ -1148,6 +1184,8 @@
    "heading": "Әл-Ғаффар",
    "ar": "اَلْغَفَّارُ",
    "arNote": null,
+   "rom": "Al-Ghaffār",
+   "romSay": "Yā Ghaffār",
    "meaning": "Барша қате, күнәні кешіруші, аса кешірімді",
    "say": "Я, Ғаффар",
    "virtues": [
@@ -1184,6 +1222,8 @@
    "heading": "Әл-Ғафур",
    "ar": "اَلْغَفُورُ",
    "arNote": null,
+   "rom": "Al-Ghafūr",
+   "romSay": "Yā Ghafūr",
    "meaning": "Қалаған күнәсін кешіруші, кешірімді",
    "say": "Я, Ғафур",
    "virtues": [
@@ -1245,6 +1285,8 @@
    "heading": "Ад-Дарр",
    "ar": "اَلضَّارُّ",
    "arNote": null,
+   "rom": "Aḍ-Ḍārr",
+   "romSay": "Yā Ḍārr",
    "meaning": "Себеп болғандарға қарай зияндарды жаратушы",
    "say": "Я, Дарр",
    "virtues": [
@@ -1302,6 +1344,8 @@
    "heading": "Әл-Жәббар",
    "ar": "اَلْجَبَّارُ",
    "arNote": null,
+   "rom": "Al-Jabbār",
+   "romSay": "Yā Jabbār",
    "meaning": "Бойсұндырушы, аса құдіретті",
    "say": "Я, Жаббар",
    "virtues": [
@@ -1345,6 +1389,8 @@
    "heading": "Әл-Жәмиғ",
    "ar": "اَلْجَامِعُ",
    "arNote": null,
+   "rom": "Al-Jāmiʿ",
+   "romSay": "Yā Jāmiʿ",
    "meaning": "Жинаушы",
    "say": "Я, Жәмиғ",
    "virtues": [
@@ -1386,6 +1432,8 @@
    "heading": "Әл-Жәлил",
    "ar": "اَلْجَلِيلُ",
    "arNote": null,
+   "rom": "Al-Jalīl",
+   "romSay": "Yā Jalīl",
    "meaning": "Аса ұлық, аса мәртебелі",
    "say": "Я, Жәлил",
    "virtues": [
@@ -1428,6 +1476,8 @@
    "heading": "Аз-Заһир",
    "ar": "اَلظَّاهِرُ",
    "arNote": null,
+   "rom": "Aẓ-Ẓāhir",
+   "romSay": "Yā Ẓāhir",
    "meaning": "Айқын, бәрінен жоғары тұрушы",
    "say": "Я, Заһир",
    "virtues": [
@@ -1469,6 +1519,8 @@
    "heading": "Зул-жәләли уәл-икрам",
    "ar": "ذُو الْجَلَالِ وَالْإِكْرَامِ",
    "arNote": null,
+   "rom": "Dhul-Jalāli wal-Ikrām",
+   "romSay": "Yā Dhal-Jalāli wal-Ikrām",
    "meaning": "Ұлылық пен жомарттықтың иесі",
    "say": "Я, Зул-Жәләли уәл-икрам",
    "virtues": [
@@ -1506,6 +1558,8 @@
    "heading": "Әл-Кәбир",
    "ar": "اَلْكَبِيرُ",
    "arNote": "Кітапта бұл есімнің арабша жазуы басылмай қалған; стандарт жазылуы берілді.",
+   "rom": "Al-Kabīr",
+   "romSay": "Yā Kabīr",
    "meaning": "Ең үлкен, ең ұлық",
    "say": "Я, Кабир",
    "virtues": [
@@ -1543,6 +1597,8 @@
    "heading": "Әл-Кәрим",
    "ar": "اَلْكَرِيمُ",
    "arNote": null,
+   "rom": "Al-Karīm",
+   "romSay": "Yā Karīm",
    "meaning": "Аса жомарт, ардақты",
    "say": "Я, Кәрим",
    "virtues": [
@@ -1582,6 +1638,8 @@
    "heading": "Әл-Қабид",
    "ar": "اَلْقَابِضُ",
    "arNote": null,
+   "rom": "Al-Qābiḍ",
+   "romSay": "Yā Qābiḍ",
    "meaning": "Жан алушы, рухты қысатын, ризықты қысатын",
    "say": "Я, Қабид",
    "virtues": [
@@ -1635,6 +1693,8 @@
    "heading": "Әл-Қадир",
    "ar": "اَلْقَادِرُ",
    "arNote": null,
+   "rom": "Al-Qādir",
+   "romSay": "Yā Qādir",
    "meaning": "Бар нәрсеге құдіреті жететін, Құдіретті",
    "say": "Я, Қадир",
    "virtues": [
@@ -1674,6 +1734,8 @@
    "heading": "Әл-Қауи",
    "ar": "اَلْقَوِيُّ",
    "arNote": null,
+   "rom": "Al-Qawiyy",
+   "romSay": "Yā Qawiyy",
    "meaning": "Қалағанын істейтін ерекше күш-қуат Иесі",
    "say": "Я, Қауи",
    "virtues": [
@@ -1740,6 +1802,8 @@
    "heading": "Әл-Қаййум",
    "ar": "اَلْقَيُّومُ",
    "arNote": null,
+   "rom": "Al-Qayyūm",
+   "romSay": "Yā Qayyūm",
    "meaning": "Жаратылыстың істерін басқарушы, өздігінен тұрушы",
    "say": "Я, Қаййум",
    "virtues": [
@@ -1782,6 +1846,8 @@
    "heading": "Әл-Қаһһар",
    "ar": "اَلْقَهَّارُ",
    "arNote": null,
+   "rom": "Al-Qahhār",
+   "romSay": "Yā Qahhār",
    "meaning": "Барлығын өзіне мойынсұндырушы",
    "say": "Я, Қаһһар",
    "virtues": [
@@ -1821,6 +1887,8 @@
    "heading": "Әл-Құддус",
    "ar": "اَلْقُدُّوسُ",
    "arNote": null,
+   "rom": "Al-Quddūs",
+   "romSay": "Yā Quddūs",
    "meaning": "Аса қасиетті, тазалаушы",
    "say": "Я, Қуддус",
    "virtues": [
@@ -1860,6 +1928,8 @@
    "heading": "Әл-Латиф",
    "ar": "اَللَّطِيفُ",
    "arNote": null,
+   "rom": "Al-Laṭīf",
+   "romSay": "Yā Laṭīf",
    "meaning": "Бүкілінің барша қажеттілігін қамтамасыз етуші, мейірімді қамқоршы",
    "say": "Я, Латиф",
    "virtues": [
@@ -1899,6 +1969,8 @@
    "heading": "Әл-Мәниғ",
    "ar": "اَلْمَانِعُ",
    "arNote": null,
+   "rom": "Al-Māniʿ",
+   "romSay": "Yā Māniʿ",
    "meaning": "Қаламағанын бермейтін",
    "say": "Я, Мәниғ",
    "virtues": [
@@ -1936,6 +2008,8 @@
    "heading": "Әл-Мәжид",
    "ar": "اَلْمَجِيدُ",
    "arNote": null,
+   "rom": "Al-Majīd",
+   "romSay": "Yā Majīd",
    "meaning": "Даңқты, абырой иесі",
    "say": "Я, Мәжид",
    "virtues": [
@@ -2029,6 +2103,8 @@
    "heading": "Әл-Мажид",
    "ar": "اَلْمَاجِدُ",
    "arNote": null,
+   "rom": "Al-Mājid",
+   "romSay": "Yā Mājid",
    "meaning": "Абырой, бедел иесі",
    "say": "Я, Мәжид",
    "virtues": [
@@ -2076,6 +2152,8 @@
    "heading": "Әл-Мәлик",
    "ar": "اَلْمَلِكُ",
    "arNote": null,
+   "rom": "Al-Malik",
+   "romSay": "Yā Malik",
    "meaning": "Патша, билік иесі",
    "say": "Я, Мәлик",
    "virtues": [
@@ -2107,6 +2185,8 @@
    "heading": "Мәликул-мулк",
    "ar": "مَالِكُ الْمُلْكِ",
    "arNote": null,
+   "rom": "Mālik al-Mulk",
+   "romSay": "Yā Mālikal-Mulk",
    "meaning": "Бүкіл мүліктің Иесі",
    "say": "Я, Маликул-мулк",
    "virtues": [
@@ -2143,6 +2223,8 @@
    "heading": "Әл-Мәтин",
    "ar": "اَلْمَتِينُ",
    "arNote": null,
+   "rom": "Al-Matīn",
+   "romSay": "Yā Matīn",
    "meaning": "Өте берік, мықты, күш-қуат Иесі",
    "say": "Я, Мәтин",
    "virtues": [
@@ -2178,6 +2260,8 @@
    "heading": "Әл-Мубди",
    "ar": "اَلْمُبْدِئُ",
    "arNote": null,
+   "rom": "Al-Mubdiʾ",
+   "romSay": "Yā Mubdiʾ",
    "meaning": "Бастаушы, барлық нәрсені алғаш жаратушы",
    "say": "Я, Мубди",
    "virtues": [
@@ -2237,6 +2321,8 @@
    "heading": "Әл-Мужиб",
    "ar": "اَلْمُجِيبُ",
    "arNote": null,
+   "rom": "Al-Mujīb",
+   "romSay": "Yā Mujīb",
    "meaning": "Дұғаға жауап беруші, тілекті қабыл алушы",
    "say": "Я, Мужиб",
    "virtues": [
@@ -2275,6 +2361,8 @@
    "heading": "Әл-Муғид",
    "ar": "اَلْمُعِيدُ",
    "arNote": null,
+   "rom": "Al-Muʿīd",
+   "romSay": "Yā Muʿīd",
    "meaning": "Өлімнен кейін өмірді, өмірден кейін өлімді қайтарып беруші",
    "say": "Я, Муғид",
    "virtues": [
@@ -2319,6 +2407,8 @@
    "heading": "Әл-Муғни",
    "ar": "اَلْمُغْنِي",
    "arNote": null,
+   "rom": "Al-Mughnī",
+   "romSay": "Yā Mughnī",
    "meaning": "Байытушы, жан дүниені дархан етуші",
    "say": "Я, Муғни",
    "virtues": [
@@ -2351,6 +2441,8 @@
    "heading": "Әл-Музилл",
    "ar": "اَلْمُذِلُّ",
    "arNote": null,
+   "rom": "Al-Mudhill",
+   "romSay": "Yā Mudhill",
    "meaning": "Қалағанының мәртебесін төмендетуші, дәрежесін түсіруші",
    "say": "Я, Музилл",
    "virtues": [
@@ -2425,6 +2517,8 @@
    "heading": "Әл-Муғизз",
    "ar": "اَلْمُعِزُّ",
    "arNote": null,
+   "rom": "Al-Muʿizz",
+   "romSay": "Yā Muʿizz",
    "meaning": "Қалағанын абыройлы ететін, кез келгеннің мерейін үстем етуші",
    "say": "Я, Муғизз",
    "virtues": [
@@ -2467,6 +2561,8 @@
    "heading": "Әл-Муқит",
    "ar": "اَلْمُقِيتُ",
    "arNote": null,
+   "rom": "Al-Muqīt",
+   "romSay": "Yā Muqīt",
    "meaning": "Қорек беруші, пенделердің қажеттіліктерін меңгеруші, құдіретті",
    "say": "Я, Муқит",
    "virtues": [
@@ -2536,6 +2632,8 @@
    "heading": "Әл-Муқаддим",
    "ar": "اَلْمُقَدِّمُ",
    "arNote": null,
+   "rom": "Al-Muqaddim",
+   "romSay": "Yā Muqaddim",
    "meaning": "Алға шығарушы",
    "say": "Я, Муқаддим",
    "virtues": [
@@ -2571,6 +2669,8 @@
    "heading": "Әл-Муқтадир",
    "ar": "اَلْمُقْتَدِرُ",
    "arNote": null,
+   "rom": "Al-Muqtadir",
+   "romSay": "Yā Muqtadir",
    "meaning": "Бәріне құдіретті",
    "say": "Я, Муқтадир",
    "virtues": [
@@ -2608,6 +2708,8 @@
    "heading": "Әл-Муаххир",
    "ar": "اَلْمُؤَخِّرُ",
    "arNote": null,
+   "rom": "Al-Muʾakhkhir",
+   "romSay": "Yā Muʾakhkhir",
    "meaning": "Артқа қоюшы, кейінге қалдырушы",
    "say": "Я, Муаххир",
    "virtues": [
@@ -2654,6 +2756,8 @@
    "heading": "Әл-Муқсит",
    "ar": "اَلْمُقْسِطُ",
    "arNote": null,
+   "rom": "Al-Muqsiṭ",
+   "romSay": "Yā Muqsiṭ",
    "meaning": "Әділетті, бүкіл үкімі әділ",
    "say": "Я, Муқсит",
    "virtues": [
@@ -2690,6 +2794,8 @@
    "heading": "Әл-Мумин",
    "ar": "اَلْمُؤْمِنُ",
    "arNote": null,
+   "rom": "Al-Muʾmin",
+   "romSay": "Yā Muʾmin",
    "meaning": "Аса сенімді, өз-өзінің куәгері, әркімге сенім беруші",
    "say": "Я, Мумин",
    "virtues": [
@@ -2730,6 +2836,8 @@
    "heading": "Әл-Мумит",
    "ar": "اَلْمُمِيتُ",
    "arNote": null,
+   "rom": "Al-Mumīt",
+   "romSay": "Yā Mumīt",
    "meaning": "Берген жанын қайтып алушы",
    "say": "Я, Мумит",
    "virtues": [
@@ -2767,6 +2875,8 @@
    "heading": "Әл-Мунтақим",
    "ar": "اَلْمُنْتَقِمُ",
    "arNote": null,
+   "rom": "Al-Muntaqim",
+   "romSay": "Yā Muntaqim",
    "meaning": "Кінәлілерді жазалаушы",
    "say": "Я, Мунтақим",
    "virtues": [
@@ -2802,6 +2912,8 @@
    "heading": "Әл-Мусаууир",
    "ar": "اَلْمُصَوِّرُ",
    "arNote": null,
+   "rom": "Al-Muṣawwir",
+   "romSay": "Yā Muṣawwir",
    "meaning": "Бейнелеуші, кескін-келбет беруші",
    "say": "Я, Мусаууир",
    "virtues": [
@@ -2843,6 +2955,8 @@
    "heading": "Әл-Мутәкәббир",
    "ar": "اَلْمُتَكَبِّرُ",
    "arNote": null,
+   "rom": "Al-Mutakabbir",
+   "romSay": "Yā Mutakabbir",
    "meaning": "Нағыз ұлылық Иесі",
    "say": "Я, Мутәкәббир",
    "virtues": [
@@ -2891,6 +3005,8 @@
    "heading": "Әл-Муһәймин",
    "ar": "اَلْمُهَيْمِنُ",
    "arNote": null,
+   "rom": "Al-Muhaymin",
+   "romSay": "Yā Muhaymin",
    "meaning": "Жанды-жансыз бүкіл нәрсені толық бақылаушы",
    "say": "Я, Муһәймин",
    "virtues": [
@@ -2930,6 +3046,8 @@
    "heading": "Әл-Мутәғали",
    "ar": "اَلْمُتَعَالِي",
    "arNote": null,
+   "rom": "Al-Mutaʿālī",
+   "romSay": "Yā Mutaʿālī",
    "meaning": "Бәрінен ұлы, бүкіл нұқсандықтан мінсіз",
    "say": "Я, Мутәғали",
    "virtues": [
@@ -2965,6 +3083,8 @@
    "heading": "Әл-Мухи",
    "ar": "اَلْمُحْيِي",
    "arNote": null,
+   "rom": "Al-Muḥyī",
+   "romSay": "Yā Muḥyī",
    "meaning": "Тірілтуші",
    "say": "Я, Мухи",
    "virtues": [
@@ -3009,6 +3129,8 @@
    "heading": "Әл-Мухси",
    "ar": "اَلْمُحْصِي",
    "arNote": null,
+   "rom": "Al-Muḥṣī",
+   "romSay": "Yā Muḥṣī",
    "meaning": "Бәрін есептеуші",
    "say": "Я, Мухси",
    "virtues": [
@@ -3062,6 +3184,8 @@
    "heading": "Ән-Нафи",
    "ar": "اَلنَّافِعُ",
    "arNote": null,
+   "rom": "An-Nāfiʿ",
+   "romSay": "Yā Nāfiʿ",
    "meaning": "Пайдалы нәрселер беруші",
    "say": "Я, Нафи",
    "virtues": [
@@ -3098,6 +3222,8 @@
    "heading": "Ән-Нур",
    "ar": "اَلنُّورُ",
    "arNote": null,
+   "rom": "An-Nūr",
+   "romSay": "Yā Nūr",
    "meaning": "Нұр, нұрландырушы, бүкіл жарықтың қайнар бастауы",
    "say": "Я, Нур",
    "virtues": [
@@ -3134,6 +3260,8 @@
    "heading": "Ар-Раззәқ",
    "ar": "اَلرَّزَّاقُ",
    "arNote": null,
+   "rom": "Ar-Razzāq",
+   "romSay": "Yā Razzāq",
    "meaning": "Бүкіл тірі жандылардың ризығын беруші",
    "say": "Я, Раззақ",
    "virtues": [
@@ -3201,6 +3329,8 @@
    "heading": "Ар-Рақиб",
    "ar": "اَلرَّقِيبُ",
    "arNote": null,
+   "rom": "Ar-Raqīb",
+   "romSay": "Yā Raqīb",
    "meaning": "Жасырын-жария бүкіл нәрсені бақылаушы",
    "say": "Я, Рақиб",
    "virtues": [
@@ -3258,6 +3388,8 @@
    "heading": "Ар-Раууф",
    "ar": "اَلرَّؤُوفُ",
    "arNote": null,
+   "rom": "Ar-Raʾūf",
+   "romSay": "Yā Raʾūf",
    "meaning": "Мейірімді, қайырымды",
    "say": "Я, Раууф",
    "virtues": [
@@ -3305,6 +3437,8 @@
    "heading": "Ар-Рахман",
    "ar": "اَلرَّحْمَنُ",
    "arNote": null,
+   "rom": "Ar-Raḥmān",
+   "romSay": "Yā Raḥmān",
    "meaning": "Аса рақымды, аса мейірімді",
    "say": "Я, Рахман",
    "virtues": [
@@ -3367,6 +3501,8 @@
    "heading": "Ар-Рахим",
    "ar": "اَلرَّحِيمُ",
    "arNote": null,
+   "rom": "Ar-Raḥīm",
+   "romSay": "Yā Raḥīm",
    "meaning": "Ерекше мейірімді",
    "say": "Я, Рахим",
    "virtues": [
@@ -3441,6 +3577,8 @@
    "heading": "Ар-Рафиғ",
    "ar": "اَلرَّافِعُ",
    "arNote": null,
+   "rom": "Ar-Rāfiʿ",
+   "romSay": "Yā Rāfiʿ",
    "meaning": "Қалағанын екі дүниеде де жоғарылатушы, биіктетуші",
    "say": "Я, Рафиғ",
    "virtues": [
@@ -3477,6 +3615,8 @@
    "heading": "Ар-Рашид",
    "ar": "اَلرَّشِيدُ",
    "arNote": null,
+   "rom": "Ar-Rashīd",
+   "romSay": "Yā Rashīd",
    "meaning": "Туралыққа нұқсаушы, жеткізуші",
    "say": "Я, Рашид",
    "virtues": [
@@ -3515,6 +3655,8 @@
    "heading": "Ас-Сабур",
    "ar": "اَلصَّبُورُ",
    "arNote": null,
+   "rom": "Aṣ-Ṣabūr",
+   "romSay": "Yā Ṣabūr",
    "meaning": "Аса сабырлы",
    "say": "Я, Сабур",
    "virtues": [
@@ -3556,6 +3698,8 @@
    "heading": "Ас-Самад",
    "ar": "اَلصَّمَدُ",
    "arNote": null,
+   "rom": "Aṣ-Ṣamad",
+   "romSay": "Yā Ṣamad",
    "meaning": "Ешкімге мұқтаж емес, керісінше, барлығы оған мұқтаж",
    "say": "Я, Самад",
    "virtues": [
@@ -3595,6 +3739,8 @@
    "heading": "Әс-Сәлам",
    "ar": "اَلسَّلَامُ",
    "arNote": null,
+   "rom": "As-Salām",
+   "romSay": "Yā Salām",
    "meaning": "Мінсіз, бәріне аман-саулық беруші, бейбіт өмір сыйлаушы",
    "say": "Я, Сәләм",
    "virtues": [
@@ -3641,6 +3787,8 @@
    "heading": "Әс-Сәмиғ",
    "ar": "اَلسَّمِيعُ",
    "arNote": null,
+   "rom": "As-Samīʿ",
+   "romSay": "Yā Samīʿ",
    "meaning": "Жасырын-құпия бүкіл нәрсені естуші",
    "say": "Я, Сәмиғ",
    "virtues": [
@@ -3686,6 +3834,8 @@
    "heading": "Әт-Тәууәб",
    "ar": "اَلتَّوَّابُ",
    "arNote": null,
+   "rom": "At-Tawwāb",
+   "romSay": "Yā Tawwāb",
    "meaning": "Тәубе етуді насіп етуші, тәубені тез қабыл алушы",
    "say": "Я, Тәууәб",
    "virtues": [
@@ -3742,6 +3892,8 @@
    "heading": "Әл-Уаали",
    "ar": "اَلْوَالِي",
    "arNote": "Кітапта арабша жазуы №81 «Әл-Уәли» есімімен орын ауысып басылған; мағынасына сәйкес түзетілді.",
+   "rom": "Al-Wālī",
+   "romSay": "Yā Wālī",
    "meaning": "Жаратылысты басқарушы, бүкіл нәрсені бақылаушы",
    "say": "Я, Уаали",
    "virtues": [
@@ -3780,6 +3932,8 @@
    "heading": "Әл-Уәдуд",
    "ar": "اَلْوَدُودُ",
    "arNote": null,
+   "rom": "Al-Wadūd",
+   "romSay": "Yā Wadūd",
    "meaning": "Сүюші, сүйікті, сүйіспеншілік беруші",
    "say": "Я, Уәдуд",
    "virtues": [
@@ -3836,6 +3990,8 @@
    "heading": "Әл-Уәжид",
    "ar": "اَلْوَاجِدُ",
    "arNote": null,
+   "rom": "Al-Wājid",
+   "romSay": "Yā Wājid",
    "meaning": "Табушы, бар етуші, құдірет иесі",
    "say": "Я, Уәжид",
    "virtues": [
@@ -3880,6 +4036,8 @@
    "heading": "Әл-Уәкил",
    "ar": "اَلْوَكِيلُ",
    "arNote": null,
+   "rom": "Al-Wakīl",
+   "romSay": "Yā Wakīl",
    "meaning": "Сенімді қамқоршы, бүкілінің сеніміне ие",
    "say": "Я, Уәкил",
    "virtues": [
@@ -3934,6 +4092,8 @@
    "heading": "Әл-Уәли",
    "ar": "اَلْوَلِيُّ",
    "arNote": "Кітапта арабша жазуы №76 «Әл-Уаали» есімімен орын ауысып басылған; мағынасына сәйкес түзетілді.",
+   "rom": "Al-Waliyy",
+   "romSay": "Yā Waliyy",
    "meaning": "Дос, жанашыр",
    "say": "Я, Уәли",
    "virtues": [
@@ -4011,6 +4171,8 @@
    "heading": "Әл-Уәрис",
    "ar": "اَلْوَارِثُ",
    "arNote": null,
+   "rom": "Al-Wārith",
+   "romSay": "Yā Wārith",
    "meaning": "Қалағанына қалаған нәрсесін беруші",
    "say": "Я, Уәрис",
    "virtues": [
@@ -4048,6 +4210,8 @@
    "heading": "Әл-Уәсиғ",
    "ar": "اَلْوَاسِعُ",
    "arNote": null,
+   "rom": "Al-Wāsiʿ",
+   "romSay": "Yā Wāsiʿ",
    "meaning": "Ілімімен, мейірімімен бүкіл нәрсені қамтушы, жомарт",
    "say": "Я, Уәсиғ",
    "virtues": [
@@ -4114,6 +4278,8 @@
    "heading": "Әл-Уахид",
    "ar": "اَلْوَاحِدُ",
    "arNote": null,
+   "rom": "Al-Wāḥid",
+   "romSay": "Yā Wāḥid",
    "meaning": "Жалғыз, біреу, теңдесі мен ұқсасы жоқ",
    "say": "Я, Уахид",
    "virtues": [
@@ -4157,6 +4323,8 @@
    "heading": "Әл-Уәһһаб",
    "ar": "اَلْوَهَّابُ",
    "arNote": null,
+   "rom": "Al-Wahhāb",
+   "romSay": "Yā Wahhāb",
    "meaning": "Қайтарымсыз молынан сый беруші",
    "say": "Я, Уәһһаб",
    "virtues": [
@@ -4223,6 +4391,8 @@
    "heading": "Әл-Фаттах",
    "ar": "اَلْفَتَّاحُ",
    "arNote": null,
+   "rom": "Al-Fattāḥ",
+   "romSay": "Yā Fattāḥ",
    "meaning": "Жеңуші, ізгілік есіктерін ашушы, кедергілерді жоюшы",
    "say": "Я, Фаттах",
    "virtues": [
@@ -4325,6 +4495,8 @@
    "heading": "Әл-Хабир",
    "ar": "اَلْخَبِيرُ",
    "arNote": null,
+   "rom": "Al-Khabīr",
+   "romSay": "Yā Khabīr",
    "meaning": "Бәрінен хабардар",
    "say": "Я, Хабир",
    "virtues": [
@@ -4368,6 +4540,8 @@
    "heading": "Әл-Хакам",
    "ar": "اَلْحَكَمُ",
    "arNote": null,
+   "rom": "Al-Ḥakam",
+   "romSay": "Yā Ḥakam",
    "meaning": "Қалағанынша үкім беретін, қазы, төреші",
    "say": "Я, Хакам",
    "virtues": [
@@ -4422,6 +4596,8 @@
    "heading": "Әл-Хаким",
    "ar": "اَلْحَكِيمُ",
    "arNote": null,
+   "rom": "Al-Ḥakīm",
+   "romSay": "Yā Ḥakīm",
    "meaning": "Даналық пен хикмет иесі",
    "say": "Я, Хаким",
    "virtues": [
@@ -4458,6 +4634,8 @@
    "heading": "Әл-Хаққ",
    "ar": "اَلْحَقُّ",
    "arNote": null,
+   "rom": "Al-Ḥaqq",
+   "romSay": "Yā Ḥaqq",
    "meaning": "Өздігінен бар, өзгермейтін ақиқат, хақ",
    "say": "Я, Хаққ",
    "virtues": [
@@ -4527,6 +4705,8 @@
    "heading": "Әл-Халим",
    "ar": "اَلْحَلِيمُ",
    "arNote": null,
+   "rom": "Al-Ḥalīm",
+   "romSay": "Yā Ḥalīm",
    "meaning": "Қылмыстыны бірден жазаландырмай, мұрсат беруші",
    "say": "Я, Халим",
    "virtues": [
@@ -4613,6 +4793,8 @@
    "heading": "Әл-Халиқ",
    "ar": "اَلْخَالِقُ",
    "arNote": null,
+   "rom": "Al-Khāliq",
+   "romSay": "Yā Khāliq",
    "meaning": "Жария-құпия бүкіл нрсені жаратушы",
    "say": "Я, Халиқ",
    "virtues": [
@@ -4668,6 +4850,8 @@
    "heading": "Әл-Хамид",
    "ar": "اَلْحَمِيدُ",
    "arNote": null,
+   "rom": "Al-Ḥamīd",
+   "romSay": "Yā Ḥamīd",
    "meaning": "Бүкіл мадақ, мақтаудың Иесі",
    "say": "Я, Хамид",
    "virtues": [
@@ -4724,6 +4908,8 @@
    "heading": "Әл-Хай",
    "ar": "اَلْحَيُّ",
    "arNote": null,
+   "rom": "Al-Ḥayy",
+   "romSay": "Yā Ḥayy",
    "meaning": "Мәңгі тірі",
    "say": "Я, Хай",
    "virtues": [
@@ -4769,6 +4955,8 @@
    "heading": "Әл-Хасиб",
    "ar": "اَلْحَسِيبُ",
    "arNote": null,
+   "rom": "Al-Ḥasīb",
+   "romSay": "Yā Ḥasīb",
    "meaning": "Бүкілінің есеп-қисабын алушы",
    "say": "Я, Хасиб",
    "virtues": [
@@ -4806,6 +4994,8 @@
    "heading": "Әл-Хафид",
    "ar": "اَلْخَافِضُ",
    "arNote": null,
+   "rom": "Al-Khāfiḍ",
+   "romSay": "Yā Khāfiḍ",
    "meaning": "Бұ дүниеде, о дүниеде қалағанын төмендетуші, түсіруші",
    "say": "Я, Хафид",
    "virtues": [
@@ -4851,6 +5041,8 @@
    "heading": "Әл-Хафиз",
    "ar": "اَلْحَفِيظُ",
    "arNote": null,
+   "rom": "Al-Ḥafīẓ",
+   "romSay": "Yā Ḥafīẓ",
    "meaning": "Бүкіл нәрсені сақтаушы, қорғаушы",
    "say": "Я, Хафиз",
    "virtues": [
@@ -4886,6 +5078,8 @@
    "heading": "Әл-Һәди",
    "ar": "اَلْهَادِي",
    "arNote": null,
+   "rom": "Al-Hādī",
+   "romSay": "Yā Hādī",
    "meaning": "Туралыққа бастаушы, тура жолға салушы",
    "say": "Я, Һәди",
    "virtues": [
@@ -4928,6 +5122,8 @@
    "heading": "Әш-Шәкур",
    "ar": "اَلشَّكُورُ",
    "arNote": null,
+   "rom": "Ash-Shakūr",
+   "romSay": "Yā Shakūr",
    "meaning": "Алғыс иесі, жақсылықтың қарымтасын қайтарушы",
    "say": "Я, Шәкур",
    "virtues": [
@@ -4967,6 +5163,8 @@
    "heading": "Әш-Шәһид",
    "ar": "اَلشَّهِيدُ",
    "arNote": null,
+   "rom": "Ash-Shahīd",
+   "romSay": "Yā Shahīd",
    "meaning": "Куәгер, барлық нәрсеге куә болушы",
    "say": "Я, Шәһид",
    "virtues": [

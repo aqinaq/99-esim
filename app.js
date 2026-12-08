@@ -55,7 +55,7 @@ const fold = s => (s || '').toLowerCase()
   .replace(/\s+/g, ' ').trim();
 
 function indexName(n) {
-  n._name = fold([n.tr, n.ar, n.tr.replace(/^(әл|ар|ас|аз|ад|ан|ат|аш|әр|әс|әз|әд|ән|әт|әш|зул|мәликул|малик)-/i, '')].join(' '));
+  n._name = fold([n.tr, n.ar, (n.rom || '').normalize('NFD').replace(/[\u0300-\u036f\u02bf\u02be\u02bc]/g, ''), n.tr.replace(/^(әл|ар|ас|аз|ад|ан|ат|аш|әр|әс|әз|әд|ән|әт|әш|зул|мәликул|малик)-/i, '')].join(' '));
   n._meaning = fold(n.meaning);
   n._virt = n.virtues.map(v => fold(v.text));
   n._cats = fold(n.cats.map(c => DATA.catById.get(c)?.title || '').join(' '));
@@ -198,7 +198,7 @@ function row(n, q, hit, tcat) {
     <span class="nrow-tile"><span lang="ar" style="font-size:${arSize(n.ar)}px">${esc(n.ar)}</span></span>
     <span class="nrow-mid">
       <span class="nrow-top"><b>${highlight(n.tr, q)}</b>${done ? '<i class="ok">✓</i>' : ''}${st > 1 ? `<i class="fire">${st} күн</i>` : ''}</span>
-      <span class="nrow-sub">${highlight(n.meaning, q)}</span>
+      <span class="nrow-sub"><span class="rom-i">${esc(n.rom)}</span> · ${highlight(n.meaning, q)}</span>
       ${snip}
     </span>
     <span class="nrow-end"><small>${n.order}</small>${starBtn(n)}</span>
@@ -497,6 +497,7 @@ function viewName(id) {
       <svg class="orn" viewBox="0 0 40 40" aria-hidden="true"><use href="#star8"/></svg>
       <span class="num">№ ${n.order}</span>
       <div class="ar" lang="ar">${esc(n.ar)}</div>
+      <div class="rom">${esc(n.rom)}</div>
       <div class="tr">${esc(n.tr)}</div>
       <p class="meaning">${esc(n.meaning)}</p>
       ${n.arNote ? `<p class="ar-note">※ ${esc(n.arNote)}</p>` : ''}
@@ -554,7 +555,7 @@ function zikrInner(n, i) {
       </svg>
       <span class="face">
         <svg class="orn8" viewBox="0 0 40 40" aria-hidden="true"><use href="#star8"/></svg>
-        <span class="say">${esc(n.say)}</span>
+        <span class="say">${esc(n.say)}<small>${esc(n.romSay)}</small></span>
         <span class="count">${v}</span>
         <span class="of">${done ? '✓ Мақсат орындалды' : `/ ${c.target}`}</span>
       </span>
@@ -706,6 +707,31 @@ $('.tabbar').addEventListener('click', e => {
 });
 window.addEventListener('scroll', () => nav.classList.toggle('scrolled', scrollY > 4), { passive: true });
 
+// ---------- Санағышты басу: саусақ тиген сәтте (iOS-та click кешігеді/жұтылады) ----------
+let lastTapDown = 0;
+function countTap(n, t, e) {
+  const day = dayKey();
+  const i = +t.dataset.tap, c = n.counters[i], k = ckey(n.id, i);
+  const v = store.count(day, k) + 1;
+  store.setCount(day, k, v); store.addTotal(k, 1);
+  ripple(t, e);
+  updateCounter(n, i);
+  if (v === c.target) {
+    haptic(true); chime(); celebrate($('#zikr'));
+    $('.zikr-head .streak').textContent = `${streak(n)} күн қатарынан`;
+    toast(`Мақсат орындалды: ${c.target} рет`);
+  } else haptic();
+}
+document.addEventListener('pointerdown', e => {
+  if (!e.isPrimary || e.button > 0) return;
+  const t = e.target.closest('[data-tap]');
+  if (!t) return;
+  const n = byId.get(+(location.hash.match(/name\/(\d+)/)?.[1]));
+  if (!n) return;
+  lastTapDown = Date.now();
+  countTap(n, t, e);
+});
+
 // ---------- events ----------
 document.addEventListener('click', e => {
   const t = e.target.closest('button, a[data-note], a[data-jump]');
@@ -772,16 +798,9 @@ document.addEventListener('click', e => {
   if (t.dataset.sel !== undefined) {
     const i = +t.dataset.sel; setSel(n.id, i); haptic(); refreshZikr(n, i);
   } else if (t.dataset.tap !== undefined) {
-    const i = +t.dataset.tap, c = n.counters[i], k = ckey(n.id, i);
-    const v = store.count(day, k) + 1;
-    store.setCount(day, k, v); store.addTotal(k, 1);
-    ripple(t, e);
-    updateCounter(n, i);
-    if (v === c.target) {
-      haptic(true); chime(); celebrate($('#zikr'));
-      $('.zikr-head .streak').textContent = `${streak(n)} күн қатарынан`;
-      toast(`Мақсат орындалды: ${c.target} рет ✓`);
-    } else haptic();
+    // саусақпен басқанда pointerdown санап қойған — click-ті қайталамаймыз (тек пернетақта үшін)
+    if (Date.now() - lastTapDown < 700) return;
+    countTap(n, t, e);
   } else if (t.dataset.minus !== undefined) {
     const i = +t.dataset.minus, k = ckey(n.id, i), v = store.count(day, k);
     if (v > 0) { store.setCount(day, k, v - 1); store.addTotal(k, -1); updateCounter(n, i); }
@@ -988,6 +1007,21 @@ function viewTasbih(id, params) {
   let i = params.has('c') ? Math.min(+params.get('c'), n.counters.length - 1) : selCounter(n.id);
   document.body.classList.add('in-tasbih');
   keepAwake(true);
+  // ---- таймер: бірінші басқанда басталады, мақсатқа жеткенде тоқтайды ----
+  const timer = { start: 0, acc: 0, running: false, taps: 0 };
+  const timerMs = () => timer.acc + (timer.running ? Date.now() - timer.start : 0);
+  const fmtTime = ms => { const t = Math.floor(ms / 1000), h = Math.floor(t / 3600), m = Math.floor(t / 60) % 60, s2 = t % 60; return (h ? h + ':' + pad(m) : m) + ':' + pad(s2); };
+  const paceText = () => timer.taps > 1 ? `${(timerMs() / 1000 / timer.taps).toFixed(1)} с / рет` : 'Басқанда басталады';
+  const lastTime = c => (store.flag('tstime') || {})[c.key];
+  const tStart = () => { if (!timer.running) { timer.start = Date.now(); timer.running = true; } };
+  const tStop = () => { if (timer.running) { timer.acc += Date.now() - timer.start; timer.running = false; } };
+  const tReset = () => { timer.start = 0; timer.acc = 0; timer.running = false; timer.taps = 0; };
+  const tick = setInterval(() => {
+    const el = $('#tasbih .ts-time'); if (!el) return;
+    el.textContent = fmtTime(timerMs());
+    const pe = $('#tasbih .ts-pace'); if (pe) pe.textContent = paceText();
+    const tb = $('#tasbih [data-ts-timer]'); if (tb) tb.textContent = timer.running ? '❚❚' : '▶';
+  }, 250);
   const draw = () => {
     const c = n.counters[i], v = store.count(dayKey(), c.key), done = v >= c.target;
     const nx = done ? nextInPlan(n.id) : null;
@@ -1000,11 +1034,19 @@ function viewTasbih(id, params) {
       <div class="ts-center">
         <div class="ts-ar" lang="ar">${esc(n.ar)}</div>
         <div class="ts-say">${esc(n.say)}</div>
+        <div class="ts-rom">${esc(n.romSay)}</div>
         <div class="ts-ring">
           <svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="47" class="ts-track"/><circle cx="50" cy="50" r="47" class="ts-prog" stroke-dasharray="${2 * Math.PI * 47}" stroke-dashoffset="${2 * Math.PI * 47 * (1 - Math.min(1, v / c.target))}"/></svg>
           <div class="ts-count">${v}</div>
           <div class="ts-of">${done ? '✓ Мақсат орындалды' : `/ ${c.target}`}</div>
         </div>
+        <div class="ts-timer">
+          <button class="ts-tbtn" data-ts-timer aria-label="Таймерді тоқтату немесе жалғастыру">${timer.running ? '❚❚' : '▶'}</button>
+          <span class="ts-time">${fmtTime(timerMs())}</span>
+          <span class="ts-pace">${paceText()}</span>
+          <button class="ts-tbtn" data-ts-treset aria-label="Таймерді нөлдеу">↺</button>
+        </div>
+        ${lastTime(c) ? `<div class="ts-last">Соңғы толық зікір: ${fmtTime(lastTime(c))}</div>` : ''}
       </div>
       <div class="ts-bottom">
         ${nx ? `<button class="btn primary" data-ts-next="${nx.n.id}" data-ci="${nx.i}">Келесі: ${esc(nx.n.tr)} →</button>`
@@ -1020,6 +1062,7 @@ function viewTasbih(id, params) {
     if (e.button > 0) return;
     e.preventDefault();
     const c = n.counters[i];
+    tStart(); timer.taps++;
     const v = store.count(dayKey(), c.key) + 1;
     store.setCount(dayKey(), c.key, v); store.addTotal(c.key, 1);
     const el = $('#tasbih');
@@ -1028,21 +1071,27 @@ function viewTasbih(id, params) {
     $('.ts-prog', el).setAttribute('stroke-dashoffset', 2 * Math.PI * 47 * (1 - Math.min(1, v / c.target)));
     const r = document.createElement('span'); r.className = 'ts-ripple';
     r.style.left = e.clientX + 'px'; r.style.top = e.clientY + 'px'; el.append(r); setTimeout(() => r.remove(), 700);
-    if (v === c.target) { haptic(true); chime(); draw(); celebrate($('#tasbih')); toast(`Мақсат орындалды: ${c.target} рет ✓`); }
+    if (v === c.target) {
+      tStop();
+      const all = { ...(store.flag('tstime') || {}) }; all[c.key] = timerMs(); store.flag('tstime', all);
+      haptic(true); chime(); draw(); celebrate($('#tasbih')); toast(`Мақсат орындалды: ${c.target} рет · ${fmtTime(timerMs())}`);
+    }
     else haptic();
   };
   const onClick = e => {
     const b = e.target.closest('button');
     if (!b || !document.body.classList.contains('in-tasbih')) return;
     if (b.hasAttribute('data-ts-close')) { exitTasbih(); location.hash = `#/name/${n.id}`; }
-    else if (b.dataset.tsSel !== undefined) { i = +b.dataset.tsSel; setSel(n.id, i); haptic(); draw(); }
+    else if (b.dataset.tsSel !== undefined) { i = +b.dataset.tsSel; setSel(n.id, i); tReset(); haptic(); draw(); }
+    else if (b.hasAttribute('data-ts-timer')) { timer.running ? tStop() : tStart(); haptic(); draw(); }
+    else if (b.hasAttribute('data-ts-treset')) { tReset(); haptic(); draw(); }
     else if (b.hasAttribute('data-ts-minus')) { const c = n.counters[i], v = store.count(dayKey(), c.key); if (v > 0) { store.setCount(dayKey(), c.key, v - 1); store.addTotal(c.key, -1); draw(); } }
     else if (b.dataset.tsNext) { exitTasbih(false); location.hash = `#/tasbih/${b.dataset.tsNext}?c=${b.dataset.ci}`; }
   };
   exitTasbih.cleanup?.();
   surf.addEventListener('pointerdown', onDown);
   surf.addEventListener('click', onClick);
-  exitTasbih.cleanup = () => { surf.removeEventListener('pointerdown', onDown); surf.removeEventListener('click', onClick); };
+  exitTasbih.cleanup = () => { clearInterval(tick); surf.removeEventListener('pointerdown', onDown); surf.removeEventListener('click', onClick); };
 }
 function exitTasbih(release = true) {
   document.body.classList.remove('in-tasbih');
@@ -1078,7 +1127,7 @@ function viewLearn() {
     body = `<div class="flip ${learnState.flipped ? 'on' : ''}" data-flip>
         <div class="flip-in">
           <div class="face-f"><span class="badge">${ICON.s8}<span>${n.order}</span></span><div class="fl-ar" lang="ar">${esc(n.ar)}</div><p class="fl-hint">Есімі мен мағынасын еске түсіріңіз, сосын басыңыз</p></div>
-          <div class="face-b"><div class="fl-ar sm" lang="ar">${esc(n.ar)}</div><div class="fl-tr">${esc(n.tr)}</div><p class="fl-mean">${esc(n.meaning)}</p>${L[n.id] ? '<span class="pill done">✓ жатталған</span>' : ''}</div>
+          <div class="face-b"><div class="fl-ar sm" lang="ar">${esc(n.ar)}</div><div class="fl-tr">${esc(n.tr)}</div><div class="rom">${esc(n.rom)}</div><p class="fl-mean">${esc(n.meaning)}</p>${L[n.id] ? '<span class="pill done">✓ жатталған</span>' : ''}</div>
         </div>
       </div>
       <div class="learn-actions">
@@ -1126,7 +1175,7 @@ function dayNameHTML() {
   return `<a class="dayname" href="#/name/${n.id}">
     <span class="dn-label">Күннің есімі</span>
     <span class="dn-ar" lang="ar">${esc(n.ar)}</span>
-    <span class="dn-tr">${esc(n.tr)}</span>
+    <span class="dn-tr">${esc(n.tr)} <span class="rom-i">${esc(n.rom)}</span></span>
     <span class="dn-mean">${esc(n.meaning)}</span>
   </a>`;
 }
@@ -1178,8 +1227,10 @@ async function shareImage(n) {
   g.direction = 'ltr';
   g.fillStyle = '#ffffff'; g.font = '700 84px Lora, Georgia, serif';
   g.fillText(n.tr, W / 2, 850);
+  g.fillStyle = 'rgba(224,184,102,.9)'; g.font = 'italic 500 38px Lora, Georgia, serif'; g.fillText(n.rom, W / 2, 905);
+  g.fillStyle = '#ffffff';
   g.fillStyle = 'rgba(238,240,234,.82)'; g.font = 'italic 500 42px Lora, Georgia, serif';
-  const words = n.meaning.split(' '); let line = '', y = 940;
+  const words = n.meaning.split(' '); let line = '', y = 985;
   for (const w of words) {
     const t = line ? line + ' ' + w : w;
     if (g.measureText(t).width > 860) { g.fillText(line, W / 2, y); y += 58; line = w; } else line = t;

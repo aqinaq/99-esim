@@ -1069,3 +1069,27 @@ html.vt-tab::view-transition-new(root) { animation: vtfadein .26s ease both; }
 .nrow:active { background: var(--surface-2); }
 .navbar, .nav-t { transition: background .3s var(--ios), box-shadow .3s var(--ios), opacity .25s var(--ios), transform .3s var(--ios); }
 .tabbar a.active { color: var(--emerald) !important; }
+
+/* ---------- Латынша оқылуы ---------- */
+.rom { font-family: var(--ui); font-size: 15px; font-weight: 600; letter-spacing: .2px; color: var(--gold); margin: -2px 0 4px; }
+.rom-i { font-style: italic; color: var(--ink-2); }
+.d-hero .rom { font-size: 16px; }
+.fl-tr + .rom { margin-top: 2px; }
+.tap .say { display: grid; gap: 1px; }
+.tap .say small { font-family: var(--ui); font-style: italic; font-size: 12px; font-weight: 600; color: var(--muted); }
+.dn-tr .rom-i { font-size: 12.5px; font-weight: 600; margin-left: 4px; }
+.ts-rom { font-style: italic; font-size: 16px; font-weight: 600; color: rgba(240, 208, 143, .85); margin-top: 2px; }
+
+/* ---------- Тәспих таймері ---------- */
+.ts-timer { display: flex; align-items: center; gap: 12px; margin-top: 16px; padding: 6px 8px; border-radius: 999px;
+  background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.1); pointer-events: auto; }
+.ts-time { font-size: 22px; font-weight: 800; font-variant-numeric: tabular-nums; letter-spacing: -.5px; min-width: 64px; text-align: center; color: #fff; }
+.ts-pace { font-size: 12px; color: rgba(238,240,234,.55); font-weight: 600; min-width: 92px; }
+.ts-tbtn { width: 36px; height: 36px; border-radius: 50%; border: 0; background: rgba(255,255,255,.1); color: #fff; font-size: 13px; font-weight: 800; cursor: pointer; }
+.ts-tbtn:active { transform: scale(.9); }
+.ts-last { margin-top: 8px; font-size: 12.5px; color: rgba(238,240,234,.5); }
+.ts-center { pointer-events: none; }
+.ts-center .ts-timer, .ts-center .ts-timer * { pointer-events: auto; }
+
+/* iOS: екі рет басып үлкейтуді өшіру — әр басу бірден саналады */
+a, button, [data-flip], .tap, .nrow, .story { touch-action: manipulation; }

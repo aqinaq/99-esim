@@ -25,6 +25,31 @@ AR = {
  89:"اَلْحَكِيمُ", 90:"اَلْحَقُّ", 91:"اَلْخَالِقُ", 92:"اَلْحَلِيمُ", 93:"اَلْحَمِيدُ", 94:"اَلْحَسِيبُ", 95:"اَلْخَافِضُ",
  96:"اَلْحَفِيظُ", 97:"اَلْهَادِي", 98:"اَلشَّكُورُ", 99:"اَلشَّهِيدُ",
 }
+
+# --- Латынша оқылуы (стандарт транслитерация), кестедегі № бойынша ---
+ROM = {
+ 1:"Al-ʿAdl", 2:"Al-ʿAzīz", 3:"Al-ʿAẓīm", 4:"Allāh", 5:"Al-ʿAlīm", 6:"Al-ʿAliyy", 7:"Al-ʿAfuww", 8:"Al-Ākhir",
+ 9:"Al-Awwal", 10:"Al-Bāʿith", 11:"Al-Badīʿ", 12:"Al-Bāqī", 13:"Al-Bāriʾ", 14:"Al-Barr", 15:"Al-Bāsiṭ", 16:"Al-Baṣīr",
+ 17:"Al-Bāṭin", 18:"Al-Ghaniyy", 19:"Al-Ghafūr", 20:"Al-Ghaffār", 21:"Aḍ-Ḍārr", 22:"Al-Jabbār", 23:"Al-Jalīl", 24:"Al-Jāmiʿ",
+ 25:"Aẓ-Ẓāhir", 26:"Dhul-Jalāli wal-Ikrām", 27:"Al-Kabīr", 28:"Al-Karīm", 29:"Al-Qābiḍ", 30:"Al-Qādir", 31:"Al-Qayyūm",
+ 32:"Al-Qawiyy", 33:"Al-Qahhār", 34:"Al-Quddūs", 35:"Al-Laṭīf", 36:"Al-Majīd", 37:"Al-Mājid", 38:"Al-Malik",
+ 39:"Mālik al-Mulk", 40:"Al-Māniʿ", 41:"Al-Matīn", 42:"Al-Muʾakhkhir", 43:"Al-Mubdiʾ", 44:"Al-Muʿīd", 45:"Al-Mughnī",
+ 46:"Al-Muʿizz", 47:"Al-Mujīb", 48:"Al-Mudhill", 49:"Al-Muqaddim", 50:"Al-Muqīt", 51:"Al-Muʾmin", 52:"Al-Mumīt",
+ 53:"Al-Muqtadir", 54:"Al-Muqsiṭ", 55:"Al-Muntaqim", 56:"Al-Muṣawwir", 57:"Al-Mutakabbir", 58:"Al-Mutaʿālī",
+ 59:"Al-Muḥyī", 60:"Al-Muḥṣī", 61:"Al-Muhaymin", 62:"An-Nāfiʿ", 63:"An-Nūr", 64:"Ar-Razzāq", 65:"Ar-Raqīb",
+ 66:"Ar-Raʾūf", 67:"Ar-Raḥmān", 68:"Ar-Raḥīm", 69:"Ar-Rāfiʿ", 70:"Ar-Rashīd", 71:"Aṣ-Ṣabūr", 72:"Aṣ-Ṣamad",
+ 73:"As-Salām", 74:"As-Samīʿ", 75:"At-Tawwāb", 76:"Al-Wālī", 77:"Al-Wāḥid", 78:"Al-Wadūd", 79:"Al-Wājid",
+ 80:"Al-Wakīl", 81:"Al-Waliyy", 82:"Al-Wārith", 83:"Al-Wāsiʿ", 84:"Al-Wahhāb", 85:"Al-Fattāḥ", 86:"Al-Khabīr",
+ 87:"Al-Ḥayy", 88:"Al-Ḥakam", 89:"Al-Ḥakīm", 90:"Al-Ḥaqq", 91:"Al-Khāliq", 92:"Al-Ḥalīm", 93:"Al-Ḥamīd",
+ 94:"Al-Ḥasīb", 95:"Al-Khāfiḍ", 96:"Al-Ḥafīẓ", 97:"Al-Hādī", 98:"Ash-Shakūr", 99:"Ash-Shahīd",
+}
+# Қаратпа түрі (зікірде айтылатыны): «Yā …»
+ROM_SAY = {4: "Yā Allāh", 26: "Yā Dhal-Jalāli wal-Ikrām", 39: "Yā Mālikal-Mulk"}
+def rom_say(no):
+    if no in ROM_SAY: return ROM_SAY[no]
+    return "Yā " + re.sub(r"^A[a-zḍṣṭẓ]{1,2}-", "", ROM[no])
+assert len(ROM) == 99
+
 AR_NOTE = {
  16: "Кітаптағы арабша жазу сканда анық оқылмайды; стандарт жазылуы берілді.",
  27: "Кітапта бұл есімнің арабша жазуы басылмай қалған; стандарт жазылуы берілді.",
@@ -138,6 +163,7 @@ for s in P["sections"]:
         "id": s["n"], "order": s["n"], "tableNo": t["no"],
         "tr": tr, "heading": re.sub(r"\s*есімінің қасиеті\.?$", "", s["heading"]).strip("«» "),
         "ar": AR[t["no"]], "arNote": AR_NOTE.get(t["no"]),
+        "rom": ROM[t["no"]], "romSay": rom_say(t["no"]),
         "meaning": meaning.rstrip("."),
         "say": "Я, " + re.sub(r"^(Әл|Ал|Ар|Ас|Аз|Ад|Ән|Әт|Әш|Әс|Әр)-", "", re.sub(r"\s*\(.*?\)", "", tr)),
         "virtues": virtues, "counters": clist, "cats": cats, "times": times,
