@@ -362,6 +362,7 @@ function viewFav(tabName) {
     ${body}
   </div>`;
   setNav({ title: 'Зікірім', watch: '.large-title' });
+  if (!prog) requestAnimationFrame(carInit);
 }
 
 
@@ -584,6 +585,7 @@ function zikrInner(n, i) {
     <div class="zikr-actions">
       <button class="ibtn" data-minus="${i}" aria-label="Бір кем">${ICON.minus} 1</button>
       <button class="ibtn" data-reset="${i}">${ICON.reset} Нөлдеу</button>
+      <button class="ibtn done-btn ${done ? 'is-done' : ''}" data-markdone="${i}">${done ? '✓ Орындалды' : '✓ Орындадым'}</button>
     </div>
     <div class="zikr-actions small">
       <button class="linkbtn" data-addc>＋ Өз мақсатымды қосу</button>
@@ -600,6 +602,18 @@ function refreshZikr(n, i) {
 }
 
 function refreshNameCal(n) { const el = $('#nameCal'); if (el) el.innerHTML = calendarHTML({ id: n.id }); }
+// ---------- «✓ Орындадым»: санамай-ақ белгілеу (ойша/саусақпен санағанда) ----------
+function markDone(n, i) {
+  const day = dayKey(), c = n.counters[i], v = store.count(day, c.key);
+  if (v >= c.target) return false;
+  store.setCount(day, c.key, c.target); store.addTotal(c.key, c.target - v);
+  haptic(true); chime(); checkAchievements();
+  return true;
+}
+function unmarkDone(n, i) {
+  const day = dayKey(), c = n.counters[i], v = store.count(day, c.key);
+  store.addTotal(c.key, -v); store.setCount(day, c.key, 0);
+}
 function updateCounter(n, i) {
   const el = $('#zikr');
   const c = n.counters[i];
@@ -841,6 +855,13 @@ document.addEventListener('click', e => {
   } else if (t.dataset.reset !== undefined) {
     const i = +t.dataset.reset, k = ckey(n.id, i);
     store.addTotal(k, -store.count(day, k)); store.setCount(day, k, 0); updateCounter(n, i);
+  } else if (t.dataset.markdone !== undefined) {
+    const i = +t.dataset.markdone, c = n.counters[i];
+    if (store.count(day, c.key) >= c.target) {
+      if (!confirm('«Орындалды» белгісін алып тастайсыз ба? Бүгінгі есеп нөлденеді.')) return;
+      unmarkDone(n, i); toast('Белгі алынды');
+    } else if (markDone(n, i)) { celebrate($('#zikr')); toast(`Орындалды: ${c.target} рет ✓`); }
+    refreshZikr(n, i); refreshNameCal(n);
   }
 });
 
@@ -943,32 +964,90 @@ function planGroups() {
 }
 const groupInfo = g => g === 'any' ? { icon: '', title: 'Кез келген уақытта' } : DATA.catById.get(g);
 
-function planHTML() {
-  const groups = planGroups();
-  if (!groups.length) return '';
-  const day = dayKey();
-  const friday = new Date().getDay() === 5;
-  return `<div class="section-title">Күнделікті жоспар</div>
-  <section class="plan">${groups.map(([g, rows]) => {
-    const gi = groupInfo(g);
-    const doneN = rows.filter(r => store.count(day, r.c.key) >= r.c.target).length;
-    return `<div class="plan-group ${g === 't_juma' && !friday ? 'dim' : ''}">
-      <div class="plan-head"><span>${gi.icon} ${esc(gi.title)}</span><span class="plan-count">${doneN}/${rows.length}${g === 't_juma' && !friday ? ' · жұма күні' : ''}</span></div>
-      ${rows.map(({ n, i, c }) => {
-        const v = store.count(day, c.key), done = v >= c.target;
-        return `<div class="plan-row ${done ? 'done' : ''}">
-          <a href="#/name/${n.id}" class="plan-main">
-            <span class="plan-ar" lang="ar">${esc(n.ar)}</span>
-            <span class="plan-txt"><b>${esc(n.tr)}</b><span class="plan-bar"><i style="width:${Math.min(100, v / c.target * 100)}%"></i></span></span>
-            <span class="plan-num">${done ? '✓' : `${v}/${c.target}`}</span>
-          </a>
-          <button class="plan-go" data-tasbih="${n.id}" data-ci="${i}" aria-label="${esc(n.tr)}: тәспих режимі">▶</button>
-        </div>`;
-      }).join('')}
-    </div>`;
-  }).join('')}</section>
-  ${reminderHTML(groups.map(([g]) => g))}`;
+// ---------- Күнделікті жоспар: карусель (оңға/солға сырғыту) ----------
+function planRows() { return planGroups().flatMap(([g, rows]) => rows.map(r => ({ ...r, g }))); }
+function carCardHTML(r, k, total) {
+  const { n, i, c, g } = r;
+  const v = store.count(dayKey(), c.key), done = v >= c.target;
+  const gi = groupInfo(g);
+  return `<article class="ccard ${done ? 'done' : ''}" data-k="${k}" aria-roledescription="карточка" aria-label="${k + 1} / ${total}: ${esc(n.tr)}">
+    <div class="cc-top"><span class="cc-when">${esc(gi.title)}</span><span class="cc-num">${k + 1} / ${total}</span></div>
+    <button class="cc-ar" lang="ar" data-tasbih="${n.id}" data-ci="${i}" aria-label="${esc(n.tr)}: тәспихпен айту">${esc(n.ar)}</button>
+    <div class="cc-rom">${esc(n.rom)}</div>
+    <a class="cc-tr" href="#/name/${n.id}">${esc(n.tr)} <i>›</i></a>
+    <p class="cc-purpose">${esc(counterPurpose(n, c))}</p>
+    <div class="cc-prog"><div class="cc-bar"><i style="width:${Math.min(100, v / c.target * 100)}%"></i></div><span>${done ? '✓ ' : ''}${v} / ${c.target} рет</span></div>
+    <div class="cc-btns">
+      <button class="btn cc-done ${done ? 'is-done' : ''}" data-cdone="${n.id}" data-ci="${i}">${done ? '✓ Орындалды' : '✓ Орындадым'}</button>
+      <button class="btn primary" data-tasbih="${n.id}" data-ci="${i}">▶ Тәспих</button>
+    </div>
+  </article>`;
 }
+function planHTML() {
+  const rows = planRows();
+  if (!rows.length) return '';
+  return `<div class="section-title">Күнделікті жоспар</div>
+  <section class="car" id="car">
+    <div class="car-track" id="carTrack">${rows.map((r, k) => carCardHTML(r, k, rows.length)).join('')}</div>
+    ${rows.length > 1 ? `<button class="car-arrow l" data-car="-1" aria-label="Алдыңғы есім">‹</button><button class="car-arrow r" data-car="1" aria-label="Келесі есім">›</button>
+    <div class="car-dots">${rows.map((r, k) => `<i class="${store.count(dayKey(), r.c.key) >= r.c.target ? 'd' : ''}" data-dot="${k}"></i>`).join('')}</div>` : ''}
+  </section>
+  ${reminderHTML(planGroups().map(([g]) => g))}`;
+}
+const carState = { idx: null };
+function carGoto(k, smooth) {
+  const tr = $('#carTrack'); if (!tr) return;
+  const cards = tr.children; k = Math.max(0, Math.min(k, cards.length - 1));
+  const card = cards[k]; if (!card) return;
+  tr.scrollTo({ left: card.offsetLeft - (tr.clientWidth - card.offsetWidth) / 2, behavior: smooth ? 'smooth' : 'instant' });
+}
+function carCurrent() {
+  const tr = $('#carTrack'); if (!tr) return 0;
+  const mid = tr.scrollLeft + tr.clientWidth / 2;
+  let best = 0, bd = Infinity;
+  [...tr.children].forEach((c, k) => { const d = Math.abs(c.offsetLeft + c.offsetWidth / 2 - mid); if (d < bd) { bd = d; best = k; } });
+  return best;
+}
+function carInit() {
+  const tr = $('#carTrack'); if (!tr) return;
+  const rows = planRows();
+  let start = carState.idx;
+  if (start == null) { start = rows.findIndex(r => store.count(dayKey(), r.c.key) < r.c.target); if (start < 0) start = 0; }
+  carGoto(start, false);
+  const sync = () => {
+    const k = carCurrent(); carState.idx = k;
+    document.querySelectorAll('.car-dots i').forEach((d, j) => d.classList.toggle('on', j === k));
+  };
+  sync(); setTimeout(sync, 350);
+  tr.addEventListener('scroll', () => { cancelAnimationFrame(carInit.raf); carInit.raf = requestAnimationFrame(sync); }, { passive: true });
+}
+function carRefresh(nextIdx) {
+  // бүкіл «Зікірім» бетін қайта сызамыз (сандар жаңарсын), бірақ жыпылықтатпай
+  const y = scrollY;
+  document.body.classList.add('no-anim');
+  carState.idx = carCurrent();
+  viewFav(''); // carInit-ті viewFav өзі іске қосады
+  window.scrollTo({ top: y, behavior: 'instant' });
+  requestAnimationFrame(() => document.body.classList.remove('no-anim'));
+  if (nextIdx != null) setTimeout(() => carGoto(nextIdx, true), 450);
+}
+document.addEventListener('click', e => {
+  const t = e.target.closest('[data-cdone], [data-car], [data-dot]');
+  if (!t || !location.hash.startsWith('#/fav')) return;
+  if (t.dataset.car) { carGoto(carCurrent() + +t.dataset.car, true); return; }
+  if (t.dataset.dot) { carGoto(+t.dataset.dot, true); return; }
+  const n = byId.get(+t.dataset.cdone), i = +t.dataset.ci, c = n.counters[i];
+  if (store.count(dayKey(), c.key) >= c.target) {
+    if (!confirm(`«${n.tr}» — «орындалды» белгісін алып тастайсыз ба?`)) return;
+    unmarkDone(n, i); toast('Белгі алынды'); carRefresh();
+  } else if (markDone(n, i)) {
+    toast(`${n.tr}: орындалды ✓`);
+    const rows = planRows(), cur = rows.findIndex(r => r.n.id === n.id && r.i === i);
+    let nx = rows.findIndex((r, k) => k > cur && store.count(dayKey(), r.c.key) < r.c.target);
+    if (nx < 0) nx = rows.findIndex(r => store.count(dayKey(), r.c.key) < r.c.target);
+    carRefresh(nx >= 0 ? nx : null);
+  }
+});
 
 // ---------- Еске салғыш (.ics) ----------
 function reminderHTML(groupIds) {
@@ -1097,6 +1176,7 @@ function viewTasbih(id, params) {
         ${set ? (done ? (step < set.items.length - 1 ? `<button class="btn primary" data-ts-setnext>Келесі: ${esc(byId.get(set.items[step + 1].id).tr)} — ${set.items[step + 1].target} рет →</button>` : `<p class="ts-hint">Жинақ толық орындалды. Мәшә Аллаһ!</p>`) : `<p class="ts-hint">${step + 1} / ${set.items.length}</p>`)
           : nx ? `<button class="btn primary" data-ts-next="${nx.n.id}" data-ci="${nx.i}">Келесі: ${esc(nx.n.tr)} →</button>`
           : `<p class="ts-hint">${done ? 'Мәшә Аллаһ!' : v === 0 ? 'Экранның кез келген жерін басыңыз' : ''}</p>`}
+        ${done ? '' : '<button class="ts-done" data-ts-done>✓ Ойша санадым — орындалды</button>'}
       </div>
     </div>`;
   };
@@ -1143,6 +1223,12 @@ function viewTasbih(id, params) {
         store.setCount(dayKey(), c.key, v - 1); store.addTotal(c.key, -1);
         if (wasDone) draw();
         else { const el = $('#tasbih'); $('.ts-count', el).textContent = v - 1; $('.ts-prog', el).setAttribute('stroke-dashoffset', 2 * Math.PI * 47 * (1 - Math.min(1, (v - 1) / c.target))); }
+      }
+    }
+    else if (b.hasAttribute('data-ts-done')) {
+      if (markDone(n, i)) {
+        tStop(); draw(); celebrate($('#tasbih')); toast(`Орындалды: ${n.counters[i].target} рет ✓`);
+        if (set) { if (setProgress(set) >= set.items.length) markSetDone(set.id); if (step < set.items.length - 1) { clearTimeout(nextTid); nextTid = setTimeout(goNextInSet, 1400); } }
       }
     }
     else if (b.dataset.tsNext) { exitTasbih(false); location.replace(`#/tasbih/${b.dataset.tsNext}?c=${b.dataset.ci}`); }
